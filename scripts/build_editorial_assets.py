@@ -138,7 +138,7 @@ def mobile_routes():
 
 def budget_cards():
     cards = [
-        ('ai', 'AI 入门', 'FlyBit', '#391d54', '#ffb7df', '#9e5eae', '#613583',
+        ('ai', 'ChatGPT', 'FlyBit', '#391d54', '#ffb7df', '#9e5eae', '#613583',
          '<path d="M239 54h64v38h-28l-13 11V92h-23Z" fill="#ffb7df"/>'
          '<path d="M250 64h42v4h-42zm0 10h30v4h-30z" fill="#391d54"/>'
          '<path d="M288 38v19m-9-9h18" stroke="#fff1a8" stroke-width="3"/>'),
