@@ -7,14 +7,19 @@
 <p align="center">
   <a href="docs/getting-started.md">新手入门</a>&nbsp;·&nbsp;
   <a href="#quick-picks">按用途选</a>&nbsp;·&nbsp;
+  <a href="#flybit">ChatGPT 推荐</a>&nbsp;·&nbsp;
   <a href="#isp-picks">家宽推荐</a>&nbsp;·&nbsp;
   <a href="#all-prices">价格周期</a>&nbsp;·&nbsp;
   <a href="#evidence">评测来源</a>
 </p>
 
+## 主要用 ChatGPT，不需要家宽？首选 FlyBit
+
+**日常写作、问答和多轮对话，建议从 FlyBit 的 15 元月付档开始，每月 128 GiB。** 日本和美国节点在 11 月 4 日的记录里都能顺畅开始回答。商家随后在 11 月 29 日切换了节点，试用时可以在常用时段聊几轮，看长回答能否完整显示，再决定是否续费。[FlyBit 套餐与节点记录](#flybit)
+
 <a id="isp-picks"></a>
 
-## 强烈推荐 · 苏菲家宽与 NIVA Network
+## 需要住宅 IP？重点推荐苏菲家宽与 NIVA Network
 
 | 推荐 | 适合谁 | 参考月付 | 入口 |
 | --- | --- | --- | --- |
@@ -33,7 +38,7 @@
 ## 按预算和用途选
 
 <p>
-  <a href="#flybit"><img src="assets/budget-ai.svg" alt="AI 入门，查看 FlyBit" width="49%"></a>
+  <a href="#flybit"><img src="assets/budget-ai.svg" alt="ChatGPT 首选，查看 FlyBit" width="49%"></a>
   <a href="#sntp"><img src="assets/budget-daily.svg" alt="日常主力，查看守候网络" width="49%"></a>
 </p>
 <p>
@@ -43,7 +48,7 @@
 
 | 我想怎么用 | 先看哪家，为什么 |
 | --- | --- |
-| **每月 15 元，用 ChatGPT** | [FlyBit](#flybit) · 8 月晚间样本里，美、日节点可用，香港节点未能使用。 |
+| **主要用 ChatGPT，无家宽需求** | 首选 [FlyBit](#flybit)。15 元可以按月试，日本和美国节点有实际对话记录。 |
 | **20 元内，选日常主力** | [守候网络](#sntp) 的入门档有 18 元月付记录。想多比一家，可对照 [U1S1](#u1s1) 的地区延迟。 |
 | **几元钱，留个备用** | [吹雪云](#chuixue) 的频道列过 2 元月付，电信用户先确认 IPv6。[良心云](#liangxin) 另有低价直连方案。 |
 | **想要住宅 IP** | 想用小预算试多地区家宽，看 [NIVA](#niva)。需要固定住宅出口，看[苏菲的静态档](#sufe)。 |
@@ -90,7 +95,7 @@
 | --- | --- | --- | --- |
 | **NIVA Network** | **8.8元/月、100GB**，2026-07第三方资料 | **强烈推荐试用**；先核对价格及本地体验 | [注册](https://niva.sh/r/ry5j) |
 | **守候 SNTP** | **18元 / 100GB**，2026-05评测 | **20元内的主力首选** | [注册](https://ncdn1.sntp.uk/auth/register?code=Zp1I34l1) |
-| **FlyBit** | **15元 / 128GB**，2026-09套餐记录 | **15元预算首选，AI优先美日节点** | [注册](https://www.fastfastfast.buzz/#/register?code=szFx8WJU) |
+| **FlyBit** | **15 元/月，128 GiB**，2026-11-29 套餐记录 | **ChatGPT 首选，先试日本或美国节点** | [注册](https://www.fastfastfast.buzz/#/register?code=szFx8WJU) |
 | U1S1 | 20元 / 120GB，2026-08套餐记录 | 守候不适合本地网络时，再比较它 | [注册](https://njdsues.u1sat.homes/#/?code=bXrbElMZ) |
 | 宇宙云 | 14.9元 / 100GB，2026-08资料 | 港日测速可参考，**AI主力不优先推荐** | [注册](https://tlsmvchy.yuzhoutttt3.click/#/?code=rZfRFpyF) |
 | 悠兔 YouTu | 年包199元、全年200GB；150GB/月付39元为评测参考 | 多入口中档比较，先核对当前付款周期 | [官网入口](https://tw.youtu1.com/) |
@@ -127,7 +132,7 @@
 
 > **原有十五家资料日期：2026-10-02 · 阅读与文档更新：2026-10-20。NIVA 补充于 2026-11-03，来源日期见推荐条目。** 价格和测速保留各自来源日期，本次未重新核价或测速。月付、季付、年付和一次性流量包分别标明，购买前核对当前结算页。
 
-首页编排更新于 **2026-11-28**。各条目的价格和测试日期见对应来源。
+首页推荐更新于 **2026-12-08**。各条目的价格和测试日期见对应来源。
 
 </details>
 
@@ -217,45 +222,45 @@
 
 <a id="flybit"></a>
 
-### 02 · FlyBit｜15 元预算，月付与按量都能选
+### 02 · FlyBit｜日常用 ChatGPT 的首选
 
-<p><a href="#rating-guide"><img src="assets/rating-4.svg" alt="主观推荐：4/5，点击查看评分说明" width="330"></a></p>
+<p><a href="#rating-guide"><img src="assets/rating-5.svg" alt="ChatGPT 用途主观推荐：5/5，点击查看评分说明" width="330"></a></p>
 
-**推荐理由：** 月付与按量选择多，AI 表现因地区而异
+日本和美国节点在 8 月晚间和 11 月白天都有 ChatGPT 对话流畅的记录。15 元即可按月体验，适合想先用自己的设备试几天的人。[Siilas 分地区使用记录](https://siilas.com/airport/flybit/)
 
-<p><kbd>15 元档</kbd>&nbsp; <kbd>月付 / 按量</kbd></p>
+<p><kbd>ChatGPT 首选</kbd>&nbsp; <kbd>月付 / 按量</kbd></p>
 
 🔗 [注册](https://www.fastfastfast.buzz/#/register?code=szFx8WJU)
 
-**参考套餐：15 元/月，128GB；不限时包 36 元/128GB 起。** 套餐记录见[yp7](https://yp7.net/posts/flybit-review-2026/)。
+**月付 15 元，每月 128 GiB。** 偶尔使用也可选 36 元的不限时包，共 128 GiB，用完再买。两种价格均来自 11 月 29 日的购买页记录。[yp7 套餐核对](https://yp7.net/posts/flybit-review-2026/)
 
 #### 套餐价格
 
 | 每月流量 | 月付 | 季付 | 半年付 | 年付 |
 | --- | ---: | ---: | ---: | ---: |
-| 128GB | 15元 | 42元 | 75元 | 148元 |
-| 192GB | 22元 | 60元 | 110元 | 216元 |
-| 256GB | 28元 | 80元 | 140元 | 268元 |
-| 512GB | 52元 | 148元 | 260元 | 498元 |
+| 128 GiB | 15元 | 42元 | 75元 | 148元 |
+| 192 GiB | 22元 | 62元 | 110元 | 216元 |
+| 256 GiB | 28元 | 80元 | 140元 | 268元 |
+| 512 GiB | 52元 | 148元 | 260元 | 498元 |
 
 | 不限时流量包 | 一次性价格 |
 | --- | --- |
-| 128GB总流量 | 36元 |
-| 256GB总流量 | 68元 |
-| 512GB总流量 | 128元 |
-| 1024GB总流量 | 238元 |
+| 128 GiB 总流量 | 36元 |
+| 256 GiB 总流量 | 68元 |
+| 512 GiB 总流量 | 128元 |
+| 1 TiB 总流量 | 238元 |
 
-价格来源：[yp7，套餐核对于2026-09-08](https://yp7.net/posts/flybit-review-2026/)。不限时包不会每月补充流量；所有长周期价格都是对应周期总付款。
+季付、半年付和年付列的是整个周期的实付金额。购买前请核对结算页。[yp7，2026-11-29 套餐记录](https://yp7.net/posts/flybit-review-2026/)
 
 #### 优势与不足
 
 | 🟢 优势 | 🟠 需要留意 |
 | --- | --- |
-| 月付和不限时包都有，日常与备用容易分开选 | 套餐资料标注不支持退款 |
-| 来源记录不限设备，多设备共用同一份流量 | 用第三方订阅客户端，新手要学习导入、更新和切换 |
+| 月付和不限时包都有，日常与备用容易分开选 | 11 月 29 日套餐卡提示先试用，付款前查结算页退款条件 |
+| 128 GiB 月付档可供最多 30 台设备共用流量 | 用第三方订阅客户端，新手要学习导入、更新和切换 |
 | 有可追溯Speedtest结果与地区使用记录 | 香港节点的ChatGPT存在不可用样本，不能全地区照搬 |
 
-**客户端：** 来源列出Clash Meta、Hiddify、sing-box、Shadowrocket、Quantumult X、Surge、Stash七种导入入口。**试用：** 文章补充1天2GB，是否到账按实际账号确认。SS、Secure隧道及IEPL/中转属于套餐或服务方描述，不作为本文线路验证。
+11 月 29 日后台列有 Clash/Mihomo、Shadowrocket、sing-box、Stash 和 Quantumult X 五个导入入口。准备试用时，先在自己的账号里确认额度和有效期。[yp7 后台记录](https://yp7.net/posts/flybit-review-2026/)
 
 #### 一次晚高峰记录，地区差异直接看
 
@@ -273,15 +278,15 @@
 
 </details>
 
-来源：[Siilas，2026-08-13晚间](https://siilas.com/test/)。这些是当次节点样本，速度与AI可用性没有必然对应关系。
+10 月 23 日晚间，新加坡节点的 ChatGPT 体验被记为流畅，香港节点仍记为不可用。11 月 4 日上午，美国和日本节点也被记为流畅。这些评价来自提交者当次发消息时的体验。[Siilas 分地区原始记录](https://siilas.com/airport/flybit/)
 
 #### 这家怎么选
 
-天天要用电脑和手机，15元月付更直观；偶尔在主力故障时顶一下，才考虑36元的不限时包。不限时买的是总流量，用完需要再买，不会每月重新给128GB。
+11 月 29 日商家公告称已切换节点，并提醒老用户更新订阅。上面的对话样本都早于这次调整。[公告与套餐核对记录](https://yp7.net/posts/flybit-review-2026/)
 
-AI用户先试美日节点，别被香港较低的延迟带着走。上面的原始记录就出现了“速度不错，ChatGPT却不可用”的香港样本，这正是按地区选节点的理由。
+主要用 ChatGPT，可以先试一个日本或美国节点。在平常使用的时段打开一段已有对话，连续追问几轮，看回答是否及时开始、长回复能否完整显示。平时会读文档的话，再上传一份小文件并追问其中的内容。[新手导入与验证步骤](docs/getting-started.md)
 
-它适合已经会导入订阅的人。对完全新手，先把客户端、更新和切换学会，再买大档。退款限制和试用规则见[yp7](https://yp7.net/posts/flybit-review-2026/)，不要仅为年付折扣提前多付。
+如果常用功能都顺畅，可以续 15 元月付档。只偶尔使用、一个月用不完额度，再考虑不限时包。
 
 <p align="right"><a href="#providers">返回目录 ↑</a></p>
 
@@ -387,7 +392,7 @@ AI用户先试美日节点，别被香港较低的延迟带着走。上面的原
 
 主要使用港日网页和视频，可以把宇宙云放在15元档比较。原评测显示美新节点表现不齐，选地区时看具体样本，比只看最高峰值更有用。
 
-只为ChatGPT、Claude、Gemini买主力，本页仍先选FlyBit。原因就是证据：宇宙云的[测速文章](https://haiwailab.lol/reviews/yuzhouyun/)和[当前资料页](https://webzhinan.run/airport/providers/yuzhouyun)都没有统一AI实测结论，速度好不能补上这项缺口。
+主要为 ChatGPT 选主力，本页优先推荐 FlyBit。原因就是证据：宇宙云的[测速文章](https://haiwailab.lol/reviews/yuzhouyun/)和[当前资料页](https://webzhinan.run/airport/providers/yuzhouyun)都没有统一AI实测结论，速度好不能补上这项缺口。
 
 已经在用，而且常用服务都顺畅，就按自己的体验续。这里的排序帮助第一次购买，不需要为了名次硬换服务。
 
@@ -967,7 +972,7 @@ TAG值得额外花钱的地方，是地区与落地选择多。经常换流媒�
 
 ## 最后怎么买
 
-**只买一家：20元以内先守候，15元封顶选FlyBit。**
+**只买一家，主要用 ChatGPT 就先试 FlyBit。** 如果还经常看视频、想找 20 元内的综合主力，可以先看守候网络。
 
 **需要备用：先用主力一段时间，再加吹雪或良心云的小月付。** 按参考价，主力加低价备用约17～26元。备用能在主力故障时连上才有价值，不必为了“两家”硬凑套餐。
 
@@ -1001,7 +1006,7 @@ TAG值得额外花钱的地方，是地区与落地选择多。经常换流媒�
 | 宇宙云 | [网指南资料页](https://webzhinan.run/airport/providers/yuzhouyun) | 参数资料标为 2026 年 8 月 | 套餐和资料缺口 | 推广合作页；当前可读版本未提供统一 AI 实测 |
 | U1S1 | [AI灯塔首轮解锁与延迟测试](https://aidengta.blog/review/u1s1/) | 2026-07-31，50 节点 | 流媒体、TLS RTT、异常节点 | 明确未测速、未逐项测试 AI |
 | U1S1 | [机场168套餐核对](https://jichang168.com/airports/u1s1/) · [二毛评测与测速图](https://www.ermao.net/article/u1s1/) | 套餐核对标为 2026-08-03；测速日期以原图为准 | 月付、年付区别及已有测速截图 | 有推广入口；线路宣传不等于验证 |
-| FlyBit | [Siilas 节点记录](https://siilas.com/test/) · [yp7 套餐及使用资料](https://yp7.net/posts/flybit-review-2026/) | Siilas 含 2026-08-13 晚间；yp7 更新 2026-09-27 | Speedtest 结果链接、节点使用表现及价格 | yp7 2026-08-18 后不再自行测试 |
+| FlyBit | [Siilas 节点记录](https://siilas.com/airport/flybit/) · [yp7 套餐及公告记录](https://yp7.net/posts/flybit-review-2026/) | 对话样本截至 2026-11-04，11-29 核对套餐 | 分地区 ChatGPT 体验、月付与不限时包价格 | 两站由同一站长运营，对话样本早于 11-29 节点切换 |
 | iKuuu | [后台、签到、节点与域名核对](https://jichangtuijian1.com/pianyijichang/ikuuu) | 作者标明 2026-09-03 | 免费档限制、签到样本、入口可达性 | 以后台及入口核查为主，不能当连续速度评测 |
 | 吹雪云 | [海豚测速原帖：编号 218](https://t.me/haitun_channel/2450) · [同名条目对照](https://t.me/s/haitun_channel?q=%23%E5%90%B9%E9%9B%AA%E4%BA%91) | 电信、联通、移动测试图；具体时间以原帖为准 | 单线程、多线程、拓扑及流媒体 | **商家送测**；同名旧条目指向不同域名 |
 | 良心云 | [第 7 次测试](https://jichangblog.com/reviews-liangxinyun-7/) · [第 5 次测试](https://jichangblog.com/reviews-liangxinyun-5/) | 2026-06-20、05-12 | 视频加载、解锁、历史复测与价格 | 有购买跳转；不能推断所有运营商体验 |
@@ -1027,6 +1032,8 @@ TAG值得额外花钱的地方，是地区与落地选择多。经常换流媒�
 
 <details>
 <summary>更新记录</summary>
+
+- **2026-12-08**：将 FlyBit 列为无家宽需求时的 ChatGPT 首选，补入 10 月和 11 月的对话样本、11 月 29 日套餐记录及节点切换说明。
 
 - **2026-11-28**：更换彩窗封面和四幅章节插画，为各章节补上选购提示。
 
