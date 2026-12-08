@@ -13,7 +13,7 @@
   <a href="#evidence">评测来源</a>
 </p>
 
-> **付款前提醒 · 2026-12-08**　万达云已列入本指南黑名单，请勿充值或续费。U1S1 有注册验证异常反馈，宇宙云有订阅和退款投诉，两家暂停购买推荐。[16 家入口核查](#entry-check) · [黑名单与风险记录](#risk)
+> **付款前提醒 · 2026-12-08**　万达云已列入本指南黑名单，请勿充值或续费。U1S1 有注册验证异常反馈，宇宙云有订阅和退款投诉，两家暂停购买推荐。吹雪云、良心云、TAG、花云和奶昔因会员入口未核实，也已撤下推荐，仅保留历史资料。[16 家入口核查](#entry-check) · [黑名单与风险记录](#risk)
 
 ## 主要用 ChatGPT，不需要家宽？首选 FlyBit
 
@@ -44,7 +44,6 @@
   <a href="#sntp"><img src="assets/budget-daily.svg" alt="日常主力，查看守候网络" width="49%"></a>
 </p>
 <p>
-  <a href="#chuixue"><img src="assets/budget-backup.svg" alt="低价备用，查看吹雪云" width="49%"></a>
   <a href="#isp-picks"><img src="assets/budget-home.svg" alt="住宅出口，比较 NIVA 和苏菲家宽" width="49%"></a>
 </p>
 
@@ -52,20 +51,18 @@
 | --- | --- |
 | **主要用 ChatGPT，无家宽需求** | 首选 [FlyBit](#flybit)。15 元可以按月试，日本和美国节点有实际对话记录。 |
 | **20 元内，选日常主力** | [守候网络](#sntp) 的入门档有 18 元月付记录。[U1S1](#u1s1) 因注册异常暂停推荐。 |
-| **几元钱，留个备用** | [吹雪云](#chuixue) 的频道列过 2 元月付，电信用户先确认 IPv6。[良心云](#liangxin) 另有低价直连方案。 |
 | **想要住宅 IP** | 想用小预算试多地区家宽，看 [NIVA](#niva)。需要固定住宅出口，看[苏菲的静态档](#sufe)。 |
 
 以上价格取自历史套餐记录，体验来自不同作者、网络和日期的测试。部分注册链接含邀请码，原始评测也可能涉及商业合作。[资料来源](#evidence) · [入口说明](docs/faq.md#官网入口为什么带-code)
 
 <details>
-<summary><strong>更多用途：大流量、多地区流媒体和高预算主力</strong></summary>
+<summary><strong>更多用途：大流量和高预算主力</strong></summary>
 
 | 你最在意什么 | 先看这家 | 选择理由 |
 | --- | --- | --- |
 | **提高主力预算** | [悠兔](#youtu) / [BoostNet](#boostnet) | 多入口、客户端及历次测试，付款周期见详情 |
 | **流量多，想先花一元体验** | [iKuuu](#ikuuu) | 1 元日包与 12 元 / 300GB 付费档 |
-| **多地区流媒体和不同出口** | [TAG](#tag) / [花云](#flowercloud) | 丰富落地或低倍率，按地区与付款周期比较 |
-| **高预算长期主力** | [奶昔](#nexitally) / [WgetCloud](#wgetcloud) | 先读近期状态、季付门槛与官方限制 |
+| **高预算长期主力** | [WgetCloud](#wgetcloud) | 先读近期状态、季付门槛与官方限制 |
 | **其他比较项** | [宇宙云](#yuzhou) · [白月光](#byg) | 宇宙云暂停购买，白月光需一次付清季费 |
 
 </details>
@@ -85,14 +82,14 @@
 | 宇宙云 | 旧域名连接失败，[线路导航](https://wzjc.yuzoucloud.cc/)中的地址可进入登录页。订阅交付仍有争议。[投诉记录](https://github.com/limbopro/Paolujichang/issues/347) |
 | 悠兔 | [原入口](https://tw.youtu1.com/)转到悠兔登录页，可见注册选项。 |
 | BoostNet | 原导航本次跳到安全验证页。改用导航列出的[备用域名](https://888.boostnet2.com/)，首页显示品牌、套餐和登录选项。 |
-| 吹雪云 | 注册页停在安全验证。域名与[通知频道](https://t.me/s/chuixueyun)公布的一致，注册表单待核实。 |
-| 良心云 | 原注册链接和官网首页在本次浏览器中均显示空白。[官方频道](https://t.me/s/liangxin_yun)仍指向良心云.com，暂未核到其他可用面板。 |
+| 吹雪云 | 官方域名首页和注册入口均停在安全验证。[复核说明](#chuixue) |
+| 良心云 | 官网首页和同域注册链接均跳为空白页。[复核说明](#liangxin) |
 | iKuuu | [注册页](https://ikuuu.top/auth/register?code=BzrJ)和[登录页](https://ikuuu.org/)均显示对应表单。 |
-| TAG | 原注册入口停在安全验证，备用导航停在等待页。历史清单中的 `tagss04.pro` 已显示停放广告，`user.taggood-5.xyz` 已变成无关下载页。请避开这两个旧地址。 |
+| TAG | 两个海外入口均停在等待页，旧频道名已显示其他品牌。[复核说明](#tag) |
 | 白月光 | 旧域名先显示访问验证码。换成[频道公布的域名](https://t.me/s/bygpd)后，[注册页](https://www.bygcloud.com/register?invite_code=fRx8KXXq)可直接打开。 |
 | 苏菲家宽 | [注册页](https://www.sufe.pro/register?code=91TGejUv)显示品牌、邮箱和密码栏。 |
-| 花云 | 原入口和备用域名均遇安全验证。可从[公告频道](https://t.me/flower_cloud)核对近况，另见[账号争议](#risk)。 |
-| 奶昔 | 旧评测导航跳到访问拦截页，另一个公开官网也返回 403。现提供可读的[服务文档](https://nexitally-1.gitbook.io/nexitally-wen-dang-zhong-xin)，会员面板待核实。 |
+| 花云 | 已知入口均停在验证页。另见同名登录页，归属未获官方确认。[复核说明](#flowercloud) |
+| 奶昔 | 公告所列备用站可打开首页，登录和注册均转到安全验证。[复核说明](#nexitally) |
 | WgetCloud | [原入口](https://wgetcloud.ltd/)可跳到品牌首页，[帮助中心](https://help-info.wgetcloud.org/zh/category/5bi46keb6zeu6aky-t89v47/)可读。 |
 | NIVA | [原邀请入口](https://niva.sh/r/ry5j)转到 NIVA 注册表单，可见邮箱选项。 |
 
@@ -104,11 +101,11 @@
 
 | 日常主力 | 备用与流量 | 多地区、家宽与高预算 |
 | --- | --- | --- |
-| [01 守候网络](#sntp) | [07 吹雪云](#chuixue) | [10 TAG](#tag) |
-| [02 FlyBit](#flybit) | [08 良心云](#liangxin) | [11 白月光](#byg) |
+| [01 守候网络](#sntp) | [07 吹雪云（暂停）](#chuixue) | [10 TAG（暂停）](#tag) |
+| [02 FlyBit](#flybit) | [08 良心云（暂停）](#liangxin) | [11 白月光](#byg) |
 | [03 U1S1](#u1s1) | [09 iKuuu](#ikuuu) | [12 苏菲家宽](#sufe) |
-| [04 宇宙云](#yuzhou) |  | [13 花云](#flowercloud) |
-| [05 悠兔](#youtu) |  | [14 奶昔](#nexitally) |
+| [04 宇宙云](#yuzhou) |  | [13 花云（暂停）](#flowercloud) |
+| [05 悠兔](#youtu) |  | [14 奶昔（暂停）](#nexitally) |
 | [06 BoostNet](#boostnet) |  | [15 WgetCloud](#wgetcloud) |
 |  |  | [16 NIVA Network](#niva) |
 
@@ -130,14 +127,14 @@
 | 宇宙云 | 14.9元 / 100GB，2026-08资料 | **暂停新购及续费**，已有订阅交付投诉 | [老用户线路导航](https://wzjc.yuzoucloud.cc/) |
 | 悠兔 YouTu | 年包199元、全年200GB；150GB/月付39元为评测参考 | 多入口中档比较，先核对当前付款周期 | [官网入口](https://tw.youtu1.com/) |
 | BoostNet | 49元/月、200GB；另有200元年付20GB/月 | AnyTLS与官方客户端，注意费用及限制 | [官网入口](https://888.boostnet2.com/) |
-| **吹雪云** | **2元 / 128GB起**，频道宣传 | 入口需安全验证，电信先看接入限制 | [注册](https://xn--9kqs1lo79d.com/#/register?code=MT7w7Ayt) |
-| **良心云** | **2元 / 100GB；6元 / 1000GB**，2026-06评测 | 入口在本次检查中显示空白，先核对公告 | [官方频道与入口](https://t.me/s/liangxin_yun) |
+| 吹雪云 | 2元 / 128GB起，频道宣传 | 暂停推荐 | [核查说明](#chuixue) |
+| 良心云 | 2元 / 100GB；6元 / 1000GB，2026-06评测 | 暂停推荐 | [核查说明](#liangxin) |
 | iKuuu | 12元/月、每30天300GB；1元日包30GB，2026-09核对资料 | 重流量或免费备用再看，AI主力不优先 | [注册](https://ikuuu.top/auth/register?code=BzrJ) |
-| TAG | Special 162元/年、全年200GB；Bronze 185元/季、每月250GB | 多地区出口优先看它；低流量另看年度包 | [注册](https://tagss.pro/#/auth/rZcvLyyj) |
+| TAG | Special 162元/年、全年200GB；Bronze 185元/季、每月250GB | 暂停推荐 | [核查说明](#tag) |
 | 白月光 BYG | 99 元/季、每月 100GB，2026-12-08 官网首页标价 | 不盲季付，先看零速节点和售后反馈 | [注册](https://www.bygcloud.com/register?invite_code=fRx8KXXq) |
 | 苏菲家宽 | 静态家宽20元/月、250GB；普通机房9.9元/月、1000GB，2026-05资料 | 有住宅 IP 需求再选；联通可优先比较 | [注册](https://www.sufe.pro/register?code=91TGejUv) |
-| 花云 FlowerCloud | 39元/月、150GiB；58元/月、400GiB | 有账号及退款争议，见[用户原帖](https://github.com/limbopro/Paolujichang/issues/395) | [入口（需验证）](https://huacloud.dev/) |
-| Nexitally / 奶昔 | 第三方档案约74.55元 / 200GB；123.33元 / 500GB | 高预算比较项，留意服务波动 | [服务文档](https://nexitally-1.gitbook.io/nexitally-wen-dang-zhong-xin) |
+| 花云 FlowerCloud | 39元/月、150GiB；58元/月、400GiB | 暂停推荐 | [核查说明](#flowercloud) |
+| Nexitally 奶昔 | 第三方档案约74.55元 / 200GB；123.33元 / 500GB | 暂停推荐 | [核查说明](#nexitally) |
 | WgetCloud | 第三方季价237元起；官方基础季付每30天230GB | 高预算比较，先核对会员中心价格 | [官网入口](https://wgetcloud.ltd/) |
 
 通知频道和评测来源保留供核对。入口能打开不代表节点好用，暂时打不开也不能据此判定跑路。
@@ -507,15 +504,12 @@
 
 <a id="chuixue"></a>
 
-### 07 · 吹雪云｜低价备用，先看 IPv6 和套餐规则
+### 07 · 吹雪云｜暂停推荐
 
-<p><a href="#rating-guide"><img src="assets/rating-4.svg" alt="主观推荐：4/5，点击查看评分说明" width="330"></a></p>
+官方频道指向吹雪云.com。复查了首页和同域注册链接，两处都停在安全验证，未看到账号表单。未找到频道确认的替代域名。[官方通知频道](https://t.me/s/chuixueyun)
 
-**推荐理由：** 低价备用有吸引力，需确认本地接入
-
-<p><kbd>低价备用</kbd>&nbsp; <kbd>留意 IPv6</kbd></p>
-
-🔗 [注册](https://xn--9kqs1lo79d.com/#/register?code=MT7w7Ayt) · [通知频道](https://t.me/s/chuixueyun)
+<details>
+<summary>历史套餐与评测</summary>
 
 **参考价格：通知频道宣传 2 元/月、128GB 起。**
 
@@ -542,13 +536,7 @@
 
 **已有问题说明：** 频道提到22:00～24:00部分地区会降速，移动可能延迟正常却速度下降，联通可能因路由变化出现延迟升高；还公布过故障补偿。这些也是判断备用价值的一部分。三网图见[海豚编号218](https://t.me/haitun_channel/2450)，该样本标注商家送测。
 
-#### 这家怎么选
-
-备用的价值是主力连不上时能接上。先买2元小月付，导入订阅，实际连过几个节点；买完一直没试，关键时刻仍可能用不上。
-
-电信用户先看IPv6要求和[编号218的三网图](https://t.me/haitun_channel/2450)。频道也写过晚高峰限速、路由变化和故障补偿，选择时把这些问题一起算进去。
-
-“吹雪”有同名条目，[其他历史帖子](https://t.me/s/haitun_channel?q=%23%E5%90%B9%E9%9B%AA%E4%BA%91)可能指向不同域名。这里对应“吹雪云.com”，不把另外一家同名服务的好评混过来。
+</details>
 
 <p align="right"><a href="#providers">返回目录 ↑</a></p>
 
@@ -556,17 +544,12 @@
 
 <a id="liangxin"></a>
 
-### 08 · 良心云｜下载与视频备用，流量门槛低
+### 08 · 良心云｜暂停推荐
 
-<p><a href="#rating-guide"><img src="assets/rating-4.svg" alt="主观推荐：4/5，点击查看评分说明" width="330"></a></p>
+官方频道列出的良心云.com 首页和同域注册链接在本次浏览器中均跳为空白页。未找到官方确认的备用面板。[官方频道](https://t.me/s/liangxin_yun)
 
-**推荐理由：** 低成本大流量，适合备用比较
-
-<p><kbd>大流量</kbd>&nbsp; <kbd>下载备用</kbd></p>
-
-🔗 [官方频道与入口](https://t.me/s/liangxin_yun)
-
-12 月 8 日核查时，频道列出的官网有品牌页面标题，但浏览器打开后显示空白。当前推荐先看公告，能进入账户并确认订阅可用后再考虑续费。
+<details>
+<summary>历史套餐与评测</summary>
 
 **参考套餐：2 元/100GB、4 元/500GB、6 元/1000GB 月付。** 来自2026年6月评测。
 
@@ -591,13 +574,7 @@
 
 **测试摘要：** 6月20日原文展示香港、新加坡4K加载及流媒体图。本文不把YouTube瞬时“连接速度”当作独立Speedtest成绩，也不把“无日志”等宣传当成经过审计的事实。
 
-#### 这家怎么选
-
-只想留一份备用，2元小包就够试；经常下载或看视频，再考虑6元1000GB。大流量确实便宜，但额度多不代表每个时段都能舒服地跑完。
-
-它有[多次复测](https://jichangblog.com/reviews-liangxinyun-7/)和[更早的记录](https://jichangblog.com/reviews-liangxinyun-5/)可对照。[与鲤云的比较视频](https://www.youtube.com/watch?v=RO0U10YZW24)由作者自称自费测试，可补充观看；本文没有逐帧复核。
-
-这类套餐适合分担视频和下载，先看自己的运营商表现再续。本文对应“良心云.com”，其他同名站点不合并评价。
+</details>
 
 <p align="right"><a href="#providers">返回目录 ↑</a></p>
 
@@ -670,15 +647,12 @@
 
 <a id="tag"></a>
 
-### 10 · TAG｜多地区出口与丰富落地类型
+### 10 · TAG｜暂停推荐
 
-<p><a href="#rating-guide"><img src="assets/rating-4.svg" alt="主观推荐：4/5，点击查看评分说明" width="330"></a></p>
+区域提示页列出 `tagxx.vip` 和 `tagweb.vip`，两者均停在等待页；原注册链接停在安全验证。旧频道名 `@tagnotif` 现展示其他品牌。另有两个旧域名已指向无关内容。[失效域名记录](#risk)
 
-**推荐理由：** 地区与出口选择多，留意付款周期
-
-<p><kbd>多地区</kbd>&nbsp; <kbd>家宽 / 商宽</kbd></p>
-
-🔗 [注册](https://tagss.pro/#/auth/rZcvLyyj) · [tagweb.vip](https://tagweb.vip/)（两处均遇访问验证）。评测：[长期记录](https://github.com/xiaoming2028/TAG-VPN) · [套餐与视频样本](https://gptvpnhelper.com/tag/)
+<details>
+<summary>历史套餐与评测</summary>
 
 **参考套餐：Special 162元/年，全年共200GB；Bronze 185元/季，每月250GB；Silver 114元/月，每月500GB。** 价格见[2026年8月资料](https://gptvpnhelper.com/tag/)。
 
@@ -708,13 +682,7 @@
 
 **可直接参考的样本：** 8月视频截图为4K 25帧，连接速度约216Mbps，1587帧丢1帧；它说明当次播放顺畅，不证明全部节点零丢包。具体口径与图见[原文](https://gptvpnhelper.com/tag/)。
 
-#### 这家怎么选
-
-TAG值得额外花钱的地方，是地区与落地选择多。经常换流媒体地区、需要不同出口，可以看[长期使用记录](https://github.com/xiaoming2028/TAG-VPN)；只用几个常见地区，低价主力往往就够了。
-
-低流量或备用可以研究Special，但200GB是全年总额；日常主力看Bronze，每月250GB、一次付185元。两种流量算法差很多，先按自己的用量算，再选付款周期。
-
-开发者要读[端口与地区限制](https://gptvpnhelper.com/tag/)。网页可用不代表SSH和所有邮件协议都能走。家宽也不是私人独享IP或账号保证。
+</details>
 
 <p align="right"><a href="#providers">返回目录 ↑</a></p>
 
@@ -827,15 +795,12 @@ TAG值得额外花钱的地方，是地区与落地选择多。经常换流媒�
 
 <a id="flowercloud"></a>
 
-### 13 · 花云 FlowerCloud｜多地区落地与低倍率实验节点
+### 13 · 花云 FlowerCloud｜暂停推荐
 
-<p><a href="#rating-guide"><img src="assets/rating-4.svg" alt="主观推荐：4/5，点击查看评分说明" width="330"></a></p>
+原入口和公开资料列出的备用域名均停在安全验证。另一个同名网页虽有邮箱和密码栏，但公开公告未能确认其归属，因此未列为登录入口。[公告频道](https://t.me/flower_cloud) · [历史域名记录](https://shadowrocket.one/flower-cloud-ss-trojan-iepl/) · [账号争议原帖](https://github.com/limbopro/Paolujichang/issues/395)
 
-**推荐理由：** 多地区选择丰富，留意节点倍率
-
-<p><kbd>多地区</kbd>&nbsp; <kbd>0.2 倍率</kbd></p>
-
-🔗 [入口（本次停在安全验证）](https://huacloud.dev/) · [公告频道](https://t.me/flower_cloud) · [2026年7月复测](https://baobaoap.com/archives/33.html) · [地区与历史资料](https://xiaofeiji.best/airports/flowercloud/)
+<details>
+<summary>历史套餐与评测</summary>
 
 #### 套餐价格
 
@@ -859,11 +824,7 @@ TAG值得额外花钱的地方，是地区与落地选择多。经常换流媒�
 | 39元档可月付，年付小档另有用途 | Plus较旧记录涨价、减流量，不能沿用旧单价 |
 | 有复测、拓扑与在线状态资料 | 过境线路判断含推测，不能写成已确认的物理专线归属 |
 
-#### 这家怎么选
-
-花云补的是多地区和落地类型选择。[复测文章](https://baobaoap.com/archives/33.html)同时写出了低倍率、地区和短板，[汇总页](https://xiaofeiji.best/airports/flowercloud/)可继续查历史反馈。
-
-普通主力先从39元Lite比较；确实需要较多视频、下载，再算58元Plus是否合适。0.2倍率可以省扣量，但要先确认对应节点在自己网络上能用。只有文字AI需求，先试现有低预算线路，不用为了冷门地区买大档。
+</details>
 
 <p align="right"><a href="#providers">返回目录 ↑</a></p>
 
@@ -877,15 +838,12 @@ TAG值得额外花钱的地方，是地区与落地选择多。经常换流媒�
 
 <a id="nexitally"></a>
 
-### 14 · Nexitally 奶昔｜历史资料丰富，也要看服务波动
+### 14 · Nexitally 奶昔｜暂停推荐
 
-<p><a href="#rating-guide"><img src="assets/rating-3.svg" alt="主观推荐：3/5，点击查看评分说明" width="330"></a></p>
+官方公告列过 `nxboom.com`，本次能打开品牌首页。点击登录或注册后均转至 `nxonearth.com`，停在安全验证，未看到账号表单。[官方频道的域名公告](https://t.me/s/Nexitally_Official?q=nxboom) · [服务文档](https://nexitally-1.gitbook.io/nexitally-wen-dang-zhong-xin)
 
-**推荐理由：** 历史资料丰富，近期状态与费用需核对
-
-<p><kbd>高预算</kbd>&nbsp; <kbd>关注近期状态</kbd></p>
-
-🔗 [服务文档](https://nexitally-1.gitbook.io/nexitally-wen-dang-zhong-xin) · [历史套餐档案](https://xiaofeiji.best/airports/nexitally/)
+<details>
+<summary>历史套餐与评测</summary>
 
 **第三方套餐参考：约74.55元/200GB、123.33元/500GB月付。不同套餐与可售情况按当前页面确认。**
 
@@ -908,13 +866,7 @@ TAG值得额外花钱的地方，是地区与落地选择多。经常换流媒�
 
 **历史数据怎么读：** [汇总页](https://xiaofeiji.best/airports/nexitally/)给出电信19.51、联通56.46、移动54.94的“MB”速度字段，并按多期样本汇总。来源单位只写MB，本文不自行补成确定MB/s；也不把其AI“100%”汇总等同于今天所有节点都可用。近期波动补充见[茶波更新](https://clashx.pro/nexitally-review/)。
 
-#### 这家怎么选
-
-奶昔有[三网与历史测速](https://clashx.pro/nexitally-review/)，同一篇文章也追加了2026年4～5月的服务波动。准备购买时，把后续更新读完，不只看早期好评。
-
-[档案](https://xiaofeiji.best/airports/nexitally/)列出不同价格和流量档位。不要拿低档价格、大档流量和历史最高速度，拼成一份实际买不到的“性价比套餐”。
-
-已用得顺的人按实际体验续。新用户先了解近期恢复情况和套餐可售性，再月付比较；高价本身不足以把它放成本页默认首选。
+</details>
 
 <p align="right"><a href="#providers">返回目录 ↑</a></p>
 
@@ -982,7 +934,7 @@ TAG值得额外花钱的地方，是地区与落地选择多。经常换流媒�
 
 **万达云已列入购买黑名单，请勿充值或续费。** 9 月已有节点失效、工单和客服失联的投诉，11 月的公开复核仍报告服务不可用。部分来源将其列为跑路，另一些仍标为高风险。黑名单依据的是持续交付风险，运营方是否正式停运仍缺少一手公告。[原始反馈](https://github.com/limbopro/Paolujichang/issues/318) · [11 月复核](https://haiwanai.com/paolu/wandayun-paolu-evidence-20261119/) · [12 月风险名单](https://gfwoff.org/jichang-paolu-lists/)
 
-本期暂停推荐 [U1S1](#u1s1) 和[宇宙云](#yuzhou)。花云另有用户报告账号和剩余服务被移除，续费前请核对账户和工单处理结果。[花云用户原帖](https://github.com/limbopro/Paolujichang/issues/395)
+[U1S1](#u1s1) 因注册异常、[宇宙云](#yuzhou) 因订阅交付投诉暂停推荐。另外五家因会员入口待核实撤下推荐，见[逐家记录](#entry-check)。花云另有用户报告账号和剩余服务被移除，续费前请核对账户和工单处理结果。[花云用户原帖](https://github.com/limbopro/Paolujichang/issues/395)
 
 ### 其他历史反馈
 
@@ -998,8 +950,6 @@ TAG值得额外花钱的地方，是地区与落地选择多。经常换流媒�
 ## 最后怎么买
 
 **只买一家，主要用 ChatGPT 就先试 FlyBit。** 如果还经常看视频、想找 20 元内的综合主力，可以先看守候网络。
-
-**需要备用时，先核对能否进入账户。** 吹雪云入口本次停在安全验证，良心云入口在本次浏览器里显示空白。[查看逐家核查结果](#entry-check)
 
 **工作依赖AI：少折腾，比多买流量重要。** 先把目标服务的登录、持续对话、文件上传和代码工具跑通，再看晚上是否频繁断连。测速只能回答速度，不能替你回答这些问题。
 
@@ -1057,6 +1007,8 @@ TAG值得额外花钱的地方，是地区与落地选择多。经常换流媒�
 
 <details>
 <summary>更新记录</summary>
+
+- **2026-12-08**：复查吹雪云、良心云、TAG、花云和奶昔的公告与备用入口。五家暂撤出选购推荐，逐家保留核查原因和历史资料。
 
 - **2026-12-08**：逐家复核 16 家服务入口，更换失效链接并公开购买黑名单、注册异常及订阅交付反馈。
 
