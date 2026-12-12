@@ -38,7 +38,7 @@
 
 ## 更新在线比价台
 
-[比价台](https://oxwwxo.github.io/VPN-suggestions/)由 GitHub Pages 托管。合入 main 的比价工具变更通过检查后，发布流程只复制 tools/compare.html 作为站点首页。更新方案数量时一并修改首页按钮 assets/compare-online.svg 和网页标题下的数字。
+[比价台](https://oxwwxo.github.io/VPN-suggestions/)由 GitHub Pages 托管。合入 main 的比价工具变更通过检查后，发布流程只复制 tools/compare.html 作为站点首页。更新方案数量时一并修改首页按钮 assets/compare-banner.svg 和网页标题下的数字。
 
 [比价台源码](tools/compare.html)中的 `catalog` 存放历史样本。每行是套餐名、额度、按月/季/半年/年排列的价格，以及可选的类型。缺失周期用 `null` 或省略末尾空位。`pack` 为不限时总量，`annual` 为年度总量，`home` 为住宅候选，`static` 为美国静态住宅。未指定单位时按 GB。
 
