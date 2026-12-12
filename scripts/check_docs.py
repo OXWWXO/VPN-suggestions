@@ -1,10 +1,11 @@
-"""Check local Markdown links, GitHub-style heading anchors and SVG XML.
+"""Check local Markdown links, GitHub-style heading anchors, SVG XML and the offline offer catalog.
 
 Standard library only; Python 3.9+. External URLs and network state are not checked.
 """
 from collections import Counter
 from html import unescape
 from pathlib import Path
+import json
 import re
 import sys
 from urllib.parse import unquote, urlsplit
@@ -42,6 +43,65 @@ def references(text):
             yield value
 
 
+def check_catalog(contents, errors):
+    """Keep offers in the offline tool consistent with the public directory."""
+    readme = contents.get(ROOT / 'README.md', '')
+    directory = readme.partition('<a id="providers"></a>')[2]
+    active, marker, remainder = directory.partition('<a id="on-hold"></a>')
+    if not marker:
+        errors.append('README: missing directory or on-hold anchor')
+        return
+
+    def ids(text):
+        return re.findall(r'\[\d{2} [^]]+\]\(#([\w-]+)\)', text)
+
+    allowed = ids(active)
+    held = ids(remainder.partition('<details>')[0])
+    entries = re.findall(r'<a id="([\w-]+)"></a>\s+### \d{2} · ', readme)
+    if Counter(allowed + held) != Counter(entries) or len(entries) != len(set(entries)):
+        errors.append('README: directory must list each numbered review exactly once')
+
+    try:
+        source = (ROOT / 'tools/compare.html').read_text(encoding='utf-8')
+        data = source.split('<script id="catalog" type="application/json">', 1)[1]
+        catalog = json.loads(data.split('</script>', 1)[0])
+    except (OSError, IndexError, ValueError) as exc:
+        errors.append(f'compare.html: cannot read catalog: {exc}')
+        return
+    if not isinstance(catalog, dict) or set(catalog) != set(allowed):
+        errors.append('compare.html: catalog must contain only and all active providers')
+        return
+    count = 0
+    for slug, item in catalog.items():
+        if not isinstance(item, dict) or not all(item.get(k) for k in ('name', 'date', 'note', 'plans')):
+            errors.append(f'compare.html: missing metadata or plans for {slug}')
+            continue
+        if item.get('unit', 'GB') not in ('GB', 'GiB') or not isinstance(item['plans'], list):
+            errors.append(f'compare.html: invalid unit or plans for {slug}')
+            continue
+        for row in item['plans']:
+            if not isinstance(row, list) or len(row) not in (3, 4):
+                errors.append(f'compare.html: bad plan for {slug}')
+                continue
+            name, quota, prices = row[:3]
+            kind = row[3] if len(row) == 4 else 'normal'
+            if (not name or type(quota) is not int or quota <= 0
+                    or kind not in ('normal', 'home', 'static', 'pack', 'annual')
+                    or not isinstance(prices, list) or not 1 <= len(prices) <= 4
+                    or not any(prices)
+                    or any(p is not None and (type(p) not in (float, int) or p <= 0)
+                           for p in prices)
+                    or (kind == 'pack' and len(prices) != 1)
+                    or (kind == 'annual' and prices[:3] != [None, None, None])):
+                errors.append(f'compare.html: invalid offer for {slug}: {row}')
+                continue
+            count += sum(p is not None for p in prices)
+    for path in ('README.md', 'docs/comparison.md'):
+        if f'{len(allowed)} 家' not in contents.get(ROOT / path, '') or f'{count} 种' not in contents.get(ROOT / path, ''):
+            errors.append(f'{path}: check advertised count of {len(allowed)} providers and {count} offers')
+    print(f'Catalog: {len(allowed)} providers, {count} offers, {len(held)} on hold.')
+
+
 def main():
     documents = sorted(p for p in ROOT.rglob('*.md') if '.git' not in p.parts)
     contents = {}
@@ -73,6 +133,7 @@ def main():
                 if unquote(parsed.fragment) not in anchors(contents[target]):
                     errors.append(f'{doc.relative_to(ROOT)}: missing anchor: {href}')
 
+    check_catalog(contents, errors)
     vectors = sorted(ROOT.rglob('*.svg'))
     for vector in vectors:
         try:
@@ -88,7 +149,7 @@ def main():
         print('\n'.join(errors))
         return 1
     print(f'Passed: {len(documents)} Markdown files, {count} local links, {len(vectors)} SVG files.')
-    print('Scope: local links/anchors and SVG XML; external URLs, prices and service availability are not checked.')
+    print('Scope: local links/anchors, SVG XML and catalog structure; external URLs, prices and service availability are not checked.')
     return 0
 
 

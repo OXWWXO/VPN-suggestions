@@ -24,7 +24,9 @@
 </p>
 
 > [!WARNING]
-> **[万达云列入黑名单](#risk)，请勿充值或续费。**<br>U1S1、宇宙云等 [7 家暂停推荐](#on-hold)。
+> **[万达云列入黑名单](#risk)，勿充值或续费。**<br>U1S1、宇宙云等 [7 家暂停推荐](#on-hold)。
+
+**[下载离线比价台](https://github.com/OXWWXO/VPN-suggestions/raw/refs/heads/main/tools/compare.html)**　填用量、倍率和预算，比较 9 家的 79 种付款方案。保存 HTML 后用浏览器打开。[直接看五个算例](docs/comparison.md#cases)
 
 **主要用 ChatGPT，首选 [FlyBit](#flybit)**，参考月付 **15 元 / 128 GiB**。11 月 4 日的日本、美国节点对话记录较好。11 月 29 日商家换过节点，试用时记得在常用时段跑一次长对话。
 
@@ -45,7 +47,9 @@
 
 ## 16 家服务商目录与参考价
 
-**点服务商名称看详情，点「注册」或「官网」前往对应网站。** 表中列出一次实际付款额。套餐来自不同日期的公开资料，下单前请核对结算页。部分链接带邀请码，原评测可能包含商业合作。[入口说明](docs/faq.md#官网入口为什么带-code)
+[设备与试用限制](docs/comparison.md#matrix) · [按运营商找评测](docs/comparison.md#network) · [不同报价怎么选](docs/comparison.md#conflicts) · [原始来源](#evidence)
+
+**点服务商名称看详情，点「注册」或「官网」前往对应网站。** 表中为单次参考标价，未计手续费。套餐来自不同日期的公开资料，下单前请核对结算页。部分链接带邀请码，原评测可能包含商业合作。[入口说明](docs/faq.md#官网入口为什么带-code)
 
 ### 9 家可选服务
 
@@ -56,8 +60,8 @@
 | **[12 苏菲家宽](#sufe)**<br>[注册](https://www.sufe.pro/register?code=91TGejUv) | **20 元/月** · 250 GB<br>美国静态住宅出口 |
 | **[16 NIVA](#niva)**<br>[注册](https://niva.sh/r/ry5j) | **8.8 元/月** · 100 GB<br>多地区家宽，先核对地区 |
 | **[09 iKuuu](#ikuuu)**<br>[注册](https://ikuuu.top/auth/register?code=BzrJ) | **1 元/天** · 30 GB<br>月付 12 元，每 30 天 300 GB |
-| **[05 悠兔](#youtu)**<br>[官网](https://tw.youtu1.com/) | **39 元/月** · 150 GB<br>年包 199 元，全年 200 GB |
-| **[06 BoostNet](#boostnet)**<br>[官网](https://888.boostnet2.com/) | **49 元/月** · 200 GB<br>年付 200 元，每月 20 GB |
+| **[05 悠兔](#youtu)**<br>[官网](https://tw.youtu1.com/) | **210 元/半年** · 每月 150 GB<br>年包 199 元，全年 200 GB |
+| **[06 BoostNet](#boostnet)**<br>[官网](https://888.boostnet2.com/) | **260 元/半年** · 每月 200 GB<br>年付 200 元，每月 20 GB |
 | **[11 白月光](#byg)**<br>[注册](https://www.bygcloud.com/register?invite_code=fRx8KXXq) | **99 元/季** · 每月 100 GB<br>12 月 8 日标价，留意售后 |
 | **[15 WgetCloud](#wgetcloud)**<br>[官网](https://wgetcloud.ltd/) | **237 元/季起**（第三方参考价）<br>官方基础季付每 30 天 230 GB |
 
@@ -271,7 +275,7 @@
 
 主要用 ChatGPT，可以先试一个日本或美国节点。在平常使用的时段打开一段已有对话，连续追问几轮，看回答是否及时开始、长回复能否完整显示。平时会读文档的话，再上传一份小文件并追问其中的内容。[新手导入与验证步骤](docs/getting-started.md)
 
-如果常用功能都顺畅，可以续 15 元月付档。只偶尔使用、一个月用不完额度，再考虑不限时包。
+只用两个月，15 元月付两次合计 30 元，比 36 元总量包少 6 元。连续用三个月且合计不超过 128 GiB，再考虑总量包。[比较三种周期](docs/comparison.md#cases)
 
 <p align="right"><a href="#providers">返回目录 ↑</a></p>
 
@@ -398,12 +402,14 @@
 | 方案 | 参考付款金额 | 流量 | 资料口径 |
 | --- | ---: | ---: | --- |
 | 轻量年包 | 199元/年 | **全年总共200GB** | 两份资料一致 |
-| 150GB档 | 39元/月；210元/半年；400元/年 | 150GB/月 | 月付来自9月21日评测；较新GitHub列半年付与年付 |
+| 基础档 | 300 元/年 | 50 GB/月 | 12 月 4 日清单 |
+| 150GB档 | 39元/月；210元/半年；400元/年 | 150GB/月 | 月付为旧评测记录。12 月 4 日清单列半年付与年付 |
 | 300GB档 | 170元/季；320元/半年；600元/年 | 300GB/月 | 本次读取的GitHub条目 |
 | 500GB档 | 79元/月；220元/季；420元/半年；800元/年 | 500GB/月 | 月付为评测记录；其他周期见GitHub |
-| 1000GB档 | 119元/月 | 1000GB/月 | 两份资料一致 |
+| 大流量档 | 119 元/月，350 元/季，650 元/半年 | 1000 GB/月 | 月付见两份资料，季付和半年付见 12 月 4 日清单 |
+| 团队档 | 366 元/月，880 元/季 | 1500 GB/月 | 12 月 4 日清单 |
 
-来源：[评测页](https://gptvpnhelper.com/youtu/)与[GitHub条目](https://github.com/hwanz/SSR-V2ray-Trojan)。两页在部分价格、协议与开放周期上有差异，因此上表分别标来源；39元月付是否仍可新购要看当前后台，不写成确定在售。
+来源：[评测页](https://gptvpnhelper.com/youtu/)与[12 月 4 日清单](https://github.com/hwanz/SSR-V2ray-Trojan/tree/c1ecb5fe98232ec5938fe69ebf2e336d259241e4)。两页在部分价格、协议与开放周期上有差异，因此上表分别标来源；39元月付是否仍可新购要看当前后台，不写成确定在售。
 
 #### 优势与不足
 
@@ -441,7 +447,7 @@
 | 1000 GB | 129 元/月<br>350 元/季 | 660 元/半年<br>939 元/年 |
 | 1500 GB团队档 | 388 元/月<br>888 元/季 | —<br>— |
 
-价格取[2026-09-28更新的测速文章](https://jichangtuijian.com/boostnet)。该来源另记录支付手续费6%～9%；不同入口最终实付以结算页为准，不拿表中标价当含费总价。
+上表取自[9 月 28 日文章](https://jichangtuijian.com/boostnet)，当时记录了 6%～9% 手续费。[12 月 4 日清单](https://github.com/hwanz/SSR-V2ray-Trojan/tree/c1ecb5fe98232ec5938fe69ebf2e336d259241e4)写 2%～5%，200 GB 档仅列半年付与年付。**49 元月付和 140 元季付能否新购待核。** [三份报价对照](docs/comparison.md#conflicts)
 
 #### 优势与不足
 
@@ -456,7 +462,7 @@
 
 [历史合集](https://jichangtuijian.com/boostnet)包含9月15日移动、5月2日三网测试；[另一评测](https://gptvpnhelper.com/boostnet/)有7月的下载、解锁图。不同地区仍有低速和平台例外，所以不把“主流解锁”写成全部节点保证。
 
-预算从20元提高到50元左右，BoostNet值得加入主力比较。先从200GB档试，客户端尽量按服务方当前建议选择；只需要少量备用，才考虑200元年包。资料对海外可用性有冲突，境外使用先核对当前入口，不能照旧介绍直接买。
+预算上限是每次 50 元，就先确认 200 GB 档是否开放月付。若最低需付半年 260 元，折合月费约 43.33 元，仍会超过单次预算。考虑 200 元年付备用时，先确认每月 20 GB 够用。境外使用情况的资料有冲突，先在实际网络下试用。
 
 <p align="right"><a href="#providers">返回目录 ↑</a></p>
 
@@ -852,6 +858,8 @@
 | 优质<br>267 元 | 季付 250 GB<br>年付 320 GB | 300 Mbps<br>公网 IP 4个<br>并发 800 |
 | 精品<br>297 元 | 季付 270 GB<br>年付 360 GB | 500 Mbps<br>公网 IP 5个<br>并发 1500 |
 
+**季价资料有分歧。** 第三方清单对基础档的价格、额度和周期记录不一。工具沿用下文的估算，付款前先看[三份资料的差异](docs/comparison.md#conflicts)。
+
 **规格取[官方套餐说明](https://help-info.wgetcloud.org/zh/article/5awx6asq5yy65yirloacies7gos5ioikguecuseo5zcr6lst5lmw5rwb56ilkq-1oeyl5w/)，本次读取于2026-10-02；价格取[第三方8月资料](https://gptvpnhelper.com/wgetcloud/)。** 官方公开帮助页没有金额，当前价需在会员中心核对。第三方基础档写200GB，与官方季付230GB不同，这里采用官方流量；不把两份资料当作本文已看到的完整在售订单。
 
 #### 优势与不足
@@ -880,6 +888,8 @@
 <a id="risk"></a>
 
 ## 购买黑名单与风险记录
+
+[入口、交付、退款异常或恢复反馈](https://github.com/OXWWXO/VPN-suggestions/issues/new?template=risk.yml) · [复核标准](CONTRIBUTING.md#review) · [连接故障怎么查](docs/comparison.md#triage)
 
 **失效域名黑名单**　历史 TAG 清单中的 `tagss04.pro`（域名停放广告）和 `user.taggood-5.xyz`（无关视频及下载提示）已失去入口用途。请从收藏夹移除，不要在这两个地址登录、付款或下载文件。此警示仅针对具体域名。
 
@@ -918,6 +928,8 @@
 <a id="evidence"></a>
 
 ## 评测来源
+
+[按电信、联通、移动找测试](docs/comparison.md#network) · [参考的 10 个高星项目及筛选方法](docs/references.md)
 
 <details>
 <summary><strong>展开原始评测、日期与测试环境</strong></summary>
@@ -959,6 +971,8 @@
 
 <details>
 <summary>更新记录</summary>
+
+- **2026-12-12** · 新增离线比价台、五个预算算例、九家限制对照和交付异常反馈。对照公开清单，悠兔与 BoostNet 的部分月价移至历史对照。未重新购买、登录核价或测速。
 
 - **2026-12-12** · 新增横屏和手机封面、四张用途导航票与章节插画。合并价格表和目录，分列 9 家可选服务与 7 家暂停推荐服务。沿用 12 月 8 日的入口核查结果，未重新核价或测速。
 

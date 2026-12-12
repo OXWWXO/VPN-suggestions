@@ -14,6 +14,10 @@
 
 不能这样推断。不同服务有不同网络、地区和账号要求。同一个服务也要分开看首页、登录、消息、上传和桌面端。页面已有历史样本不代表今天所有节点仍可用。
 
+## 年付 200 GB 和每月 20 GB，哪个更适合备用？
+
+每月都用 18 GB，一年要 216 GB。若只在两次出差时各用 60 GB，全年共用额度更灵活。先核对最大单月用量，再对照[算例和倍率](comparison.md#cases)。
+
 ## 年付更便宜，为什么先试月付？
 
 折算价低需要一次支付更高金额；本地接入和服务需求还没验证时，先用支持的小额周期取得自己的结果。是否退款、能否升级和剩余流量怎么处理，要在付款前查规则。
@@ -42,4 +46,4 @@
 
 ## 如何反馈价格过期或使用异常？
 
-从 [Issue 模板](https://github.com/OXWWXO/VPN-suggestions/issues/new/choose)选“价格与资料更正”或“使用体验”。提交日期、来源和场景，密码、订阅 URL、订单和 Cookie 留在本地。模板不会要求上传这些凭据。
+已付款却没拿到订阅、退款失联或服务恢复，用[状态复核模板](https://github.com/OXWWXO/VPN-suggestions/issues/new?template=risk.yml)。其他情况从 [Issue 模板](https://github.com/OXWWXO/VPN-suggestions/issues/new/choose)选“价格与资料更正”或“使用体验”。提交日期、来源和场景，密码、订阅 URL、订单和 Cookie 留在本地。模板不会要求上传这些凭据。
