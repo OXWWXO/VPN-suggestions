@@ -1,4 +1,4 @@
-"""Check local Markdown links, GitHub-style heading anchors, SVG XML and the offline offer catalog.
+"""Check local Markdown links, GitHub-style heading anchors, SVG XML and the offer catalog.
 
 Standard library only; Python 3.9+. External URLs and network state are not checked.
 """
@@ -44,7 +44,7 @@ def references(text):
 
 
 def check_catalog(contents, errors):
-    """Keep offers in the offline tool consistent with the public directory."""
+    """Keep offers in the calculator consistent with the public directory."""
     readme = contents.get(ROOT / 'README.md', '')
     directory = readme.partition('<a id="providers"></a>')[2]
     active, marker, remainder = directory.partition('<a id="on-hold"></a>')
@@ -53,7 +53,8 @@ def check_catalog(contents, errors):
         return
 
     def ids(text):
-        return re.findall(r'\[\d{2} [^]]+\]\(#([\w-]+)\)', text)
+        return re.findall(r'\[[^]]+\]\(#([\w-]+)\)', '\n'.join(
+            line for line in text.splitlines() if line.startswith('| ')))
 
     allowed = ids(active)
     held = ids(remainder.partition('<details>')[0])
@@ -96,8 +97,18 @@ def check_catalog(contents, errors):
                 errors.append(f'compare.html: invalid offer for {slug}: {row}')
                 continue
             count += sum(p is not None for p in prices)
+    site = 'https://oxwwxo.github.io/VPN-suggestions/'
+    for path in ('README.md', 'docs/comparison.md', 'docs/getting-started.md', 'docs/references.md'):
+        doc = contents.get(ROOT / path, '')
+        if site not in doc or 'tools/compare.html' in doc:
+            errors.append(f'{path}: link to the published calculator, not its source')
+    badge = ROOT / 'assets/compare-online.svg'
+    counts = {'tools/compare.html': source, 'assets/compare-online.svg':
+              badge.read_text(encoding='utf-8') if badge.exists() else ''}
     for path in ('README.md', 'docs/comparison.md'):
-        if f'{len(allowed)} 家' not in contents.get(ROOT / path, '') or f'{count} 种' not in contents.get(ROOT / path, ''):
+        counts[path] = contents.get(ROOT / path, '')
+    for path, text in counts.items():
+        if f'{len(allowed)} 家' not in text or f'{count} 种' not in text:
             errors.append(f'{path}: check advertised count of {len(allowed)} providers and {count} offers')
     print(f'Catalog: {len(allowed)} providers, {count} offers, {len(held)} on hold.')
 

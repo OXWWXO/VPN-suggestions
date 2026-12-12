@@ -7,9 +7,9 @@
 
 <p align="center">
   <a href="docs/getting-started.md"><strong>新手入门</strong></a>&nbsp; ·
-  <a href="#providers"><strong>目录比价</strong></a>&nbsp; ·
-  <a href="#entry-check"><strong>入口核查</strong></a>&nbsp; ·
-  <a href="#evidence"><strong>来源</strong></a>
+  <a href="https://oxwwxo.github.io/VPN-suggestions/"><strong>在线比价</strong></a>&nbsp; ·
+  <a href="#providers"><strong>全部目录</strong></a>&nbsp; ·
+  <a href="#risk"><strong>风险</strong></a>
 </p>
 
 <a id="quick-picks"></a>
@@ -23,47 +23,54 @@
   <a href="#niva"><img src="assets/ticket-niva.webp" width="49%" alt="多地区家宽 · NIVA Network"></a>
 </p>
 
+<p align="center">
+  <a href="https://oxwwxo.github.io/VPN-suggestions/"><img src="assets/compare-online.svg" width="99%" alt="在线比价 · 9 家服务商，79 种方案"></a>
+</p>
+
 > [!WARNING]
-> **[万达云列入黑名单](#risk)，勿充值或续费。**<br>U1S1、宇宙云等 [7 家暂停推荐](#on-hold)。
-
-**[下载离线比价台](https://github.com/OXWWXO/VPN-suggestions/raw/refs/heads/main/tools/compare.html)**　填用量、倍率和预算，比较 9 家的 79 种付款方案。保存 HTML 后用浏览器打开。[直接看五个算例](docs/comparison.md#cases)
-
-**主要用 ChatGPT，首选 [FlyBit](#flybit)**，参考月付 **15 元 / 128 GiB**。11 月 4 日的日本、美国节点对话记录较好。11 月 29 日商家换过节点，试用时记得在常用时段跑一次长对话。
-
-**日常上网、看视频，先看[守候网络](#sntp)**，参考月付 **18 元 / 100 GB**。5 月评测里有多档流量可选。常用低倍率节点的话，先看实际扣量，再决定要不要升档。
+> **[请勿向万达云充值或续费](#risk)**。另有 [7 家暂停推荐](#on-hold)。
 
 <a id="isp-picks"></a>
 
 ## 家宽强烈推荐
 
-**[苏菲家宽](#sufe) · 美国静态住宅 IP**<br>
-5 月评测里的静态家宽档为 **20 元/月，250 GB**。9.9 元档走普通机房。需要固定出口时，先确认下单页写明「美国静态家宽」。[查看三网评测](#sufe) · [注册](https://www.sufe.pro/register?code=91TGejUv)
+- **[苏菲家宽](#sufe)**　美国静态住宅 · 20 元/月
+- **[NIVA Network](#niva)**　多地区家宽 · 8.8 元/月起
 
-**[NIVA Network](#niva) · 小预算试多地区家宽**<br>
-7 月资料里的入门档为 **8.8 元/月，100 GB**。先确认目标地区在入门档内，再考虑 300 GB 档。[查看套餐](#niva) · [注册](https://niva.sh/r/ry5j)
+<details>
+<summary>下单前看什么？</summary>
+
+- [苏菲家宽](#sufe)的 9.9 元档是普通机房。5 月资料中，美国静态家宽 20 元档每月 250 GB。
+- [NIVA](#niva) 的 8.8 元档每月 100 GB，来自 7 月资料。先确认目标地区。
+- [FlyBit](#flybit) 的日美对话记录早于 11 月 29 日换节点，试用时先跑一次长对话。
+- [守候网络](#sntp)有低倍率节点，用一晚看看实际扣量，再决定流量档位。
+
+[试算固定住宅费用](https://oxwwxo.github.io/VPN-suggestions/?preset=home) · [查看五个算例](docs/comparison.md#cases)
+
+</details>
 
 <a id="providers"></a>
 <a id="all-prices"></a>
 
-## 16 家服务商目录与参考价
+## 16 家服务商目录
 
-[设备与试用限制](docs/comparison.md#matrix) · [按运营商找评测](docs/comparison.md#network) · [不同报价怎么选](docs/comparison.md#conflicts) · [原始来源](#evidence)
+参考价未含手续费，部分链接带邀请码。[说明](docs/faq.md#官网入口为什么带-code)
 
-**点服务商名称看详情，点「注册」或「官网」前往对应网站。** 表中为单次参考标价，未计手续费。套餐来自不同日期的公开资料，下单前请核对结算页。部分链接带邀请码，原评测可能包含商业合作。[入口说明](docs/faq.md#官网入口为什么带-code)
-
-### 9 家可选服务
-
-| 服务商与入口 | 参考实付与流量 |
+| 服务商与入口 | 参考价 · 月流量 |
 | --- | --- |
-| **[02 FlyBit](#flybit)**<br>[注册](https://www.fastfastfast.best/register?code=szFx8WJU) | **15 元/月** · 128 GiB<br>不限时包 36 元 / 128 GiB |
-| **[01 守候](#sntp)**<br>[注册](https://ncdn1.sntp.uk/auth/register?code=Zp1I34l1) | **18 元/月** · 100 GB<br>适合 20 元以内试主力线路 |
-| **[12 苏菲家宽](#sufe)**<br>[注册](https://www.sufe.pro/register?code=91TGejUv) | **20 元/月** · 250 GB<br>美国静态住宅出口 |
-| **[16 NIVA](#niva)**<br>[注册](https://niva.sh/r/ry5j) | **8.8 元/月** · 100 GB<br>多地区家宽，先核对地区 |
-| **[09 iKuuu](#ikuuu)**<br>[注册](https://ikuuu.top/auth/register?code=BzrJ) | **1 元/天** · 30 GB<br>月付 12 元，每 30 天 300 GB |
-| **[05 悠兔](#youtu)**<br>[官网](https://tw.youtu1.com/) | **210 元/半年** · 每月 150 GB<br>年包 199 元，全年 200 GB |
-| **[06 BoostNet](#boostnet)**<br>[官网](https://888.boostnet2.com/) | **260 元/半年** · 每月 200 GB<br>年付 200 元，每月 20 GB |
-| **[11 白月光](#byg)**<br>[注册](https://www.bygcloud.com/register?invite_code=fRx8KXXq) | **99 元/季** · 每月 100 GB<br>12 月 8 日标价，留意售后 |
-| **[15 WgetCloud](#wgetcloud)**<br>[官网](https://wgetcloud.ltd/) | **237 元/季起**（第三方参考价）<br>官方基础季付每 30 天 230 GB |
+| **[FlyBit](#flybit)** · [注册](https://www.fastfastfast.best/register?code=szFx8WJU) | **15 元/月** · 128&nbsp;GiB |
+| **[守候](#sntp)** · [注册](https://ncdn1.sntp.uk/auth/register?code=Zp1I34l1) | **18 元/月** · 100&nbsp;GB |
+| **[苏菲家宽](#sufe)** · [注册](https://www.sufe.pro/register?code=91TGejUv) | **20 元/月** · 250&nbsp;GB |
+| **[NIVA](#niva)** · [注册](https://niva.sh/r/ry5j) | **8.8 元/月** · 100&nbsp;GB |
+| **[iKuuu](#ikuuu)** · [注册](https://ikuuu.top/auth/register?code=BzrJ) | **12 元/月** · 300&nbsp;GB¹ |
+| **[悠兔](#youtu)** · [官网](https://tw.youtu1.com/) | **210 元/半年** · 150&nbsp;GB |
+| **[BoostNet](#boostnet)** · [官网](https://888.boostnet2.com/) | **260 元/半年** · 200&nbsp;GB |
+| **[白月光](#byg)** · [注册](https://www.bygcloud.com/register?invite_code=fRx8KXXq) | **99 元/季** · 100&nbsp;GB |
+| **[WgetCloud](#wgetcloud)** · [官网](https://wgetcloud.ltd/) | **约 237 元/季** · 230&nbsp;GB¹ |
+
+¹ iKuuu 和 WgetCloud 每 30 天重置。
+
+[设备限制](docs/comparison.md#matrix) · [三网评测](docs/comparison.md#network) · [报价差异](docs/comparison.md#conflicts) · [来源](#evidence)
 
 <a id="on-hold"></a>
 
@@ -971,6 +978,8 @@
 
 <details>
 <summary>更新记录</summary>
+
+- **2026-12-12** · 比价台可直接在线使用。首页保留常用入口和参考价，购买提示可按需展开。
 
 - **2026-12-12** · 新增离线比价台、五个预算算例、九家限制对照和交付异常反馈。对照公开清单，悠兔与 BoostNet 的部分月价移至历史对照。未重新购买、登录核价或测速。
 

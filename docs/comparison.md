@@ -2,9 +2,18 @@
 
 [返回首页](../README.md) · [九家限制对照](#matrix) · [价格分歧](#conflicts) · [三网样本](#network) · [故障判断](#triage)
 
-**[下载离线比价台](https://github.com/OXWWXO/VPN-suggestions/raw/refs/heads/main/tools/compare.html)**。若看到代码，在[文件页](../tools/compare.html)点右上角下载图标，把 HTML 保存到本地后用浏览器打开。无需安装、登录或填写订阅地址。计算不联网，只有主动点击资料链接才会访问 GitHub。
+**[打开在线比价台](https://oxwwxo.github.io/VPN-suggestions/)**　选个场景，直接看结果。
 
-输入每月实际用量、节点倍率、使用月数和每次最多愿意付的钱。先看每家符合条件的最低价，再选一家展开所有周期。**同一档的月付和季付按两种付款方案计。** 当前快照含 9 家、79 种组合，未计优惠、手续费、重置费用与额外 IP 费用。只比较账面开销，无法判断实时库存、速度或账号体验。
+[三个月轻用](https://oxwwxo.github.io/VPN-suggestions/?preset=light) · [固定住宅](https://oxwwxo.github.io/VPN-suggestions/?preset=home) · [全年备用](https://oxwwxo.github.io/VPN-suggestions/?preset=backup) · [双倍率视频](https://oxwwxo.github.io/VPN-suggestions/?preset=video)
+
+<details>
+<summary>9 家服务商、79 种方案，费用怎么算？</summary>
+
+填写用量、预算和使用月数。每家先显示一档，点开报价选「只看这家」可比较其他周期。倍率、服务商和套餐类型在「更多筛选」中。
+
+同一档的月付和季付分别计算。不含优惠、手续费、重置费用和额外 IP 费用。价格来自历史记录，库存与售价请以结算页为准。用量和预算仅在浏览器中计算。
+
+</details>
 
 <a id="cases"></a>
 
@@ -20,7 +29,7 @@
 | 2 个月 | 30 元 | 36 元，还剩约 77.44 GB |
 | 3 个月 | 45 元，季付则为 42 元 | 36 元，还剩约 47.44 GB |
 
-**到第三个月，总量包才比连续月付便宜。** 前提是这三个月合计不超过 128 GiB，约等于 137.44 GB。若每月用 50 GB，三个月合计 150 GB，36 元包就不够。相同的 128 GiB 季付档每月重新给额度，42 元可覆盖这三个月。先在比价台点「三个月轻用」，再把月用量从 30 改成 50，就能看到变化。
+**到第三个月，总量包才比连续月付便宜。** 前提是这三个月合计不超过 128 GiB，约等于 137.44 GB。若每月用 50 GB，三个月合计 150 GB，36 元包就不够。相同的 128 GiB 季付档每月重新给额度，42 元可覆盖这三个月。打开[三个月轻用](https://oxwwxo.github.io/VPN-suggestions/?preset=light)，把月用量从 30 改成 50，就能看到变化。
 
 ### 年费只差一元，选哪个？
 
