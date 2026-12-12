@@ -6,8 +6,12 @@
 </picture>
 
 <p align="center">
+  <a href="https://oxwwxo.github.io/VPN-suggestions/"><img src="assets/compare-online.svg" width="100%" alt="按预算选套餐 · 9 家服务商，79 种方案 · 立即比价"></a>
+</p>
+
+<p align="center">
   <a href="docs/getting-started.md"><strong>新手入门</strong></a>&nbsp; ·
-  <a href="https://oxwwxo.github.io/VPN-suggestions/"><strong>在线比价</strong></a>&nbsp; ·
+  <a href="#entry-check"><strong>入口核查</strong></a>&nbsp; ·
   <a href="#providers"><strong>全部目录</strong></a>&nbsp; ·
   <a href="#risk"><strong>风险</strong></a>
 </p>
@@ -21,10 +25,6 @@
   <a href="#sntp"><img src="assets/ticket-sntp.webp" width="49%" alt="日常主力 · 守候网络"></a><br>
   <a href="#sufe"><img src="assets/ticket-sufe.webp" width="49%" alt="美国静态家宽 · 苏菲家宽"></a>
   <a href="#niva"><img src="assets/ticket-niva.webp" width="49%" alt="多地区家宽 · NIVA Network"></a>
-</p>
-
-<p align="center">
-  <a href="https://oxwwxo.github.io/VPN-suggestions/"><img src="assets/compare-online.svg" width="99%" alt="在线比价 · 9 家服务商，79 种方案"></a>
 </p>
 
 > [!WARNING]
