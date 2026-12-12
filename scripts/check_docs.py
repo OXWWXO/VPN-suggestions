@@ -102,8 +102,8 @@ def check_catalog(contents, errors):
         doc = contents.get(ROOT / path, '')
         if site not in doc or 'tools/compare.html' in doc:
             errors.append(f'{path}: link to the published calculator, not its source')
-    badge = ROOT / 'assets/compare-online.svg'
-    counts = {'tools/compare.html': source, 'assets/compare-online.svg':
+    badge = ROOT / 'assets/compare-banner.svg'
+    counts = {'tools/compare.html': source, 'assets/compare-banner.svg':
               badge.read_text(encoding='utf-8') if badge.exists() else ''}
     for path in ('README.md', 'docs/comparison.md'):
         counts[path] = contents.get(ROOT / path, '')
