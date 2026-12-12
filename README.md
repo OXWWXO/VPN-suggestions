@@ -1,78 +1,100 @@
-# 2026 机场选购指南
-
-![机场选购图鉴。彩窗中的蓝色线路穿过山海，连接城镇、岛屿和港口。](assets/atlas-cover.webp)
-
-按用途比较 16 家服务，查看实际付款周期、流量额度和历史评测。
-
-<p align="center">
-  <a href="docs/getting-started.md">新手入门</a>&nbsp;·&nbsp;
-  <a href="#quick-picks">按用途选</a>&nbsp;·&nbsp;
-  <a href="#flybit">ChatGPT 推荐</a>&nbsp;·&nbsp;
-  <a href="#isp-picks">家宽推荐</a>&nbsp;·&nbsp;
-  <a href="#all-prices">价格周期</a>&nbsp;·&nbsp;
-  <a href="#evidence">评测来源</a>
-</p>
-
-> **付款前提醒 · 2026-12-08**　万达云已列入本指南黑名单，请勿充值或续费。U1S1 有注册验证异常反馈，宇宙云有订阅和退款投诉，两家暂停购买推荐。吹雪云、良心云、TAG、花云和奶昔因会员入口未核实，也已撤下推荐，仅保留历史资料。[16 家入口核查](#entry-check) · [黑名单与风险记录](#risk)
-
-## 主要用 ChatGPT，不需要家宽？首选 FlyBit
-
-**日常写作、问答和多轮对话，建议从 FlyBit 的 15 元月付档开始，每月 128 GiB。** 日本和美国节点在 11 月 4 日的记录里都能顺畅开始回答。商家随后在 11 月 29 日切换了节点，试用时可以在常用时段聊几轮，看长回答能否完整显示，再决定是否续费。[FlyBit 套餐与节点记录](#flybit)
-
-<a id="isp-picks"></a>
-
-## 需要住宅 IP？重点推荐苏菲家宽与 NIVA Network
-
-| 推荐 | 适合谁 | 参考月付 | 入口 |
-| --- | --- | --- | --- |
-| **苏菲家宽** | 想固定使用同一个美国住宅 IP | **20 元 / 250 GB**，美国静态家宽档 | [套餐与三网评测](#sufe) · [注册](https://www.sufe.pro/register?code=91TGejUv) |
-| **NIVA Network** | 想用较低预算体验多地区家宽 | **8.8 元 / 100 GB**，入门档 | [套餐与资料](#niva) · [注册](https://niva.sh/r/ry5j) |
-
+<a id="2026-机场选购指南"></a>
 <picture>
-  <source media="(max-width: 640px)" srcset="assets/featured-picks-mobile.svg">
-  <img src="assets/featured-picks.svg" alt="强烈推荐苏菲家宽与 NIVA Network，两家主观推荐均为 5/5。" width="1160">
+  <source media="(max-width: 640px)" srcset="assets/pass-mobile.webp">
+  <img src="assets/pass-cover.webp" width="1440" alt="2026 机场选购指南 · 纸飞机飞过雪山与海湾">
 </picture>
 
-苏菲价格来自 2026 年 5 月评测，NIVA 价格来自 2026 年 7 月第三方资料。下单前核对当前价格、出口类型和地区。[主观评分说明](#rating-guide)
+<p align="center">
+  <a href="docs/getting-started.md"><strong>新手入门</strong></a>&nbsp; ·
+  <a href="#providers"><strong>目录比价</strong></a>&nbsp; ·
+  <a href="#entry-check"><strong>入口核查</strong></a>&nbsp; ·
+  <a href="#evidence"><strong>来源</strong></a>
+</p>
 
 <a id="quick-picks"></a>
 
-## 按预算和用途选
+# 按用途选机场
 
-<p>
-  <a href="#flybit"><img src="assets/budget-ai.svg" alt="ChatGPT 首选，查看 FlyBit" width="49%"></a>
-  <a href="#sntp"><img src="assets/budget-daily.svg" alt="日常主力，查看守候网络" width="49%"></a>
-</p>
-<p>
-  <a href="#isp-picks"><img src="assets/budget-home.svg" alt="住宅出口，比较 NIVA 和苏菲家宽" width="49%"></a>
+<p align="center">
+  <a href="#flybit"><img src="assets/ticket-flybit.webp" width="49%" alt="ChatGPT 首选 · FlyBit"></a>
+  <a href="#sntp"><img src="assets/ticket-sntp.webp" width="49%" alt="日常主力 · 守候网络"></a><br>
+  <a href="#sufe"><img src="assets/ticket-sufe.webp" width="49%" alt="美国静态家宽 · 苏菲家宽"></a>
+  <a href="#niva"><img src="assets/ticket-niva.webp" width="49%" alt="多地区家宽 · NIVA Network"></a>
 </p>
 
-| 我想怎么用 | 先看哪家，为什么 |
+> [!WARNING]
+> **[万达云列入黑名单](#risk)，请勿充值或续费。**<br>U1S1、宇宙云等 [7 家暂停推荐](#on-hold)。
+
+**主要用 ChatGPT，首选 [FlyBit](#flybit)**，参考月付 **15 元 / 128 GiB**。11 月 4 日的日本、美国节点对话记录较好。11 月 29 日商家换过节点，试用时记得在常用时段跑一次长对话。
+
+**日常上网、看视频，先看[守候网络](#sntp)**，参考月付 **18 元 / 100 GB**。5 月评测里有多档流量可选。常用低倍率节点的话，先看实际扣量，再决定要不要升档。
+
+<a id="isp-picks"></a>
+
+## 家宽强烈推荐
+
+**[苏菲家宽](#sufe) · 美国静态住宅 IP**<br>
+5 月评测里的静态家宽档为 **20 元/月，250 GB**。9.9 元档走普通机房。需要固定出口时，先确认下单页写明「美国静态家宽」。[查看三网评测](#sufe) · [注册](https://www.sufe.pro/register?code=91TGejUv)
+
+**[NIVA Network](#niva) · 小预算试多地区家宽**<br>
+7 月资料里的入门档为 **8.8 元/月，100 GB**。先确认目标地区在入门档内，再考虑 300 GB 档。[查看套餐](#niva) · [注册](https://niva.sh/r/ry5j)
+
+<a id="providers"></a>
+<a id="all-prices"></a>
+
+## 16 家服务商目录与参考价
+
+**点服务商名称看详情，点「注册」或「官网」前往对应网站。** 表中列出一次实际付款额。套餐来自不同日期的公开资料，下单前请核对结算页。部分链接带邀请码，原评测可能包含商业合作。[入口说明](docs/faq.md#官网入口为什么带-code)
+
+### 9 家可选服务
+
+| 服务商与入口 | 参考实付与流量 |
 | --- | --- |
-| **主要用 ChatGPT，无家宽需求** | 首选 [FlyBit](#flybit)。15 元可以按月试，日本和美国节点有实际对话记录。 |
-| **20 元内，选日常主力** | [守候网络](#sntp) 的入门档有 18 元月付记录。[U1S1](#u1s1) 因注册异常暂停推荐。 |
-| **想要住宅 IP** | 想用小预算试多地区家宽，看 [NIVA](#niva)。需要固定住宅出口，看[苏菲的静态档](#sufe)。 |
+| **[02 FlyBit](#flybit)**<br>[注册](https://www.fastfastfast.best/register?code=szFx8WJU) | **15 元/月** · 128 GiB<br>不限时包 36 元 / 128 GiB |
+| **[01 守候](#sntp)**<br>[注册](https://ncdn1.sntp.uk/auth/register?code=Zp1I34l1) | **18 元/月** · 100 GB<br>适合 20 元以内试主力线路 |
+| **[12 苏菲家宽](#sufe)**<br>[注册](https://www.sufe.pro/register?code=91TGejUv) | **20 元/月** · 250 GB<br>美国静态住宅出口 |
+| **[16 NIVA](#niva)**<br>[注册](https://niva.sh/r/ry5j) | **8.8 元/月** · 100 GB<br>多地区家宽，先核对地区 |
+| **[09 iKuuu](#ikuuu)**<br>[注册](https://ikuuu.top/auth/register?code=BzrJ) | **1 元/天** · 30 GB<br>月付 12 元，每 30 天 300 GB |
+| **[05 悠兔](#youtu)**<br>[官网](https://tw.youtu1.com/) | **39 元/月** · 150 GB<br>年包 199 元，全年 200 GB |
+| **[06 BoostNet](#boostnet)**<br>[官网](https://888.boostnet2.com/) | **49 元/月** · 200 GB<br>年付 200 元，每月 20 GB |
+| **[11 白月光](#byg)**<br>[注册](https://www.bygcloud.com/register?invite_code=fRx8KXXq) | **99 元/季** · 每月 100 GB<br>12 月 8 日标价，留意售后 |
+| **[15 WgetCloud](#wgetcloud)**<br>[官网](https://wgetcloud.ltd/) | **237 元/季起**（第三方参考价）<br>官方基础季付每 30 天 230 GB |
 
-以上价格取自历史套餐记录，体验来自不同作者、网络和日期的测试。部分注册链接含邀请码，原始评测也可能涉及商业合作。[资料来源](#evidence) · [入口说明](docs/faq.md#官网入口为什么带-code)
+<a id="on-hold"></a>
+
+### 7 家暂停推荐
+
+| 服务商 | 12 月 8 日核查记录 |
+| --- | --- |
+| [03 U1S1](#u1s1) | 有注册验证码未送达反馈，暂缓新购和续费。 |
+| [04 宇宙云](#yuzhou) | 有订阅交付和退款投诉，暂缓新购和续费。 |
+| [07 吹雪云](#chuixue) · [08 良心云](#liangxin) | 前者停在安全验证，后者跳到空白页。 |
+| [10 TAG](#tag) | 海外入口停在等待页，另有两个失效域名。 |
+| [13 花云](#flowercloud) · [14 奶昔](#nexitally) | 会员入口未核实，详情中保留历史资料。 |
 
 <details>
-<summary><strong>更多用途：大流量和高预算主力</strong></summary>
+<summary>老用户对账用的历史参考价</summary>
 
-| 你最在意什么 | 先看这家 | 选择理由 |
-| --- | --- | --- |
-| **提高主力预算** | [悠兔](#youtu) / [BoostNet](#boostnet) | 多入口、客户端及历次测试，付款周期见详情 |
-| **流量多，想先花一元体验** | [iKuuu](#ikuuu) | 1 元日包与 12 元 / 300GB 付费档 |
-| **高预算长期主力** | [WgetCloud](#wgetcloud) | 先读近期状态、季付门槛与官方限制 |
-| **其他比较项** | [宇宙云](#yuzhou) · [白月光](#byg) | 宇宙云暂停购买，白月光需一次付清季费 |
+| 服务商 | 旧套餐记录 |
+| --- | --- |
+| U1S1 | 20 元/月，120 GB |
+| 宇宙云 | 14.9 元/月，100 GB |
+| 吹雪云 | 频道宣传 2 元/月，128 GB 起 |
+| 良心云 | 2 元 / 100 GB、6 元 / 1000 GB |
+| TAG | 162 元/年，全年共 200 GB；185 元/季，每月 250 GB |
+| 花云 | 39 元/月，150 GiB；58 元/月，400 GiB |
+| 奶昔 | 第三方记录约 74.55 元 / 200 GB、123.33 元 / 500 GB |
 
 </details>
 
 <a id="entry-check"></a>
 
-<details>
-<summary><strong>查看 16 家入口逐项核查结果（2026-12-08）</strong></summary>
+## 入口核查与选购说明
 
-本表记录从本次检查网络实际打开的公开页面。登录后的账户、验证码送达、付费订阅和节点连通性未做实测。
+**最近一次入口核查为 2026 年 12 月 8 日。** 只检查了公开页面。验证码能否送达、付款后能否拿到订阅、节点在你的网络上表现如何，都需要另行验证。
+
+<details>
+<summary><strong>查看 16 家服务商的入口核查结果</strong></summary>
 
 | 服务 | 入口与当日结果 |
 | --- | --- |
@@ -95,71 +117,14 @@
 
 </details>
 
-<a id="providers"></a>
-
-## 16 家服务商目录
-
-| 日常主力 | 备用与流量 | 多地区、家宽与高预算 |
-| --- | --- | --- |
-| [01 守候网络](#sntp) | [07 吹雪云（暂停）](#chuixue) | [10 TAG（暂停）](#tag) |
-| [02 FlyBit](#flybit) | [08 良心云（暂停）](#liangxin) | [11 白月光](#byg) |
-| [03 U1S1](#u1s1) | [09 iKuuu](#ikuuu) | [12 苏菲家宽](#sufe) |
-| [04 宇宙云](#yuzhou) |  | [13 花云（暂停）](#flowercloud) |
-| [05 悠兔](#youtu) |  | [14 奶昔（暂停）](#nexitally) |
-| [06 BoostNet](#boostnet) |  | [15 WgetCloud](#wgetcloud) |
-|  |  | [16 NIVA Network](#niva) |
-
-只想比价格？展开下表，按实际付款周期对照 16 家的参考套餐。
-
-<a id="all-prices"></a>
-
 <details>
-<summary><strong>查看全部 16 家的参考价格与官网入口</strong></summary>
+<summary><strong>新手选购与资料日期</strong></summary>
 
-表里的“建议”是本页的选购判断，不是统一测速排名。新资料与旧价冲突时，优先采用较新的记录；没核到新价的，直接标为旧价。
+先定每次能付多少钱，再看付款周期和流量重置周期。例如悠兔的 199 元年包需要一次付清，全年共用 200 GB。BoostNet 的 200 元年付档则每月重置 20 GB。
 
-| 机场 | 参考价格与付款周期 | 本页建议 | 入口 |
-| --- | --- | --- | --- |
-| **NIVA Network** | **8.8元/月、100GB**，2026-07第三方资料 | **强烈推荐试用**；先核对价格及本地体验 | [注册](https://niva.sh/r/ry5j) |
-| **守候 SNTP** | **18元 / 100GB**，2026-05评测 | **20元内的主力首选** | [注册](https://ncdn1.sntp.uk/auth/register?code=Zp1I34l1) |
-| **FlyBit** | **15 元/月，128 GiB**，2026-11-29 套餐记录 | **ChatGPT 首选，先试日本或美国节点** | [注册](https://www.fastfastfast.best/register?code=szFx8WJU) |
-| U1S1 | 20元 / 120GB，2026-08套餐记录 | **暂停新购及续费** | [注册异常说明](#u1s1) |
-| 宇宙云 | 14.9元 / 100GB，2026-08资料 | **暂停新购及续费**，已有订阅交付投诉 | [老用户线路导航](https://wzjc.yuzoucloud.cc/) |
-| 悠兔 YouTu | 年包199元、全年200GB；150GB/月付39元为评测参考 | 多入口中档比较，先核对当前付款周期 | [官网入口](https://tw.youtu1.com/) |
-| BoostNet | 49元/月、200GB；另有200元年付20GB/月 | AnyTLS与官方客户端，注意费用及限制 | [官网入口](https://888.boostnet2.com/) |
-| 吹雪云 | 2元 / 128GB起，频道宣传 | 暂停推荐 | [核查说明](#chuixue) |
-| 良心云 | 2元 / 100GB；6元 / 1000GB，2026-06评测 | 暂停推荐 | [核查说明](#liangxin) |
-| iKuuu | 12元/月、每30天300GB；1元日包30GB，2026-09核对资料 | 重流量或免费备用再看，AI主力不优先 | [注册](https://ikuuu.top/auth/register?code=BzrJ) |
-| TAG | Special 162元/年、全年200GB；Bronze 185元/季、每月250GB | 暂停推荐 | [核查说明](#tag) |
-| 白月光 BYG | 99 元/季、每月 100GB，2026-12-08 官网首页标价 | 不盲季付，先看零速节点和售后反馈 | [注册](https://www.bygcloud.com/register?invite_code=fRx8KXXq) |
-| 苏菲家宽 | 静态家宽20元/月、250GB；普通机房9.9元/月、1000GB，2026-05资料 | 有住宅 IP 需求再选；联通可优先比较 | [注册](https://www.sufe.pro/register?code=91TGejUv) |
-| 花云 FlowerCloud | 39元/月、150GiB；58元/月、400GiB | 暂停推荐 | [核查说明](#flowercloud) |
-| Nexitally 奶昔 | 第三方档案约74.55元 / 200GB；123.33元 / 500GB | 暂停推荐 | [核查说明](#nexitally) |
-| WgetCloud | 第三方季价237元起；官方基础季付每30天230GB | 高预算比较，先核对会员中心价格 | [官网入口](https://wgetcloud.ltd/) |
+[客户端安装与导入](docs/getting-started.md) · [常见问题与术语](docs/faq.md) · [测试记录方法](docs/testing.md) · [原始评测](#evidence)
 
-通知频道和评测来源保留供核对。入口能打开不代表节点好用，暂时打不开也不能据此判定跑路。
-
-</details>
-
-<details>
-<summary><strong>初次阅读：上手路线与资料日期</strong></summary>
-
-## 第一次来，从这里开始
-
-| 你想做什么 | 直接阅读 |
-| --- | --- |
-| 从零选择和配置客户端 | [新手上手：选购 → 导入 → 验证](docs/getting-started.md) |
-| 已有预算，想直接比较 | [用途选择](#quick-picks) · [十六家目录](#providers) · [价格与周期](#all-prices) |
-| 想确认资料是否可靠 | [来源与日期](#evidence) · [测试与证据标准](docs/testing.md) |
-| 看不懂术语或连接异常 | [常见问题](docs/faq.md) · [固定 ISP 配套教程](https://github.com/OXWWXO/static-isp-guide) |
-
-**阅读顺序：用途 → 实付周期 → 优缺点 → 来源日期 → 小额试用。** 不用先读完整篇，也不用一次购买主力和备用。
-
-### 资料日期
-
-> **原有十五家资料日期：2026-10-02 · 阅读与文档更新：2026-10-20。NIVA 补充于 2026-11-03，来源日期见推荐条目。** 价格和测速保留各自来源日期，本次未重新核价或测速。月付、季付、年付和一次性流量包分别标明，购买前核对当前结算页。
-
-首页推荐更新于 **2026-12-08**。各条目的价格和测试日期见对应来源。
+原有 15 家的资料整理于 2026 年 10 月 2 日，11 月 3 日补入 NIVA。12 月 8 日更新了推荐和入口。各项套餐与测速日期见具体条目。
 
 </details>
 
@@ -168,7 +133,7 @@
 <details>
 <summary><strong>如何看星级：主观评分与阅读提示</strong></summary>
 
-满分五颗星，依据本页现有价格资料、适用场景和资料完整度作主观选购判断；不是统一实测、速度排名或服务保证。资料日期不同，实际体验请自行验证。
+星级是结合价格、用途和资料完整度给出的主观建议。各家测试环境和日期不同，不能按星级推断速度或稳定性。
 
 | 主观评分 | 阅读提示 |
 | --- | --- |
@@ -181,8 +146,6 @@
 <details>
 <summary><strong>进阶搭配：低价入口 + 固定 ISP 出口</strong></summary>
 
-## 低价入口 + 固定 ISP 出口
-
 ![分流示意：设备连接入口线路，普通网页和下载从入口直达；需要固定出口的服务再经过固定 ISP。](assets/isp-routing-map.svg)
 
 只想为指定服务保留固定出口时，可以先选**最便宜且在自己的网络上稳定可用**的月付入口，再搭配一个独享静态 ISP：`设备 → 入口线路 → ISP 出口 → 目标网站`。普通网页和下载继续走入口，不必全部消耗 ISP 额度。入口的带宽、晚高峰稳定性和端口限制仍会影响整条链。
@@ -193,9 +156,9 @@
 
 ---
 
-## 日常主力
+<a id="日常主力"></a>
 
-![日常主力。彩窗里的蓝色线路越过晨光中的大桥，进入亮着暖灯的城市。](assets/atlas-daily.webp)
+## ![日常主力 · 夕阳下的塔楼和海港](assets/flight-daily.webp)
 
 **先用小额月付试常用时段。** 主要用 AI 时，跑一遍登录、对话和文件上传，再决定是否续费。
 
@@ -203,31 +166,27 @@
 
 ### 01 · 守候网络 SNTP｜20 元内的主力首选
 
-<p><a href="#rating-guide"><img src="assets/rating-5.svg" alt="主观推荐：5/5，点击查看评分说明" width="330"></a></p>
+<p><a href="#rating-guide"><img src="assets/rating-5.svg" alt="主观推荐：5/5，点击查看评分说明" width="246"></a></p>
 
-**推荐理由：** 小额月付，评测资料较丰富
+[注册](https://ncdn1.sntp.uk/auth/register?code=Zp1I34l1) · [发布页 2](https://cmt.shvip888.com) · [通知频道](https://t.me/s/SHWLGROUP)
 
-<p><kbd>日常主力</kbd>&nbsp; <kbd>小额月付</kbd></p>
-
-🔗 [注册](https://ncdn1.sntp.uk/auth/register?code=Zp1I34l1) · [发布页 2](https://cmt.shvip888.com) · [通知频道](https://t.me/s/SHWLGROUP)
-
-**参考套餐：18 元/月，100GB。** 来自 2026 年 5 月评测。旧讨论里的 15 元、88GB 只当历史价格看。
+**参考套餐为 18 元/月，100 GB。** 来自 2026 年 5 月评测。旧讨论里的 15 元、88GB 只当历史价格看。
 
 #### 套餐价格
 
-| 套餐 | 月付 | 季付 | 半年付 | 年付 | 每月流量 |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Lite Connect | 18元 | 49元 | 92元 | 173元 | 100GB |
-| Core Essentials | 28元 | 76元 | 143元 | 269元 | 200GB |
-| Plus Advantage | 38元 | 103元 | 194元 | 365元 | 350GB |
-| Max Infinity | 48元 | 130元 | 245元 | 461元 | 500GB |
-| Premium | — | — | — | 968元 | 1000GB |
+| 套餐与月流量 | 月 / 季 | 半年 / 年 |
+| --- | --- | --- |
+| **Lite Connect**<br>100 GB | 18 元/月<br>49 元/季 | 92 元/半年<br>173 元/年 |
+| **Core Essentials**<br>200 GB | 28 元/月<br>76 元/季 | 143 元/半年<br>269 元/年 |
+| **Plus Advantage**<br>350 GB | 38 元/月<br>103 元/季 | 194 元/半年<br>365 元/年 |
+| **Max Infinity**<br>500 GB | 48 元/月<br>130 元/季 | 245 元/半年<br>461 元/年 |
+| **Premium**<br>1000 GB | —<br>— | —<br>968 元/年 |
 
 价格来源：[2026-05-14评测](https://jichangblog.com/reviews-shouhouwangluo-3/)。季付、半年付、年付均为一次支付的总价，“—”表示该来源未列出对应付款方式。
 
 #### 优势与不足
 
-| 🟢 优势 | 🟠 需要留意 |
+| 优势 | 需要留意 |
 | --- | --- |
 | 18元小月付能先试，后续有多档流量可选 | 旧的15元/88GB价格不能当作当前售价 |
 | 历史记录包含普通及0.2倍率节点，可按节点节省扣量 | 高低倍率混合，选错节点会改变实际流量消耗 |
@@ -251,24 +210,22 @@
 
 ### 02 · FlyBit｜日常用 ChatGPT 的首选
 
-<p><a href="#rating-guide"><img src="assets/rating-5.svg" alt="ChatGPT 用途主观推荐：5/5，点击查看评分说明" width="330"></a></p>
+<p><a href="#rating-guide"><img src="assets/rating-5.svg" alt="ChatGPT 用途主观推荐：5/5，点击查看评分说明" width="246"></a></p>
 
 日本和美国节点在 8 月晚间和 11 月白天都有 ChatGPT 对话流畅的记录。15 元即可按月体验，适合想先用自己的设备试几天的人。[Siilas 分地区使用记录](https://siilas.com/airport/flybit/)
 
-<p><kbd>ChatGPT 首选</kbd>&nbsp; <kbd>月付 / 按量</kbd></p>
-
-🔗 [注册](https://www.fastfastfast.best/register?code=szFx8WJU) · [FlyBit 地址导航](https://goflybit.pages.dev/)
+[注册](https://www.fastfastfast.best/register?code=szFx8WJU) · [FlyBit 地址导航](https://goflybit.pages.dev/)
 
 **月付 15 元，每月 128 GiB。** 偶尔使用也可选 36 元的不限时包，共 128 GiB，用完再买。两种价格均来自 11 月 29 日的购买页记录。[yp7 套餐核对](https://yp7.net/posts/flybit-review-2026/)
 
 #### 套餐价格
 
-| 每月流量 | 月付 | 季付 | 半年付 | 年付 |
-| --- | ---: | ---: | ---: | ---: |
-| 128 GiB | 15元 | 42元 | 75元 | 148元 |
-| 192 GiB | 22元 | 62元 | 110元 | 216元 |
-| 256 GiB | 28元 | 80元 | 140元 | 268元 |
-| 512 GiB | 52元 | 148元 | 260元 | 498元 |
+| 每月流量 | 月 / 季 | 半年 / 年 |
+| --- | --- | --- |
+| 128 GiB | 15 元/月<br>42 元/季 | 75 元/半年<br>148 元/年 |
+| 192 GiB | 22 元/月<br>62 元/季 | 110 元/半年<br>216 元/年 |
+| 256 GiB | 28 元/月<br>80 元/季 | 140 元/半年<br>268 元/年 |
+| 512 GiB | 52 元/月<br>148 元/季 | 260 元/半年<br>498 元/年 |
 
 | 不限时流量包 | 一次性价格 |
 | --- | --- |
@@ -281,7 +238,7 @@
 
 #### 优势与不足
 
-| 🟢 优势 | 🟠 需要留意 |
+| 优势 | 需要留意 |
 | --- | --- |
 | 月付和不限时包都有，日常与备用容易分开选 | 11 月 29 日套餐卡提示先试用，付款前查结算页退款条件 |
 | 128 GiB 月付档可供最多 30 台设备共用流量 | 用第三方订阅客户端，新手要学习导入、更新和切换 |
@@ -325,6 +282,9 @@
 
 12 月 8 日复查能打开登录和注册表单。一位用户反馈 QQ 邮箱未收到验证码，本次没有发信端记录可确认原因。此前也有第三方报告注册、登录异常。建议暂缓付款及续费，以下套餐仅供老用户对照。[风险记录](https://huanghaiwan.com/posts/airport-comparison-2026/) · [老用户登录](https://njdsues.u1sat.homes/)
 
+<details>
+<summary>历史套餐与评测</summary>
+
 **参考套餐：20 元/月，120GB；另有 96 元年付、每月60GB的记录。**
 
 #### 套餐价格
@@ -341,7 +301,7 @@
 
 #### 优势与不足
 
-| 🟢 优势 | 🟠 需要留意 |
+| 优势 | 需要留意 |
 | --- | --- |
 | 历史月付档为 20 元、120GB | 年付小包只有60GB/月，与月付档不是同一额度 |
 | 有流媒体、延迟原图，包含具体异常节点 | 首轮测试没有速度及逐项AI结果，不能写成全部AI解锁 |
@@ -349,9 +309,15 @@
 
 **地区与协议：** [7月31日首轮记录](https://aidengta.blog/review/u1s1/)为VLESS、50节点，涉及港、台、日、新、美。香港TLS RTT约89～95ms，日本133～136ms，美国243～248ms；这是该作者的测试环境，不是任何用户的固定延迟。该轮YouTube、Netflix、Disney+整体解锁较好，香港HKG-01有YouTube地区例外。
 
+![U1S1 于 2026-07-31 的第三方 TLS 往返延迟样本：香港约 89–95 毫秒，日本约 133–136 毫秒，美国约 243–248 毫秒。](assets/u1s1-latency-fieldnote.svg)
+
+这三个区间来自同一轮测试，可以对照当时各地节点的延迟。下载速度和 AI 可用性需要另找对应的测试记录。[查看 AI 灯塔的原始记录](https://aidengta.blog/review/u1s1/)
+
 #### 历史资料
 
 7 月的流媒体和延迟记录、8 月的价格表均早于本次注册反馈。最近一次核对公开页面时，订阅交付、验证码送达和节点连接仍待验证。[流媒体与延迟测试](https://aidengta.blog/review/u1s1/) · [历史测速](https://www.ermao.net/article/u1s1/)
+
+</details>
 
 <p align="right"><a href="#providers">返回目录 ↑</a></p>
 
@@ -359,9 +325,14 @@
 
 <a id="yuzhou"></a>
 
+### 04 · 宇宙云｜订阅交付与退款有投诉，暂停推荐
+
 旧入口出现 TLS 连接错误。12 月 8 日可从线路导航进入宇宙云登录页。10 月至 12 月有用户先后反馈订阅拿不到、退款未获回复和网页报错，建议老用户从导航查看账户，新用户暂缓付款。[用户反馈及后续](https://github.com/limbopro/Paolujichang/issues/347)
 
-🔗 [老用户线路导航](https://wzjc.yuzoucloud.cc/)；评测来源见[网指南](https://webzhinan.run/airport/providers/yuzhouyun)。
+[老用户线路导航](https://wzjc.yuzoucloud.cc/)；评测来源见[网指南](https://webzhinan.run/airport/providers/yuzhouyun)。
+
+<details>
+<summary>历史套餐与评测</summary>
 
 **参考套餐：14.9 元/月，100GB。**
 
@@ -380,7 +351,7 @@
 
 #### 优势与不足
 
-| 🟢 优势 | 🟠 需要留意 |
+| 优势 | 需要留意 |
 | --- | --- |
 | 14.9元小月付，价格门槛低 | 没有足够AI证据，本页不优先推荐给AI主力用户 |
 | 原样本港日吞吐较好，常用地区有多个节点 | 美新节点表现不齐，不能只拿最快节点说事 |
@@ -407,6 +378,8 @@
 
 老用户可以从线路导航核对已有账户、订阅和工单状态，暂缓续费。
 
+</details>
+
 <p align="right"><a href="#providers">返回目录 ↑</a></p>
 
 ---
@@ -415,20 +388,16 @@
 
 ### 05 · 悠兔 YouTu｜多入口与动态倍率的中档主力
 
-<p><a href="#rating-guide"><img src="assets/rating-4.svg" alt="主观推荐：4/5，点击查看评分说明" width="330"></a></p>
+<p><a href="#rating-guide"><img src="assets/rating-4.svg" alt="主观推荐：4/5，点击查看评分说明" width="246"></a></p>
 
-**推荐理由：** 多入口可比较，留意付款周期
-
-<p><kbd>中档主力</kbd>&nbsp; <kbd>隧道 / 专线</kbd></p>
-
-🔗 [官网入口](https://tw.youtu1.com/) · [7月测速及套餐资料](https://gptvpnhelper.com/youtu/) · [GitHub更新记录](https://github.com/hwanz/SSR-V2ray-Trojan)
+[官网入口](https://tw.youtu1.com/) · [7月测速及套餐资料](https://gptvpnhelper.com/youtu/) · [GitHub更新记录](https://github.com/hwanz/SSR-V2ray-Trojan)
 
 #### 套餐价格
 
 | 方案 | 参考付款金额 | 流量 | 资料口径 |
 | --- | ---: | ---: | --- |
 | 轻量年包 | 199元/年 | **全年总共200GB** | 两份资料一致 |
-| 150GB档 | 39元/月；210元/半年；400元/年 | 150GB/月 | 月付来自9月21日评测；较新GitHub列半年与年付 |
+| 150GB档 | 39元/月；210元/半年；400元/年 | 150GB/月 | 月付来自9月21日评测；较新GitHub列半年付与年付 |
 | 300GB档 | 170元/季；320元/半年；600元/年 | 300GB/月 | 本次读取的GitHub条目 |
 | 500GB档 | 79元/月；220元/季；420元/半年；800元/年 | 500GB/月 | 月付为评测记录；其他周期见GitHub |
 | 1000GB档 | 119元/月 | 1000GB/月 | 两份资料一致 |
@@ -437,7 +406,7 @@
 
 #### 优势与不足
 
-| 🟢 优势 | 🟠 需要留意 |
+| 优势 | 需要留意 |
 | --- | --- |
 | 有多入口和混合线路，适合比较主力的冗余选择 | 隧道、专线的倍率不同，低档流量要按实际节点算 |
 | 有不同运营商、视频与解锁图可查看 | SS旧记录与AnyTLS新记录并存，要按当前客户端说明配置 |
@@ -457,29 +426,25 @@
 
 ### 06 · BoostNet｜AnyTLS 与官方客户端的主力备选
 
-<p><a href="#rating-guide"><img src="assets/rating-4.svg" alt="主观推荐：4/5，点击查看评分说明" width="330"></a></p>
+<p><a href="#rating-guide"><img src="assets/rating-4.svg" alt="主观推荐：4/5，点击查看评分说明" width="246"></a></p>
 
-**推荐理由：** 有官方客户端，费用与限制需核对
-
-<p><kbd>中档主力</kbd>&nbsp; <kbd>AnyTLS</kbd></p>
-
-🔗 [官网入口](https://888.boostnet2.com/) · [地址导航](https://jc.boostqz.com/) · [历次三网测速](https://jichangtuijian.com/boostnet) · [节点与解锁评测](https://gptvpnhelper.com/boostnet/)
+[官网入口](https://888.boostnet2.com/) · [地址导航](https://jc.boostqz.com/) · [历次三网测速](https://jichangtuijian.com/boostnet) · [节点与解锁评测](https://gptvpnhelper.com/boostnet/)
 
 #### 套餐价格
 
-| 每月流量 | 月付 | 季付 | 半年付 | 年付 |
-| --- | ---: | ---: | ---: | ---: |
-| 20GB | — | — | — | 200元 |
-| 200GB | 49元 | 140元 | 260元 | 500元 |
-| 400GB | 79元 | 220元 | 420元 | 800元 |
-| 1000GB | 129元 | 350元 | 660元 | 939元 |
-| 1500GB团队档 | 388元 | 888元 | — | — |
+| 每月流量 | 月 / 季 | 半年 / 年 |
+| --- | --- | --- |
+| 20 GB | —<br>— | —<br>200 元/年 |
+| 200 GB | 49 元/月<br>140 元/季 | 260 元/半年<br>500 元/年 |
+| 400 GB | 79 元/月<br>220 元/季 | 420 元/半年<br>800 元/年 |
+| 1000 GB | 129 元/月<br>350 元/季 | 660 元/半年<br>939 元/年 |
+| 1500 GB团队档 | 388 元/月<br>888 元/季 | —<br>— |
 
 价格取[2026-09-28更新的测速文章](https://jichangtuijian.com/boostnet)。该来源另记录支付手续费6%～9%；不同入口最终实付以结算页为准，不拿表中标价当含费总价。
 
 #### 优势与不足
 
-| 🟢 优势 | 🟠 需要留意 |
+| 优势 | 需要留意 |
 | --- | --- |
 | 有多期三网记录，资料新至2026年9月 | AnyTLS需要兼容的新客户端，老客户端可能不支持 |
 | 官方客户端与通用订阅可比较 | 第三方客户端和官方客户端体验可能不同 |
@@ -496,9 +461,9 @@
 
 ---
 
-## 备用与大流量
+<a id="备用与大流量"></a>
 
-![备用与大流量。灯塔照亮夜色中的海湾，两条蓝色线路在港口分向两岸。](assets/atlas-backup.webp)
+## ![备用与大流量 · 灯塔照亮夜航的帆船](assets/flight-backup.webp)
 
 **偶尔应急，先看最低实付和流量有效期。** 经常下载或看视频，再比较额度重置方式和晚高峰表现。
 
@@ -528,7 +493,7 @@
 
 #### 优势与不足
 
-| 🟢 优势 | 🟠 需要留意 |
+| 优势 | 需要留意 |
 | --- | --- |
 | 2元小月付，备用测试成本很低 | 电信接入依赖IPv6，没开通时可能影响使用 |
 | 有三网、拓扑和解锁图能查看 | 频道承认晚高峰限速及路由变化，不能当全天稳定承诺 |
@@ -555,18 +520,18 @@
 
 #### 套餐价格
 
-| 每月流量 | 月付 | 季付 | 半年付 | 年付 |
-| --- | ---: | ---: | ---: | ---: |
-| 100GB | 2元 | 6元 | 12元 | 24元 |
-| 500GB | 4元 | 12元 | 24元 | 48元 |
-| 1000GB | 6元 | 18元 | 36元 | 72元 |
-| 5000GB | 20元 | 40元 | 80元 | 160元 |
+| 每月流量 | 月 / 季 | 半年 / 年 |
+| --- | --- | --- |
+| 100 GB | 2 元/月<br>6 元/季 | 12 元/半年<br>24 元/年 |
+| 500 GB | 4 元/月<br>12 元/季 | 24 元/半年<br>48 元/年 |
+| 1000 GB | 6 元/月<br>18 元/季 | 36 元/半年<br>72 元/年 |
+| 5000 GB | 20 元/月<br>40 元/季 | 80 元/半年<br>160 元/年 |
 
 来源：[2026-06-20第七次评测](https://jichangblog.com/reviews-liangxinyun-7/)。原表另列一次性21元/1000GB与89元/5000GB，但有效期和续购规则没有在该表展开，购买前需核对；不把它解释成每月自动补充。
 
 #### 优势与不足
 
-| 🟢 优势 | 🟠 需要留意 |
+| 优势 | 需要留意 |
 | --- | --- |
 | 2～6元月付就有多个流量档，大文件与视频备用成本低 | 公开评测定位为直连，地区、运营商和出口拥堵会影响体验 |
 | 有多期视频与解锁记录，能往前比较 | 视频加载样本不能证明三家AI都能持续工作 |
@@ -584,13 +549,9 @@
 
 ### 09 · iKuuu｜免费入门、1 元日包与大流量付费
 
-<p><a href="#rating-guide"><img src="assets/rating-3.svg" alt="主观推荐：3/5，点击查看评分说明" width="330"></a></p>
+<p><a href="#rating-guide"><img src="assets/rating-3.svg" alt="主观推荐：3/5，点击查看评分说明" width="246"></a></p>
 
-**推荐理由：** 试用门槛低，AI 主力证据不足
-
-<p><kbd>免费 / 日包</kbd>&nbsp; <kbd>流量优先</kbd></p>
-
-🔗 [注册](https://ikuuu.top/auth/register?code=BzrJ) · [登录页](https://ikuuu.org/) · [地址与后台说明](https://jichangtuijian1.com/pianyijichang/ikuuu)
+[注册](https://ikuuu.top/auth/register?code=BzrJ) · [登录页](https://ikuuu.org/) · [地址与后台说明](https://jichangtuijian1.com/pianyijichang/ikuuu)
 
 **参考套餐：12元/月、每30天300GB；另有1元日包和免费档。** 来自2026-09-03第三方后台核对记录。
 
@@ -619,7 +580,7 @@
 
 #### 优势与不足
 
-| 🟢 优势 | 🟠 需要留意 |
+| 优势 | 需要留意 |
 | --- | --- |
 | 免费档和1元日包适合先熟悉入口、客户端 | 免费档无可用性保障，不能当唯一工作线路 |
 | 12元300GB，付费流量门槛低 | 节点倍率不同，300GB不等于所有节点都能跑300GB实际流量 |
@@ -639,9 +600,9 @@
 
 ---
 
-## 多地区与家宽
+<a id="多地区与家宽"></a>
 
-![多地区与家宽。蓝色线路跨过翡翠色海湾，连接群岛和沿岸住宅。](assets/atlas-regions.webp)
+## ![多地区与家宽 · 海边小屋与松林](assets/flight-regions.webp)
 
 **看流媒体先查目标地区。** 需要长期使用同一个住宅 IP 时，先核对套餐的出口类型和 IP 是否固定。
 
@@ -662,18 +623,18 @@
 
 ![TAG 两种流量周期：付款 162 元的 Special 全年共用 200 GB；付款 185 元的 Bronze 一季内每月各有 250 GB。资料日期为 2026-08-24。](assets/tag-quota-tickets.svg)
 
-| 套餐 | 付款金额 | 流量 | 设备 | 流量用完后的手动重置价 |
-| --- | ---: | ---: | ---: | ---: |
-| Special | 162元/年 | **全年总共200GB** | 5台 | 92元/次 |
-| Bronze | 185元/季 | 250GB/月 | 10台 | 40元/次 |
-| Silver | 114元/月 | 500GB/月 | 10台 | 87元/次 |
-| Gold | 219元/月 | 999GB/月 | 10台 | 150元/次 |
+| 套餐与设备 | 实付与流量 | 手动重置 |
+| --- | --- | --- |
+| Special<br>5 台 | 162 元/年<br>**全年总共200 GB** | 92 元/次 |
+| Bronze<br>10 台 | 185 元/季<br>250 GB/月 | 40 元/次 |
+| Silver<br>10 台 | 114 元/月<br>500 GB/月 | 87 元/次 |
+| Gold<br>10 台 | 219 元/月<br>999 GB/月 | 150 元/次 |
 
 来源：[2026-08-24资料](https://gptvpnhelper.com/tag/)。Special一次发全年额度；其他常规档按月重置。提前耗完时，续费并不自动立刻补满，来源列有单独重置费。
 
 #### 优势与不足
 
-| 🟢 优势 | 🟠 需要留意 |
+| 优势 | 需要留意 |
 | --- | --- |
 | 多地区、多种家宽或商宽落地，冷门地区需求更容易找到选择 | 常用地区够用的人，可能用不到这部分额外成本 |
 | 支持官方及通用客户端，兼顾简单连接与自定义 | 常规服务有地区限制，海外、港澳台及新疆需先核对版本 |
@@ -692,13 +653,9 @@
 
 ### 11 · 白月光 BYG｜季付门槛与节点差异要一起看
 
-<p><a href="#rating-guide"><img src="assets/rating-3.svg" alt="主观推荐：3/5，点击查看评分说明" width="330"></a></p>
+<p><a href="#rating-guide"><img src="assets/rating-3.svg" alt="主观推荐：3/5，点击查看评分说明" width="246"></a></p>
 
-**推荐理由：** 关注季付门槛、节点差异和售后
-
-<p><kbd>季付起步</kbd>&nbsp; <kbd>关注节点差异</kbd></p>
-
-🔗 [注册](https://www.bygcloud.com/register?invite_code=fRx8KXXq) · [通知频道](https://t.me/s/bygpd)。评测：[三网原帖](https://t.me/sstrojan/3659?single=) · [测速与套餐核对](https://jichangnote.com/reviews/baiyueguang/)
+[注册](https://www.bygcloud.com/register?invite_code=fRx8KXXq) · [通知频道](https://t.me/s/bygpd)。评测：[三网原帖](https://t.me/sstrojan/3659?single=) · [测速与套餐核对](https://jichangnote.com/reviews/baiyueguang/)
 
 **12 月 8 日官网首页列出小包 99 元/季，每月 100GB。** 下表保留 8 月历史价格供对照。[白月光官网](https://www.bygcloud.com/)
 
@@ -706,20 +663,20 @@
 
 #### 2026 年 8 月历史套餐与付款周期
 
-| 套餐 | 一次付款 | 每月流量 | 折合每月 | 设备数（卡片标注） |
-| --- | ---: | ---: | ---: | ---: |
-| 小包 | 66元/季 | 100GB | 22元 | 5台 |
-| 中包 | 126元/季 | 250GB | 42元 | 5台 |
-| 大包 | 156元/季 | 400GB | 52元 | 5台 |
-| 超大包 | 216元/季 | 750GB | 72元 | 5台 |
-| 不差钱 | 231元/季 | 900GB | 77元 | 5台 |
-| 旗舰包 | 2500元/年 | 2500GB | 208.33元 | 10台 |
+| 套餐与设备 | 实付与月均 | 每月流量 |
+| --- | --- | --- |
+| 小包<br>5 台 | 66 元/季<br>月均 22 元 | 100 GB |
+| 中包<br>5 台 | 126 元/季<br>月均 42 元 | 250 GB |
+| 大包<br>5 台 | 156 元/季<br>月均 52 元 | 400 GB |
+| 超大包<br>5 台 | 216 元/季<br>月均 72 元 | 750 GB |
+| 不差钱<br>5 台 | 231 元/季<br>月均 77 元 | 900 GB |
+| 旗舰包<br>10 台 | 2500 元/年<br>月均 208.33 元 | 2500 GB |
 
 来源：[2026-08-24套餐核对](https://jichangnote.com/reviews/baiyueguang/)。该轮无月付，标不支持退款。旗舰卡片宣传的折合价与2500元年价有冲突，表中208.33元是2500÷12的数学结果，不能替服务方认定最终售价。
 
 #### 优势与不足
 
-| 🟢 优势 | 🟠 需要留意 |
+| 优势 | 需要留意 |
 | --- | --- |
 | 100～900GB常规档梯度清楚，按真实用量选即可 | 12 月首页小包标价 99 元，付款周期为一季 |
 | 有三网、单线程、拓扑与解锁图片 | 存在晚高峰拥堵与客服响应的用户反馈 |
@@ -744,17 +701,11 @@
 
 ### 12 · 苏菲家宽｜按住宅出口需求选套餐
 
-<p><a href="#rating-guide"><img src="assets/rating-5.svg" alt="主观推荐：5/5，点击查看评分说明" width="330"></a></p>
+<p><a href="#rating-guide"><img src="assets/rating-5.svg" alt="主观推荐：5/5，点击查看评分说明" width="246"></a></p>
 
-**推荐理由：** 静态与动态住宅出口可按需求比较
-
-<p><kbd>住宅出口</kbd>&nbsp; <kbd>静态 / 动态</kbd></p>
-
-🔗 [注册](https://www.sufe.pro/register?code=91TGejUv)。评测：[BaoBao原文](https://baobaoap.com/archives/144.html) · [三网与IP检测](https://t.me/s/sstrojan/3648)
+[注册](https://www.sufe.pro/register?code=91TGejUv)。评测：[BaoBao原文](https://baobaoap.com/archives/144.html) · [三网与IP检测](https://t.me/s/sstrojan/3648)
 
 **2026年5月评测参考：普通机房档9.9元/月、1000GB；美国静态家宽20元/月、250GB；动态家宽有30～50元档。** 价格出处：[BaoBao的原评测](https://baobaoap.com/archives/144.html)。
-
-<img src="assets/sufe-residential-stained-glass.webp" alt="彩窗插画：亮着暖灯的住宅连上穿过海岸山丘的蓝色光纤。" width="900">
 
 #### 套餐价格与出口类型
 
@@ -772,7 +723,7 @@
 
 #### 优势与不足
 
-| 🟢 优势 | 🟠 需要留意 |
+| 优势 | 需要留意 |
 | --- | --- |
 | 普通机房、静态和动态住宅出口可分开购买 | 最便宜9.9元档没有家宽，不能混用宣传 |
 | 有三网、拓扑和IP检测图可看 | 原评测认为电信、移动表现有差异，联通较全面 |
@@ -817,7 +768,7 @@
 
 #### 优势与不足
 
-| 🟢 优势 | 🟠 需要留意 |
+| 优势 | 需要留意 |
 | --- | --- |
 | 主流与冷门地区落地较多，适合比较地区出口 | 部分节点限速，晚高峰和用户分组可能影响体验 |
 | 原评测记录4个0.2倍率实验节点 | 只有对应节点低倍率，不能把全套餐统一放大 |
@@ -830,9 +781,21 @@
 
 ---
 
-## 高预算
+<a id="niva"></a>
 
-![高预算。夕阳染亮层叠山脊，一条蓝色线路沿山谷通往观景站。](assets/atlas-premium.webp)
+### 16 · NIVA Network｜小预算体验多地区家宽
+
+<p><a href="#rating-guide"><img src="assets/rating-5.svg" alt="家宽用途主观推荐：5/5，点击查看评分说明" width="246"></a></p>
+
+2026 年 7 月 17 日的第三方资料列过两档月付：**8.8 元 / 100 GB** 和 **15.8 元 / 300 GB**。想试某个地区的住宅出口，先在下单页确认入门档是否包含该地区，再决定买多少流量。[套餐资料](https://www.jichangbang.cc/vpn/1-niva) · [注册](https://niva.sh/r/ry5j)
+
+<p align="right"><a href="#providers">返回目录 ↑</a></p>
+
+---
+
+<a id="高预算"></a>
+
+## ![高预算 · 热气球飞越群峰](assets/flight-premium.webp)
 
 **先看结账时要付多少。** 有季付或年付门槛时，再对照近期服务状态和常用时段的测试记录。
 
@@ -849,16 +812,16 @@
 
 #### 常见套餐价格
 
-| 套餐 | 月付参考 | 半年付 | 年付 | 每月流量 | 设备 |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Air Basic Service | 74.55元 | 378元 | 655.2元 | 200GB | 2台 |
-| Basic Service | 123.33元 | 623.7元 | 1157.52元 | 500GB | 2台 |
+| 套餐与设备 | 月付参考与每月流量 | 半年 / 年 |
+| --- | --- | --- |
+| Air Basic Service<br>2 台 | 74.55 元<br>200 GB | 378 元/半年<br>655.2 元/年 |
+| Basic Service<br>2 台 | 123.33 元<br>500 GB | 623.7 元/半年<br>1157.52 元/年 |
 
 来源：[小飞机套餐档案](https://xiaofeiji.best/airports/nexitally/)，本次读取于2026-10-02。Basic资料标称最高2000Mbps，不等于实际保证速度；Air的可售性与所有价格以当前后台为准。Premium等附加档不与基础套餐混算。
 
 #### 优势与不足
 
-| 🟢 优势 | 🟠 需要留意 |
+| 优势 | 需要留意 |
 | --- | --- |
 | 有多期三网、拓扑及解锁资料，历史积累较多 | 2026年4～5月评测曾更新服务波动，不可只摘早期好评 |
 | 原档案记录多地区和不同运营商样本 | 电信、联通、移动结果差异明显，本地网络决定体验 |
@@ -871,31 +834,28 @@
 <p align="right"><a href="#providers">返回目录 ↑</a></p>
 
 ---
+
 <a id="wgetcloud"></a>
 
 ### 15 · WgetCloud｜规格清楚的高预算比较项
 
-<p><a href="#rating-guide"><img src="assets/rating-3.svg" alt="主观推荐：3/5，点击查看评分说明" width="330"></a></p>
+<p><a href="#rating-guide"><img src="assets/rating-3.svg" alt="主观推荐：3/5，点击查看评分说明" width="246"></a></p>
 
-**推荐理由：** 套餐规格清楚，首次付款门槛较高
-
-<p><kbd>高预算</kbd>&nbsp; <kbd>季付 / 年付</kbd></p>
-
-🔗 [官网入口](https://wgetcloud.ltd/) · [官方帮助中心](https://help-info.wgetcloud.org/zh/category/5bi46keb6zeu6aky-t89v47/) · [已有使用与测速记录](https://github.com/xiaoming2028/WgetCloud)
+[官网入口](https://wgetcloud.ltd/) · [官方帮助中心](https://help-info.wgetcloud.org/zh/category/5bi46keb6zeu6aky-t89v47/) · [已有使用与测速记录](https://github.com/xiaoming2028/WgetCloud)
 
 #### 套餐价格与官方规格
 
-| 档位 | 第三方参考季价 | 季付每30天流量 | 年付每30天流量 | 速度上限 | 在线公网IP / 并发 |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| 基础 | 237元 | 230GB | 280GB | 200Mbps | 3个 / 300 |
-| 优质 | 267元 | 250GB | 320GB | 300Mbps | 4个 / 800 |
-| 精品 | 297元 | 270GB | 360GB | 500Mbps | 5个 / 1500 |
+| 档位与参考季价 | 每 30 天流量 | 限制 |
+| --- | --- | --- |
+| 基础<br>237 元 | 季付 230 GB<br>年付 280 GB | 200 Mbps<br>公网 IP 3个<br>并发 300 |
+| 优质<br>267 元 | 季付 250 GB<br>年付 320 GB | 300 Mbps<br>公网 IP 4个<br>并发 800 |
+| 精品<br>297 元 | 季付 270 GB<br>年付 360 GB | 500 Mbps<br>公网 IP 5个<br>并发 1500 |
 
 **规格取[官方套餐说明](https://help-info.wgetcloud.org/zh/article/5awx6asq5yy65yirloacies7gos5ioikguecuseo5zcr6lst5lmw5rwb56ilkq-1oeyl5w/)，本次读取于2026-10-02；价格取[第三方8月资料](https://gptvpnhelper.com/wgetcloud/)。** 官方公开帮助页没有金额，当前价需在会员中心核对。第三方基础档写200GB，与官方季付230GB不同，这里采用官方流量；不把两份资料当作本文已看到的完整在售订单。
 
 #### 优势与不足
 
-| 🟢 优势 | 🟠 需要留意 |
+| 优势 | 需要留意 |
 | --- | --- |
 | 三档限速、流量、公网IP及并发有官方明细 | 当前新购提供季付和年付，首次预付金额更高 |
 | 常用五地区共15节点，精品再加14个地区 | 冷门地区官方不保证性能或各种服务可用 |
@@ -911,16 +871,6 @@
 预算足、常用地区比较固定，又愿意按公网出口规划设备，可以研究WgetCloud。[GitHub使用记录](https://github.com/xiaoming2028/WgetCloud)有2026年3月的上海电信样本及平台例外，不是所有地区都一个结果。
 
 首次只考虑最短可购周期，不为优惠超额充值。看AI用途时，把[官方不作可用性承诺的说明](https://help-info.wgetcloud.org/zh/article/ai-99p7se/)一起读完；它适合高预算比较，不作为低价入门的默认选择。
-
-<p align="right"><a href="#providers">返回目录 ↑</a></p>
-
----
-
-<a id="niva"></a>
-
-## 16 · NIVA Network｜小预算体验多地区家宽
-
-2026 年 7 月 17 日的第三方资料列过两档月付：**8.8 元 / 100 GB** 和 **15.8 元 / 300 GB**。想试某个地区的住宅出口，先在下单页确认入门档是否包含该地区，再决定买多少流量。[套餐资料](https://www.jichangbang.cc/vpn/1-niva) · [注册](https://niva.sh/r/ry5j)
 
 <p align="right"><a href="#providers">返回目录 ↑</a></p>
 
@@ -949,51 +899,52 @@
 
 ## 最后怎么买
 
-**只买一家，主要用 ChatGPT 就先试 FlyBit。** 如果还经常看视频、想找 20 元内的综合主力，可以先看守候网络。
+**只买一家，主要用 ChatGPT 就先试 [FlyBit](#flybit)。** 如果还经常看视频、想找 20 元内的综合主力，可以先看[守候网络](#sntp)。
 
-**工作依赖AI：少折腾，比多买流量重要。** 先把目标服务的登录、持续对话、文件上传和代码工具跑通，再看晚上是否频繁断连。测速只能回答速度，不能替你回答这些问题。
+**工作依赖 AI，试用时做一遍真实任务。** 先把目标服务的登录、持续对话、文件上传和代码工具跑通，再看晚上是否频繁断连。测速只能回答速度，不能替你回答这些问题。
 
 不知道怎么记，就用这张表。连续记几个工作日，再决定续哪家。
 
-| 时间 | 机场 / 节点 | 本地运营商 | ChatGPT | Gemini | Claude | 断连 / 验证码 |
-| --- | --- | --- | --- | --- | --- | --- |
-| 白天 |  |  |  |  |  |  |
-| 20:00～24:00 |  |  |  |  |  |  |
+| 记录项 | 白天 | 20:00～24:00 |
+| --- | --- | --- |
+| 机场与节点 |  |  |
+| 本地运营商 |  |  |
+| ChatGPT |  |  |
+| Gemini |  |  |
+| Claude |  |  |
+| 断连或验证码 |  |  |
 
 <a id="evidence"></a>
 
 ## 评测来源
-
-![U1S1 于 2026-07-31 的第三方 TLS 往返延迟样本：香港约 89–95 毫秒，日本约 133–136 毫秒，美国约 243–248 毫秒。](assets/u1s1-latency-fieldnote.svg)
-
-这三个区间来自同一轮测试，可以对照当时各地节点的延迟。下载速度和 AI 可用性需要另找对应的测试记录。[查看 AI 灯塔的原始记录](https://aidengta.blog/review/u1s1/)
 
 <details>
 <summary><strong>展开原始评测、日期与测试环境</strong></summary>
 
 下面把“评测、测速、解锁测试、套餐核对”分清楚，方便直接找到原文和图。
 
-| 机场 | 可直接查看的资料 | 日期 / 环境 | 能参考什么 | 主要限制 |
-| --- | --- | --- | --- | --- |
-| 守候 | [第 3 次晚高峰测试](https://jichangblog.com/reviews-shouhouwangluo-3/) · [第 2 次测试](https://jichangblog.com/reviews-shouhouwangluo-2/) | 2026-05-14、04-30 | 视频、Speedtest、解锁图片及套餐 | 文内有购买入口；非本文复测 |
-| 守候 | [推个鸡场测速原帖](https://t.me/s/PushGoodCloud/767) | 包含标为 2025-02-08 的价格图；多种测速后端 | 单线程、测速、拓扑、解锁 | 历史图；不是 2026 当前性能 |
-| 宇宙云 | [HaiwaiLab 测速与分析](https://haiwailab.lol/reviews/yuzhouyun/) | 文章 2026-08-11；图注环境珠海联通 9Gbps、32 线程，标 2026-08-05 | 节点测速图、不同地区表现 | AI 未标注；文章日期与图注日期应分开 |
-| 宇宙云 | [网指南资料页](https://webzhinan.run/airport/providers/yuzhouyun) | 参数资料标为 2026 年 8 月 | 套餐和资料缺口 | 推广合作页；当前可读版本未提供统一 AI 实测 |
-| U1S1 | [AI灯塔首轮解锁与延迟测试](https://aidengta.blog/review/u1s1/) | 2026-07-31，50 节点 | 流媒体、TLS RTT、异常节点 | 明确未测速、未逐项测试 AI |
-| U1S1 | [机场168套餐核对](https://jichang168.com/airports/u1s1/) · [二毛评测与测速图](https://www.ermao.net/article/u1s1/) | 套餐核对标为 2026-08-03；测速日期以原图为准 | 月付、年付区别及已有测速截图 | 有推广入口；线路宣传不等于验证 |
-| FlyBit | [Siilas 节点记录](https://siilas.com/airport/flybit/) · [yp7 套餐及公告记录](https://yp7.net/posts/flybit-review-2026/) | 对话样本截至 2026-11-04，11-29 核对套餐 | 分地区 ChatGPT 体验、月付与不限时包价格 | 两站由同一站长运营，对话样本早于 11-29 节点切换 |
-| iKuuu | [后台、签到、节点与域名核对](https://jichangtuijian1.com/pianyijichang/ikuuu) | 作者标明 2026-09-03 | 免费档限制、签到样本、入口可达性 | 以后台及入口核查为主，不能当连续速度评测 |
-| 吹雪云 | [海豚测速原帖：编号 218](https://t.me/haitun_channel/2450) · [同名条目对照](https://t.me/s/haitun_channel?q=%23%E5%90%B9%E9%9B%AA%E4%BA%91) | 电信、联通、移动测试图；具体时间以原帖为准 | 单线程、多线程、拓扑及流媒体 | **商家送测**；同名旧条目指向不同域名 |
-| 良心云 | [第 7 次测试](https://jichangblog.com/reviews-liangxinyun-7/) · [第 5 次测试](https://jichangblog.com/reviews-liangxinyun-5/) | 2026-06-20、05-12 | 视频加载、解锁、历史复测与价格 | 有购买跳转；不能推断所有运营商体验 |
-| 良心云 | [良心云与鲤云视频比较](https://www.youtube.com/watch?v=RO0U10YZW24) | 2026-08-15 | 视频作者描述涵盖速度、流媒体与 AI | 作者自称自费；本文未逐帧复核视频 |
-| TAG | [GitHub长期记录](https://github.com/xiaoming2028/TAG-VPN) · [2026年8月资料与视频样本](https://gptvpnhelper.com/tag/) | 历史记录跨2022～2025；资料更新2026-08-24 | 地区选择、套餐周期及视频样本 | 年度总流量与月度流量不同；不可把历史表现当当前保证 |
-| 白月光 | [三网测速原帖](https://t.me/sstrojan/3659?single=) · [108节点测评](https://jichangnote.com/reviews/baiyueguang/) | 后者测速2026-07-17，套餐核对2026-08-24 | 单线程、拓扑、零速节点及付款结构 | 仅季付及以上资料；已有拥堵和售后反馈 |
-| 苏菲家宽 | [BaoBao价格与IP检测](https://baobaoap.com/archives/144.html) · [小众机场三网记录](https://t.me/s/sstrojan/3648) | BaoBao发布2026-05-24；广东联通、广西移动、长沙电信 | 家宽与普通档区别、IP质量、运营商差异 | 家宽标签不保证独享或免风控；套餐按后台确认 |
-| Nexitally | [茶波三网测速及状态更新](https://clashx.pro/nexitally-review/) · [小飞机汇总](https://xiaofeiji.best/airports/nexitally/) | 原文 2023-11-20；后续更新至 2026-05-10 | 三网截图、解锁、服务波动与套餐 | 历史速度不能代替当前状态 |
-| 悠兔 | [广西移动测速与解锁](https://gptvpnhelper.com/youtu/) · [GitHub更新](https://github.com/hwanz/SSR-V2ray-Trojan) | 测速2026-07-03，解锁07-01，套餐资料更新至09-21 | 混合线路、动态倍率、年度总量包 | 协议与开放周期有不同版本，按当前后台选 |
-| BoostNet | [历次三网测速](https://jichangtuijian.com/boostnet) · [7月样本](https://gptvpnhelper.com/boostnet/) | 文章更新2026-09-28，含09-15与05-02记录 | AnyTLS、客户端、各地区差异及套餐 | 费用和境外支持的资料存在冲突 |
-| 花云 | [BaoBao7月复测](https://baobaoap.com/archives/33.html) · [资料汇总](https://xiaofeiji.best/airports/flowercloud/) | 原文首发2024，正文为2026年7月复测 | 多地区、GiB套餐及0.2倍率节点 | 拓扑部分为推测，分组与时段影响体验 |
-| WgetCloud | [官方套餐](https://help-info.wgetcloud.org/zh/article/5awx6asq5yy65yirloacies7gos5ioikguecuseo5zcr6lst5lmw5rwb56ilkq-1oeyl5w/) · [作者使用记录](https://github.com/xiaoming2028/WgetCloud) · [参考价](https://gptvpnhelper.com/wgetcloud/) | 官方说明本次读取2026-10-02；作者含03-10样本 | 季年付规格、公网IP、并发和价格参考 | 官方不公开金额、不承诺AI可用；以实际订单为准 |
+| 服务商与原文 | 日期、环境与参考范围 |
+| --- | --- |
+| **守候**<br>[第 3 次晚高峰测试](https://jichangblog.com/reviews-shouhouwangluo-3/) · [第 2 次测试](https://jichangblog.com/reviews-shouhouwangluo-2/) | 2026-05-14、04-30<br>**可参考**　视频、Speedtest、解锁图片及套餐<br>**局限**　文内有购买入口；非本文复测 |
+| **守候**<br>[推个鸡场测速原帖](https://t.me/s/PushGoodCloud/767) | 包含标为 2025-02-08 的价格图；多种测速后端<br>**可参考**　单线程、测速、拓扑、解锁<br>**局限**　历史图；不是 2026 当前性能 |
+| **宇宙云**<br>[HaiwaiLab 测速与分析](https://haiwailab.lol/reviews/yuzhouyun/) | 文章 2026-08-11；图注环境珠海联通 9Gbps、32 线程，标 2026-08-05<br>**可参考**　节点测速图、不同地区表现<br>**局限**　AI 未标注；文章日期与图注日期应分开 |
+| **宇宙云**<br>[网指南资料页](https://webzhinan.run/airport/providers/yuzhouyun) | 参数资料标为 2026 年 8 月<br>**可参考**　套餐和资料缺口<br>**局限**　推广合作页；当前可读版本未提供统一 AI 实测 |
+| **U1S1**<br>[AI灯塔首轮解锁与延迟测试](https://aidengta.blog/review/u1s1/) | 2026-07-31，50 节点<br>**可参考**　流媒体、TLS RTT、异常节点<br>**局限**　明确未测速、未逐项测试 AI |
+| **U1S1**<br>[机场168套餐核对](https://jichang168.com/airports/u1s1/) · [二毛评测与测速图](https://www.ermao.net/article/u1s1/) | 套餐核对标为 2026-08-03；测速日期以原图为准<br>**可参考**　月付、年付区别及已有测速截图<br>**局限**　有推广入口；线路宣传不等于验证 |
+| **FlyBit**<br>[Siilas 节点记录](https://siilas.com/airport/flybit/) · [yp7 套餐及公告记录](https://yp7.net/posts/flybit-review-2026/) | 对话样本截至 2026-11-04，11-29 核对套餐<br>**可参考**　分地区 ChatGPT 体验、月付与不限时包价格<br>**局限**　两站由同一站长运营，对话样本早于 11-29 节点切换 |
+| **iKuuu**<br>[后台、签到、节点与域名核对](https://jichangtuijian1.com/pianyijichang/ikuuu) | 作者标明 2026-09-03<br>**可参考**　免费档限制、签到样本、入口可达性<br>**局限**　以后台及入口核查为主，不能当连续速度评测 |
+| **吹雪云**<br>[海豚测速原帖：编号 218](https://t.me/haitun_channel/2450) · [同名条目对照](https://t.me/s/haitun_channel?q=%23%E5%90%B9%E9%9B%AA%E4%BA%91) | 电信、联通、移动测试图；具体时间以原帖为准<br>**可参考**　单线程、多线程、拓扑及流媒体<br>**局限**　**商家送测**；同名旧条目指向不同域名 |
+| **良心云**<br>[第 7 次测试](https://jichangblog.com/reviews-liangxinyun-7/) · [第 5 次测试](https://jichangblog.com/reviews-liangxinyun-5/) | 2026-06-20、05-12<br>**可参考**　视频加载、解锁、历史复测与价格<br>**局限**　有购买跳转；不能推断所有运营商体验 |
+| **良心云**<br>[良心云与鲤云视频比较](https://www.youtube.com/watch?v=RO0U10YZW24) | 2026-08-15<br>**可参考**　视频作者描述涵盖速度、流媒体与 AI<br>**局限**　作者自称自费；本文未逐帧复核视频 |
+| **TAG**<br>[GitHub长期记录](https://github.com/xiaoming2028/TAG-VPN) · [2026年8月资料与视频样本](https://gptvpnhelper.com/tag/) | 历史记录跨2022～2025；资料更新2026-08-24<br>**可参考**　地区选择、套餐周期及视频样本<br>**局限**　年度总流量与月度流量不同；不可把历史表现当当前保证 |
+| **白月光**<br>[三网测速原帖](https://t.me/sstrojan/3659?single=) · [108节点测评](https://jichangnote.com/reviews/baiyueguang/) | 后者测速2026-07-17，套餐核对2026-08-24<br>**可参考**　单线程、拓扑、零速节点及付款结构<br>**局限**　仅季付及以上资料；已有拥堵和售后反馈 |
+| **苏菲家宽**<br>[BaoBao价格与IP检测](https://baobaoap.com/archives/144.html) · [小众机场三网记录](https://t.me/s/sstrojan/3648) | BaoBao发布2026-05-24；广东联通、广西移动、长沙电信<br>**可参考**　家宽与普通档区别、IP质量、运营商差异<br>**局限**　家宽标签不保证独享或免风控；套餐按后台确认 |
+| **NIVA**<br>[第三方套餐资料](https://www.jichangbang.cc/vpn/1-niva) | 2026-07-17<br>**可参考**　两档月付价格与流量<br>**局限**　购买前仍需确认所选档位覆盖的地区和出口类型 |
+| **Nexitally**<br>[茶波三网测速及状态更新](https://clashx.pro/nexitally-review/) · [小飞机汇总](https://xiaofeiji.best/airports/nexitally/) | 原文 2023-11-20；后续更新至 2026-05-10<br>**可参考**　三网截图、解锁、服务波动与套餐<br>**局限**　历史速度不能代替当前状态 |
+| **悠兔**<br>[广西移动测速与解锁](https://gptvpnhelper.com/youtu/) · [GitHub更新](https://github.com/hwanz/SSR-V2ray-Trojan) | 测速2026-07-03，解锁07-01，套餐资料更新至09-21<br>**可参考**　混合线路、动态倍率、年度总量包<br>**局限**　协议与开放周期有不同版本，按当前后台选 |
+| **BoostNet**<br>[历次三网测速](https://jichangtuijian.com/boostnet) · [7月样本](https://gptvpnhelper.com/boostnet/) | 文章更新2026-09-28，含09-15与05-02记录<br>**可参考**　AnyTLS、客户端、各地区差异及套餐<br>**局限**　费用和境外支持的资料存在冲突 |
+| **花云**<br>[BaoBao7月复测](https://baobaoap.com/archives/33.html) · [资料汇总](https://xiaofeiji.best/airports/flowercloud/) | 原文首发2024，正文为2026年7月复测<br>**可参考**　多地区、GiB套餐及0.2倍率节点<br>**局限**　拓扑部分为推测，分组与时段影响体验 |
+| **WgetCloud**<br>[官方套餐](https://help-info.wgetcloud.org/zh/article/5awx6asq5yy65yirloacies7gos5ioikguecuseo5zcr6lst5lmw5rwb56ilkq-1oeyl5w/) · [作者使用记录](https://github.com/xiaoming2028/WgetCloud) · [参考价](https://gptvpnhelper.com/wgetcloud/) | 官方说明本次读取2026-10-02；作者含03-10样本<br>**可参考**　季年付规格、公网IP、并发和价格参考<br>**局限**　官方不公开金额、不承诺AI可用；以实际订单为准 |
 
 </details>
 
@@ -1007,6 +958,8 @@
 
 <details>
 <summary>更新记录</summary>
+
+- **2026-12-12** · 新增横屏和手机封面、四张用途导航票与章节插画。合并价格表和目录，分列 9 家可选服务与 7 家暂停推荐服务。沿用 12 月 8 日的入口核查结果，未重新核价或测速。
 
 - **2026-12-08**：复查吹雪云、良心云、TAG、花云和奶昔的公告与备用入口。五家暂撤出选购推荐，逐家保留核查原因和历史资料。
 
