@@ -1,15 +1,50 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 96" width="720" height="96" role="img" aria-labelledby="title">
-  <title id="title">在线比价 · 9 家服务商，79 种付款方案</title>
-  <rect width="720" height="96" rx="6" fill="#103749"/>
-  <g transform="translate(29 21)" stroke="#ffe2a5" fill="none" stroke-width="3.5">
-    <rect x="0" y="0" width="41" height="54" rx="5"/>
-    <path d="M8 13h25"/>
-    <path stroke-width="5" stroke-linecap="round" d="M10 26h.1m10 0h.1m10 0h.1M10 36h.1m10 0h.1m10 0v10M10 46h.1m10 0h.1"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 810 162" width="810" height="162" role="img" aria-labelledby="title">
+  <title id="title">按预算选套餐 · 9 家服务商，79 种方案 · 立即比价</title>
+  <defs>
+    <linearGradient id="sky" x2="1" y2=".3">
+      <stop stop-color="#07585d"/>
+      <stop offset=".39" stop-color="#10384b"/>
+      <stop offset="1" stop-color="#102e41"/>
+    </linearGradient>
+    <linearGradient id="button" x2="0" y2="1">
+      <stop stop-color="#ffdc74"/>
+      <stop offset="1" stop-color="#ffba37"/>
+    </linearGradient>
+    <path id="spark" d="M0-10Q1-1 9 0Q1 1 0 10Q-1 1-9 0Q-1-1 0-10"/>
+  </defs>
+  <path fill="url(#sky)" d="M0 0H810V162H0Z"/>
+  <g stroke="#75c7be" fill="none" opacity=".27">
+    <circle cx="64" cy="88" r="100"/>
+    <circle cx="64" cy="88" r="84"/>
+    <path d="M415 167Q462 142 513 158T666 137T816 44M432 173Q475 152 517 166T678 144T816 61M556-4Q588 26 644 19T764-3"/>
+  </g>
+  <g fill="#ffe2a2">
+    <use href="#spark" x="24" y="47"/>
+    <use href="#spark" x="122" y="25"/>
+    <use href="#spark" transform="translate(33 131) scale(.7)"/>
+    <use href="#spark" transform="translate(509 113) scale(.78)"/>
+  </g>
+  <g transform="translate(38 32) rotate(-11 39 50)">
+    <rect y="5" width="76" height="100" rx="12" fill="#0c2a3b"/>
+    <rect width="76" height="100" rx="12" fill="#ffedc6"/>
+    <rect x="9" y="10" width="58" height="25" rx="4" fill="#123449"/>
+    <path d="M16 26l9-8 10 7 13-9 10 7" stroke="#8fdbc4" stroke-width="3.5" fill="none"/>
+    <path d="M18 50h1m18 0h1m18 0h1M18 67h1m18 0h1M18 84h1m18 0h1" stroke="#1d6062" stroke-width="12" stroke-linecap="round"/>
+    <rect x="50" y="61" width="13" height="29" rx="5" fill="#df482b"/>
+  </g>
+  <g transform="translate(117 109) rotate(12)">
+    <circle r="27" cy="3" fill="#b75c25" stroke="#123449" stroke-width="3"/>
+    <circle r="26" fill="#ffca52" stroke="#ffeb9a" stroke-width="3"/>
+    <path d="M-10-12L0 0 10-12M-10 0H10M-10 7H10M0 0V15" stroke="#763918" stroke-width="4.5" fill="none" stroke-linecap="round"/>
   </g>
   <g font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
-    <text x="96" y="63" font-size="41" fill="#fff9ec" letter-spacing="2" font-weight="700">在线比价</text>
-    <text x="305" y="59" font-size="31" fill="#ffdda0" font-weight="500">9 家 · 79 种方案</text>
+    <text x="169" y="76" font-size="49" letter-spacing="3" font-weight="800" fill="#fffaeb">按预算选套餐</text>
+    <text x="171" y="123" font-size="30" font-weight="500" fill="#bce3de">9 家服务商 · 79 种方案</text>
+    <g transform="translate(553 37)">
+      <rect y="6" width="228" height="84" rx="15" fill="#b35b20"/>
+      <rect width="228" height="84" rx="15" fill="url(#button)" stroke="#ffed9f" stroke-width="2"/>
+      <text x="20" y="56" font-size="38" font-weight="800" fill="#102c3c">立即比价</text>
+      <path d="M183 42h25m-11-12 12 12-12 12" fill="none" stroke="#102c3c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
   </g>
-  <path d="M600 0v96" stroke="#ffd497" opacity=".7" stroke-width="2" stroke-dasharray="5 6"/>
-  <path d="M639 48h41m-17-17 17 17-17 17" fill="none" stroke="#fff6d8" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
 </svg>
