@@ -1,4 +1,5 @@
 <a id="2026-机场选购指南"></a>
+
 <picture>
   <source media="(max-width: 640px)" srcset="assets/pass-mobile.webp">
   <img src="assets/pass-cover.webp" width="1440" alt="2026 机场选购指南 · 纸飞机飞过雪山与海湾">
