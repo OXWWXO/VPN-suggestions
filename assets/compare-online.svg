@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 96" width="720" height="96" role="img" aria-labelledby="title">
+  <title id="title">在线比价 · 9 家服务商，79 种付款方案</title>
+  <rect width="720" height="96" rx="6" fill="#103749"/>
+  <g transform="translate(29 21)" stroke="#ffe2a5" fill="none" stroke-width="3.5">
+    <rect x="0" y="0" width="41" height="54" rx="5"/>
+    <path d="M8 13h25"/>
+    <path stroke-width="5" stroke-linecap="round" d="M10 26h.1m10 0h.1m10 0h.1M10 36h.1m10 0h.1m10 0v10M10 46h.1m10 0h.1"/>
+  </g>
+  <g font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <text x="96" y="63" font-size="41" fill="#fff9ec" letter-spacing="2" font-weight="700">在线比价</text>
+    <text x="305" y="59" font-size="31" fill="#ffdda0" font-weight="500">9 家 · 79 种方案</text>
+  </g>
+  <path d="M600 0v96" stroke="#ffd497" opacity=".7" stroke-width="2" stroke-dasharray="5 6"/>
+  <path d="M639 48h41m-17-17 17 17-17 17" fill="none" stroke="#fff6d8" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+</svg>

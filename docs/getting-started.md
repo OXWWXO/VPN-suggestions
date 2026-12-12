@@ -16,7 +16,7 @@
 
 ## 2. 缩小到一两家
 
-可以先看[五个选购算例](comparison.md#cases)，或下载[离线比价台](../tools/compare.html)用浏览器打开。再从[预算与用途表](../README.md#quick-picks)进入，随后看该家的“优势与不足”和原始资料。比较时把下面几项放在同一张纸上：
+先用[在线比价台](https://oxwwxo.github.io/VPN-suggestions/)按预算筛选，再去[目录](../README.md#providers)看评测。拿不准用量时，可以参考[五个算例](comparison.md#cases)。
 
 - **实付金额**：首次付款多少，租期多久，续费是否同价。
 - **流量周期**：每月重置、每 30 天重置，还是一次性总流量。
