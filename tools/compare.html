@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>套餐比价台 · 机场选购指南</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#102f40;--paper:#fffdf5;--line:#d8d4c7;--red:#ad3b20;--sea:#116557}
+body{margin:0;color:var(--ink);background:#f2eee3;font:16px/1.55 "Microsoft YaHei","PingFang SC",sans-serif}
+main{width:min(1160px,94%);margin:32px auto}
+header{background:#ffedc7;position:relative;overflow:hidden;isolation:isolate;padding:32px 4%;border-bottom:5px solid var(--ink)}
+header svg{position:absolute;right:0;bottom:0;height:100%;z-index:-1}
+.eyebrow,small,.numeric{font-family:Consolas,monospace;font-variant-numeric:tabular-nums}
+.eyebrow{font-weight:bold;letter-spacing:2px;font-size:14px;color:var(--red)}
+h1,h2,p{margin:0}
+h1{font:900 clamp(34px,4.6vw,62px)/1.42 "Noto Serif SC","Songti SC",serif;letter-spacing:.03em}
+h2{font-size:21px}
+.layout{display:grid;grid-template-columns:308px 1fr;background:var(--paper)}
+aside{padding:26px;background:#f8f6ec;border-right:1px dashed #bbb6a4}
+.head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+label{display:block;font-size:14px;font-weight:600}
+input,select,button{font:inherit;color:inherit;cursor:pointer}
+input,select{background:#fff;border:1px solid #a2aea8;display:block;border-radius:5px;padding:9px 7px;margin:5px 0 0;width:100%;min-width:0;font-size:16px}
+input{cursor:text;font-variant-numeric:tabular-nums}
+input:invalid{border-color:var(--red)}
+select:hover,input:hover{border-color:var(--sea)}
+button{background:transparent;border:none;text-decoration:underline;text-underline-offset:4px;padding:4px 0}
+button:hover,a:hover{color:var(--red)}
+:focus-visible{outline:3px solid #bd612c;outline-offset:3px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px 12px;margin:22px 0}
+.full{grid-column:1/-1}
+.hint,details p,footer{color:#526461;font-size:14px}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+.presets button{font-size:14px;border:1px solid #959d96;border-radius:20px;text-decoration:none;padding:5px 10px}
+.presets button:hover{background:#ffedc7;border-color:var(--red)}
+.results{padding:28px;min-width:0}
+.summary{background:var(--ink);color:var(--paper);display:flex;justify-content:space-between;align-items:center;padding:18px 22px;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.summary strong{font-size:24px;color:#ffd493}
+.summary p{font-size:14px}
+.line{border-bottom:2px solid var(--ink);padding-bottom:12px}
+.sort{display:flex;gap:8px;align-items:center}
+.sort select{margin:0;font-size:14px;padding:5px;width:auto}
+article{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:6px 20px;padding:18px 2px;border-bottom:1px solid var(--line);align-items:center}
+a{color:var(--sea);text-underline-offset:3px}
+.name{font-weight:800;font-size:19px;display:inline-block;text-decoration:none}
+article .hint{grid-column:1/-1}
+.plan{font-size:14px}
+.price{font:700 21px/1.3 Consolas,monospace}
+.total{color:var(--red)}
+small{color:#596963;font-size:13px;display:block}
+footer,details{margin:18px 0}
+summary{font-weight:700;cursor:pointer}
+details p{margin:10px 0}
+.empty{padding:22px 0;color:var(--red)}
+@media(max-width:980px){
+ header svg{right:-68px}
+ .layout{grid-template-columns:260px 1fr}
+ .results,aside{padding:20px}
+ article{gap:9px}
+}
+@media(max-width:800px){
+ main{margin:12px auto}
+ .layout{display:block}
+ aside{border:none;border-bottom:1px dashed #a2aea8}
+ header{padding:22px 18px}
+ header svg{height:80%;right:-60px}
+ header p{max-width:52%;font-size:13px}
+ .eyebrow{font-size:12px}
+ .fields{grid-template-columns:repeat(3,minmax(0,1fr));margin:14px 0;gap:10px}
+ .full{grid-column:auto}
+}
+@media(max-width:560px){
+ header svg{height:auto;width:74%;right:-11%}
+ header p{max-width:56%}
+ .fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .full{grid-column:1/-1}
+ .results,aside{padding:16px}
+ .summary{padding:15px;gap:6px}
+ .summary strong{font-size:20px}
+ .summary p{font-size:13px}
+ article{grid-template-columns:1fr 1fr}
+ article>div:first-child{grid-column:1/-1}
+ .name{margin-right:10px}
+ .plan{display:block}
+ .hint{grid-column:1/-1}
+ .line h2{font-size:18px}
+ .presets{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+}
+</style>
+<main>
+<header>
+<svg aria-hidden="true" viewBox="0 0 510 216">
+  <circle cx="338" cy="129" r="113" fill="#e7512c"/>
+  <path fill="#fff8dd" d="M101 66l98-7q22-22 44-7q29-32 61 5l86 6zM390 110l60-5q22-24 46-5l45 2v8z"/>
+  <path fill="#61a29e" d="M33 216l129-48 55 12 93-52 62 33 79-50 97 54v51"/>
+  <path fill="#205b67" d="M120 216l195-53 52 24 86-76 79 52v53"/>
+  <path fill="#fff7de" d="M405 154l48-43 43 29-37-14 6 15-14-12-30 19 13-16z"/>
+  <path fill="#102f40" d="M248 216l127-26 66 6 78-38v58z"/>
+  <path fill="none" d="M3 202Q118 214 183 149C212 122 161 103 165 135S235 145 268 110" stroke="#ad3b20" stroke-width="2" stroke-dasharray="6 5"/>
+  <g transform="translate(192 63) rotate(-9) scale(.56)">
+    <path fill="#102f40" d="M0 91L405 0 154 154 108 232 84 134Z"/>
+    <path fill="#fff8df" d="M0 91L405 0 85 139Z"/>
+    <path fill="#177181" d="M85 139L405 0 108 232Z"/>
+    <path fill="#102f40" d="M108 232L136 155 405 0Z"/>
+    <path fill="#fff9e1" d="M126 146L405 0 252 211Z"/>
+    <path fill="#f3d6a8" d="M126 146L405 0 210 134L252 211Z"/>
+    <path fill="#dd4528" d="M205 187L405 0 218 194ZM53 121L405 0 66 129Z"/>
+  </g>
+</svg>
+<div class="eyebrow">VPN / FIELD GUIDE　2026</div>
+<h1>套餐比价台</h1>
+<p>比较单次付款和整个使用期的总开销。</p>
+</header>
+<div class="layout">
+<aside>
+<div class="head"><h2>我的用量</h2><button id="reset">重置</button></div>
+<div class="fields">
+<label>每月用量 (GB)<input id="usage" type="number" min="0.01" max="100000" step="0.01" required value="80"></label>
+<label>节点倍率<input id="rate" type="number" min="0.01" max="100" step="0.01" required value="1"></label>
+<label>使用月数<input id="months" type="number" min="1" max="12" step="1" required value="3"></label>
+<label>单次上限 (元)<input id="limit" type="number" min="0" max="100000" step="0.01" required value="50"></label>
+<label class="full">套餐类型<select id="kind">
+<option value="all">全部类型</option><option value="monthly">只看月付</option>
+<option value="pool">总量包 · 全年或不限时</option><option value="home">住宅出口</option>
+<option value="static">美国静态家宽</option></select></label>
+<label class="full">服务商<select id="provider"><option value="all">全部服务商</option></select></label>
+</div>
+<p class="hint">试试这些用法</p>
+<div class="presets">
+<button data-preset="0">三个月轻用</button><button data-preset="1">固定住宅</button>
+<button data-preset="2">全年备用</button><button data-preset="3">双倍率视频</button>
+</div>
+</aside>
+<section class="results">
+<div role="status" aria-live="polite" id="stats" class="summary"></div>
+<div class="head line"><h2 id="title">符合条件的套餐</h2>
+<label class="sort">排序<select id="sort"><option value="total">期间总额</option><option value="amount">单次付款</option></select></label></div>
+<p class="hint" id="filterHint" style="margin-top:10px"></p><div id="list"></div>
+<noscript>请在本地浏览器启用 JavaScript，或查看仓库里的静态对比表。</noscript>
+<details><summary>如何计算，哪些费用没算？</summary>
+<p>每月用量相同，输入十进制 GB，按统一倍率扣量。1 GiB = 1.073741824 GB。月度额度逐月核对，按 30 天重置的套餐近似一个月。全年共用与不限时包都要一次覆盖全部预计用量，未模拟重复买包。</p>
+<p>按同一档位、同一周期原价续费，整单向上取整，不混搭，不抵扣未用部分。例如用四个月的季付档要付两次季费。单次上限针对每笔标价。未计优惠、手续费、重置费和额外 IP 费用。临界值按未四舍五入的数据筛选。</p>
+<p>基于 2026 年 12 月 12 日整理的历史记录，入口状态沿用 12 月 8 日核查。选取 9 家的部分付费套餐，排除日包、免费档、暂停推荐项和部分有争议的旧报价。价格低不代表符合具体用途。点击服务商名称可联网查阅依据。</p>
+</details>
+<p class="hint">本地计算，不发送输入。仅按费用与用量比较，不判断速度、AI 可用性或当前库存。</p>
+</section></div>
+<footer><a href="https://github.com/OXWWXO/VPN-suggestions#providers" target="_blank" rel="noreferrer">回到选购指南 ↗</a>　·　<a href="https://github.com/OXWWXO/VPN-suggestions/blob/main/docs/comparison.md" target="_blank" rel="noreferrer">查看价格差异与证据 ↗</a></footer>
+</main>
+<script id="catalog" type="application/json">
+{
+  "sntp": {
+    "name":"守候网络", "date":"2026-05-14", "note":"参考第三方评测，低倍率节点需单独确认。",
+    "plans":[
+      ["Lite Connect",100,[18,49,92,173]],
+      ["Core Essentials",200,[28,76,143,269]],
+      ["Plus Advantage",350,[38,103,194,365]],
+      ["Max Infinity",500,[48,130,245,461]],
+      ["Premium",1000,[null,null,null,968]]
+    ]
+  },
+  "flybit": {
+    "name":"FlyBit", "date":"2026-11-29", "unit":"GiB", "note":"对话记录早于 11 月 29 日换节点，建议重新试用。",
+    "plans":[
+      ["月度额度",128,[15,42,75,148]],
+      ["月度额度",192,[22,62,110,216]],
+      ["月度额度",256,[28,80,140,268]],
+      ["月度额度",512,[52,148,260,498]],
+      ["不限时",128,[36],"pack"],
+      ["不限时",256,[68],"pack"],
+      ["不限时",512,[128],"pack"],
+      ["不限时",1024,[238],"pack"]
+    ]
+  },
+  "niva": {
+    "name":"NIVA Network", "date":"2026-07-17", "note":"第三方记录。下单前核对目标地区与出口类型。",
+    "plans":[["入门档",100,[8.8],"home"],["大流量档",300,[15.8],"home"]]
+  },
+  "sufe": {
+    "name":"苏菲家宽", "date":"2026-05-24", "note":"仅 20 元档按美国静态住宅比较。静态不保证独享。",
+    "plans":[["普通机房",1000,[9.9]],["美国静态家宽",250,[20],"static"],["美西动态家宽",420,[30],"home"],
+      ["运营商家宽",550,[40],"home"],["星链 / 双 ISP 等",800,[50],"home"]]
+  },
+  "ikuuu": {
+    "name":"iKuuu", "date":"2026-09-03", "note":"每 30 天重置，按 30 天一个月估算。实际倍率因节点而异。",
+    "plans":[["VIP",300,[12,30,60,108]]]
+  },
+  "youtu": {
+    "name":"悠兔", "date":"2026-12-04", "note":"按 hwanz 列出的周期试算，全年共用包没有月度重置。",
+    "plans":[["轻量年包",200,[null,null,null,199],"annual"],["基础档",50,[null,null,null,300]],["标准档",150,[null,null,210,400]],["高级档",300,[null,170,320,600]],["旗舰档",500,[null,220,420,800]],
+      ["大流量档",1000,[119,350,650]],["团队档",1500,[366,880]]]
+  },
+  "boostnet": {
+    "name":"BoostNet", "date":"2026-12-04", "note":"记录中的手续费有差异，结算可能超预算。仅计两份资料重合的档位。",
+    "plans":[["轻量备用",20,[null,null,null,200]],["常规档",200,[null,null,260,500]],["常规档",400,[null,220,420,800]],["常规档",1000,[129,350,660,939]],["团队档",1500,[388,888]]]
+  },
+  "byg": {
+    "name":"白月光", "date":"2026-12-08", "note":"当日首页标价，季度付款。核对退款条款与目标地区。",
+    "plans":[["小包",100,[null,99]]]
+  },
+  "wgetcloud": {
+    "name":"WgetCloud", "date":"2026-08 / 10", "note":"估算项。8 月第三方季价搭配 10 月官方规格，未核实同一订单。每 30 天重置。",
+    "plans":[["基础 · 估算",230,[null,237]],["优质 · 估算",250,[null,267]],["精品 · 估算",360,[null,297]]]
+  }
+}
+</script>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+const catalog = JSON.parse(el('catalog').textContent);
+const terms = [1,3,6,12];
+const termLabel = ['月付','季付','半年付','年付'];
+const money = n => '¥' + (n/100).toFixed(2).replace(/\.00$/,'');
+const format = n => Number(n.toFixed(4));
+const plans = [];
+for (const [id,info] of Object.entries(catalog)) {
+  el('provider').add(new Option(info.name,id));
+  for (const [label,quota,prices,kind='normal'] of info.plans) {
+    prices.forEach((price,i) => {
+      if (price === null) return;
+      const pooled = kind === 'annual' || kind === 'pack';
+      const unit = info.unit || 'GB';
+      const capacity = quota * (unit === 'GiB' ? 1073741824 : 1000000000);
+      const period = kind === 'pack' ? '一次购买' : termLabel[i];
+      const renewal = pooled ? '共用' : (['ikuuu','wgetcloud'].includes(id) ? '每 30 天' : '每月');
+      const desc = label + ' · ' + period + ' · ' + renewal + ' ' + quota + ' ' + unit;
+      plans.push({id,info,kind,pooled,capacity,desc,term:terms[i],amount:Math.round(price*100)});
+    });
+  }
+}
+function compare({usage,rate,months,limit,kind,provider,sort}) {
+  // Inputs have at most two decimal places. Compare integer byte counts.
+  const bytes = Math.round(usage*100)*Math.round(rate*100)*100000;
+  const matches = [];
+  for (const plan of plans) {
+    if (provider !== 'all' && provider !== plan.id) continue;
+    if (kind === 'home' && !['home','static'].includes(plan.kind)) continue;
+    if (kind === 'static' && plan.kind !== 'static') continue;
+    if (kind === 'monthly' && (plan.pooled || plan.term !== 1)) continue;
+    if (kind === 'pool' && !plan.pooled) continue;
+    const needed = bytes * (plan.pooled ? months : 1);
+    if (plan.capacity < needed || plan.amount > Math.round(limit*100)) continue;
+    const count = plan.pooled ? 1 : Math.ceil(months / plan.term);
+    matches.push({...plan,count,total:count*plan.amount});
+  }
+  return matches.sort((a,b) => a[sort]-b[sort] || a.total-b.total || a.amount-b.amount || b.capacity-a.capacity);
+}
+function render() {
+  const inputs = [...document.querySelectorAll('input')];
+  const invalid = inputs.find(i => !i.validity.valid);
+  if (invalid) {
+    el('stats').textContent = '请检查「'+invalid.parentElement.firstChild.textContent+'」';
+    el('title').textContent = '等待有效输入';
+    el('filterHint').textContent='';
+    el('list').textContent = '填写范围为 '+invalid.min+' 至 '+invalid.max+'，'+(invalid.step==='1'?'请填写整数。':'最多两位小数。');
+    return;
+  }
+  const opts = Object.fromEntries(inputs.map(i => [i.id,i.valueAsNumber]));
+  for (const field of ['sort','kind','provider']) opts[field]=el(field).value;
+  const all = compare(opts);
+  const grouped = new Set();
+  const rows = all.filter(p => {
+    if (opts.provider !== 'all') return true;
+    if (grouped.has(p.id)) return false;
+    grouped.add(p.id);
+    return true;
+  });
+  const monthly = opts.usage*opts.rate;
+  el('stats').innerHTML = '<div><p>每月预计扣量</p><strong>'+format(monthly)+' GB</strong></div>'+
+    '<div><p>'+opts.months+' 个月累计</p><strong>'+format(monthly*opts.months)+' GB</strong></div>'+
+    '<div><p>符合条件</p><strong>'+all.length+' / '+plans.length+' 档</strong></div>';
+  el('title').textContent = opts.provider === 'all' ? '可选方案' : catalog[opts.provider].name;
+  el('filterHint').textContent = opts.provider === 'all' ? '每家仅展示'+(opts.sort==='total'?'期间总额':'单次付款')+'最低的一档。选择服务商可查看全部匹配项。' : '已列出该服务商符合条件的所有记录。';
+  el('list').innerHTML = rows.length ? rows.map(p => `
+    <article>
+      <div><a class="name" target="_blank" rel="noreferrer" href="https://github.com/OXWWXO/VPN-suggestions#${p.id}">${p.info.name} ↗</a>
+        <div class="plan">${p.desc}</div>
+      </div>
+      <div><small>单次 × ${p.count} 笔</small><div class="price">${money(p.amount)}</div></div>
+      <div><small>${opts.months} 个月需付</small><div class="price total">${money(p.total)}</div></div>
+      <p class="hint"><span class="numeric">${p.info.date}</span>　${p.info.note}</p>
+    </article>`).join('') : '<p class="empty">没有满足全部条件的记录。请检查单次预算、服务商和套餐类型，或重置筛选。</p>';
+}
+const presets = [
+  [30,1,3,50,'all','flybit'], [100,1,1,30,'static','all'],
+  [15,1,12,200,'all','all'], [160,2,1,60,'monthly','all']
+];
+function apply(values) {
+  ['usage','rate','months','limit','kind','provider'].forEach((key,i)=>{el(key).value=values[i]});
+  el('sort').value='total';
+  render();
+}
+el('reset').onclick = () => apply([80,1,3,50,'all','all']);
+for (const b of document.querySelectorAll('[data-preset]')) b.onclick=()=>apply(presets[b.dataset.preset]);
+for (const field of document.querySelectorAll('input,select')) field.addEventListener('input',render);
+render();
+</script>
+</html>
