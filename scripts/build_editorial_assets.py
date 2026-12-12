@@ -107,12 +107,12 @@ def featured(mobile):
 
 def rating_badges():
     for score in (3, 4, 5):
-        body = rect(0, 0, 450, 64, '#262b4e', 'rx="6"')
-        body += rect(.75, .75, 448.5, 62.5, 'none', 'rx="6" stroke="#b19568" stroke-width="1.5"')
-        body += text(18, 40, '主观推荐', 20, CREAM, SANS, 600)
-        body += line(116, 17, 116, 47, GOLD, 'opacity=".4"')
-        body += stars(146, 32, score, 13, 34)
-        body += text(350, 41, f'{score} / 5', 25, GOLD, MONO, 700)
+        body = rect(0, 0, 450, 64, '#102f40')
+        body += rect(0, 0, 7, 64, '#ed7247')
+        body += text(23, 41, '主观推荐', 23, CREAM, SANS, 600)
+        body += line(137, 9, 137, 55, CREAM, 'stroke-dasharray="4 4" opacity=".7"')
+        body += stars(168, 32, score, 14, 34)
+        body += text(345, 41, f'{score} / 5', 27, CREAM, MONO, 700)
         save(f'rating-{score}.svg', 450, 64, f'主观推荐 {score}/5',
              f'五颗星中点亮{score}颗。基于已有资料的选购判断，不代表统一实测或服务保证。', body)
 
@@ -176,13 +176,13 @@ def budget_cards():
 
 def flybit_sample():
     rows = [
-        ('美国', 564.36, '流畅', '#96e3ef'),
-        ('日本', 340.81, '流畅', '#c0adff'),
-        ('新加坡', 405.28, '流畅', '#a0e0b5'),
-        ('香港', 456.43, '不可用', '#ffb68d'),
+        ('美国', 564.36, '流畅', '#9cdcca'),
+        ('日本', 340.81, '流畅', '#9cdcca'),
+        ('新加坡', 405.28, '流畅', '#9cdcca'),
+        ('香港', 456.43, '不可用', '#ffaf82'),
     ]
     w, h = 640, 420
-    ink, muted, grid = '#182640', '#c6d8f0', '#405477'
+    ink, muted, grid = '#102f40', '#e1ebdd', '#42646d'
     plot_x, plot_width = 130, 348
     body = rect(0, 0, w, h, ink, 'rx="14"')
     body += text(26, 48, 'FlyBit 晚高峰节点样本', 34, '#ffffff', weight=700)
@@ -200,8 +200,8 @@ def flybit_sample():
         body += rect(plot_x, y, bar_width, 38, accent, 'rx="5"')
         body += text(plot_x + bar_width - 11, y + 27, f'{speed:.2f}', 23, ink, MONO, 700,
                      'text-anchor="end"')
-        body += rect(494, y, 114, 38, '#303b57', 'rx="19"')
-        status_color = '#a0e0b5' if status == '流畅' else '#ffb68d'
+        body += rect(494, y, 114, 38, '#1b4654', 'rx="19"')
+        status_color = '#9cdcca' if status == '流畅' else '#ffaf82'
         body += text(551, y + 27, status, 24, status_color, weight=700, extra='text-anchor="middle"')
     save('flybit-evening-sample.svg', w, h, 'FlyBit 晚高峰节点样本',
          '2026-08-13 晚间第三方记录。美国 564.36、日本 340.81、新加坡 405.28 Mbps，ChatGPT 流畅；香港 456.43 Mbps，ChatGPT 不可用。', body)
@@ -209,17 +209,17 @@ def flybit_sample():
 
 def sufe_outlets():
     rows = [
-        ('普通机房', '1000 GB / 月', '9.9 元 / 月', '#303c72', '#c5d6ff',
+        ('普通机房', '1000 GB / 月', '9.9 元 / 月', '#2c5363', '#cbdfe9',
          '<path d="M18 11h40v45H18z M18 26h40M18 41h40m-32-22h4m-4 15h4m-4 15h4"/>'),
-        ('美国静态家宽', '250 GB / 月 · 固定住宅 IP', '20 元 / 月', '#71334b', '#ffccc4',
+        ('美国静态家宽', '250 GB / 月 · 固定住宅 IP', '20 元 / 月', '#873431', '#fce5bc',
          '<path d="m14 32 24-21 24 21m-41-6v29h34V26M32 55V39h12v16"/>'),
-        ('动态家宽', '30 元档为 420 GB / 月', '30–50 元 / 月', '#1e5149', '#b3f0cc',
+        ('动态家宽', '30 元档为 420 GB / 月', '30–50 元 / 月', '#135b61', '#c8e4d7',
          '<path d="M15 22h44m-9-9 9 9-9 9m9 13H15m9-9-9 9 9 9"/>'),
     ]
     w, h = 640, 407
-    body = rect(0, 0, w, h, '#20203b', 'rx="14"')
+    body = rect(0, 0, w, h, '#102f40', 'rx="14"')
     body += text(27, 49, '苏菲家宽 · 套餐与出口', 34, '#ffffff', weight=700)
-    body += text(28, 84, '2026 年 5 月评测记录', 24, '#e0d9f1')
+    body += text(28, 84, '2026 年 5 月评测记录', 24, '#e1ebdd')
     for index, (name, quota, price, bg, accent, icon) in enumerate(rows):
         y = 108 + index * 94
         body += rect(20, y, 600, 82, bg, 'rx="10"')
