@@ -6,7 +6,7 @@
 </picture>
 
 <p align="center">
-  <a href="https://oxwwxo.github.io/VPN-suggestions/"><img src="assets/compare-online.svg" width="100%" alt="按预算选套餐 · 9 家服务商，79 种方案 · 立即比价"></a>
+  <a href="https://oxwwxo.github.io/VPN-suggestions/"><img src="assets/compare-online.svg?v=2" width="100%" alt="按预算选套餐 · 9 家服务商，79 种方案 · 立即比价"></a>
 </p>
 
 <p align="center">
