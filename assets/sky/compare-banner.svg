@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 810 162" width="810" height="162" role="img" aria-labelledby="title">
+  <title id="title">按预算选套餐 · 9 家服务商，79 种方案 · 立即比价</title>
+  <defs>
+    <linearGradient id="night" x2="1" y2=".25">
+      <stop stop-color="#123d8d"/><stop offset=".32" stop-color="#101845"/>
+      <stop offset=".66" stop-color="#211759"/><stop offset="1" stop-color="#532682"/>
+    </linearGradient>
+    <radialGradient id="bloom">
+      <stop stop-color="#87fffe"/><stop offset=".44" stop-color="#4077ff" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#2d48ed" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x2=".22" y2="1">
+      <stop stop-color="#fff9d3"/><stop offset=".43" stop-color="#ffce63"/>
+      <stop offset=".65" stop-color="#fff4ad"/><stop offset="1" stop-color="#e79738"/>
+    </linearGradient>
+    <linearGradient id="ray">
+      <stop stop-color="#b9feff"/><stop offset=".45" stop-color="#85b5fb" stop-opacity=".15"/>
+      <stop offset="1" stop-color="#eca3ff"/>
+    </linearGradient>
+    <linearGradient id="sun" x2="0" y2="1">
+      <stop stop-color="#fffbc0"/><stop offset=".45" stop-color="#ffdb69"/>
+      <stop offset="1" stop-color="#ff982d"/>
+    </linearGradient>
+    <pattern id="stars" width="129" height="68" patternUnits="userSpaceOnUse">
+      <g fill="#fffbdf"><circle cx="3" cy="14" r="1.3"/><circle cx="80" cy="17" r=".8"/><circle cx="36" cy="54" r="1.1"/></g>
+      <path stroke="#aad9ff" d="M18 6h2m12 16h1m13 11h1m16-14h2m21 23h2m10-11h1m-27 31h1m41-53h2m0 37h2"/>
+    </pattern>
+    <path id="star" d="M0-12Q1-1 9 0Q1 1 0 12Q-1 1-9 0Q-1-1 0-12" fill="#fffacf"/>
+    <path id="tip" d="M0-56L10-11 0 0-10-11Z" fill="url(#gold)" stroke="#fff0c6"/>
+    <path id="facet" d="M0-56V0L10-11Z" fill="#ce791f"/>
+    <g id="needle"><use href="#tip"/><use href="#facet"/></g>
+    <path id="button" d="M551 39H759L779 59V103L759 123H551L531 103V59Z"/>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+  </defs>
+  <path fill="url(#night)" d="M0 0H810V162H0Z"/>
+  <path fill="url(#stars)" opacity=".65" d="M0 0H810V162H0Z"/>
+  <g fill="none" stroke="url(#ray)">
+    <path d="M-20 13Q148 211 405 166T835 21M-8 43Q216 214 493 147T833 50" stroke-width="7" filter="url(#glow)"/>
+    <path d="M-36 17Q174 210 435 157T842 23M-25 26Q211 227 502 140T869 64M320-6Q633 39 828-14"/>
+  </g>
+  <g fill="none" stroke="url(#gold)">
+    <path stroke-width="1.5" d="M8 26L27 7H783L802 26V136L783 155H27L8 136Z"/>
+    <path d="M4 55V13Q22 16 22 4H98M712 4H788Q788 16 806 13V55M4 107V149Q22 146 22 158H98M712 158H788Q788 146 806 149V107"/>
+  </g>
+  <g transform="translate(90 81)">
+    <circle r="88" fill="url(#bloom)"/>
+    <g fill="none" stroke="url(#gold)">
+      <circle r="45" stroke-width="2"/><circle r="49" stroke-dasharray="2 5"/>
+      <ellipse rx="72" ry="21" transform="rotate(-26)" stroke-width="2"/>
+      <ellipse rx="66" ry="16" transform="rotate(26)"/>
+    </g>
+    <g transform="rotate(45) scale(.65)"><use href="#needle"/><use href="#needle" transform="rotate(90)"/><use href="#needle" transform="rotate(180)"/><use href="#needle" transform="rotate(270)"/></g>
+    <use href="#needle"/><use href="#needle" transform="rotate(90)"/><use href="#needle" transform="rotate(180)"/><use href="#needle" transform="rotate(270)"/>
+    <path fill="#254dec" stroke="#fff4cd" stroke-width="2" d="M0-19L15 0 0 19-15 0Z"/>
+    <path fill="#7df9ff" d="M0-17V0H-13ZM0 17V0H13Z"/>
+    <use href="#star"/>
+  </g>
+  <use href="#star" x="146" y="50"/><use href="#star" x="36" y="111"/>
+  <use href="#star" x="498" y="33"/><use href="#star" x="505" y="126"/>
+  <use href="#button" fill="#ff922e" filter="url(#glow)"/>
+  <use href="#button" fill="#b7571e" stroke="#ffd774" stroke-width="2" transform="translate(0 5)"/>
+  <use href="#button" fill="url(#sun)" stroke="#fffaca" stroke-width="3"/>
+  <path d="M555 44H756L773 61V101L756 118H555L537 101V61Z" stroke="#b47627" fill="none"/>
+  <g font-family="'Noto Serif SC','Songti SC','Noto Serif CJK SC',SimSun,serif" font-weight="900">
+    <text x="176" y="79" font-size="49" fill="#fffcef" letter-spacing="2" stroke="#fff5cf" stroke-width=".7">按预算选套餐</text>
+    <text x="177" y="123" font-size="29" font-weight="500" fill="#ffe7a4" font-family="'Microsoft YaHei','PingFang SC',sans-serif">9 家服务商 · 79 种方案</text>
+    <text x="554" y="94" font-size="39" fill="#261443" stroke="#261443" stroke-width=".8">立即比价</text>
+  </g>
+  <path d="M725 80h29m-13-13 13 13-13 13" fill="none" stroke="#261443" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <use href="#star" transform="translate(754 40) scale(1.4)"/><use href="#star" x="552" y="123"/>
+</svg>
