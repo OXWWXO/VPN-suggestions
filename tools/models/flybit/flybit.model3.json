@@ -4,7 +4,10 @@
     "Physics": "sway.physics3.json",
     "Moc": "flybit.moc3",
     "Textures": [
-      "../../art/flybit.webp",
+      "back.webp",
+      "body.webp",
+      "head.webp",
+      "prop.webp",
       "silk.png"
     ],
     "Motions": {
@@ -16,8 +19,29 @@
       "Tap": [
         {
           "File": "tap.motion3.json",
-          "FadeInTime": 0.1,
-          "FadeOutTime": 0.25
+          "FadeInTime": 0.14,
+          "FadeOutTime": 0.22
+        }
+      ],
+      "Pat": [
+        {
+          "File": "pat.motion3.json",
+          "FadeInTime": 0.14,
+          "FadeOutTime": 0.22
+        }
+      ],
+      "Magic": [
+        {
+          "File": "magic.motion3.json",
+          "FadeInTime": 0.14,
+          "FadeOutTime": 0.22
+        }
+      ],
+      "Encore": [
+        {
+          "File": "encore.motion3.json",
+          "FadeInTime": 0.14,
+          "FadeOutTime": 0.22
         }
       ]
     }
@@ -27,8 +51,25 @@
       "Target": "Parameter",
       "Name": "EyeBlink",
       "Ids": [
-        "ParamEyeLOpen"
+        "ParamEyeLOpen",
+        "ParamEyeROpen"
       ]
     }
-  ]
+  ],
+  "Interactions": {
+    "lips": [
+      460,
+      442
+    ],
+    "gem": [
+      609,
+      481
+    ],
+    "prop": [
+      162,
+      458,
+      179
+    ],
+    "ears": null
+  }
 }

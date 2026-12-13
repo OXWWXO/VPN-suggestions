@@ -85,8 +85,8 @@ const companionRigs = {
   }
 };
 
-// Render the exported Cubism meshes. The camera and canvas never move.
-// Every model has one opaque painting and one atlas with transparent parts.
+// The four character sprites and the transparent expression atlas are drawn
+// with skeletal deformers. Scenery stays in a separate CSS plane.
 async function portraitPuppet(image,character,signal) {
   const id=character.id;
   const base=new URL('models/'+id+'/',document.baseURI);
@@ -95,11 +95,16 @@ async function portraitPuppet(image,character,signal) {
     if(!response.ok) throw Error(file+' '+response.status);
     return binary?response.arrayBuffer():response.json();
   }
-  const {FileReferences:files}=await get(id+'.model3.json');
-  const silk=new Image();
-  silk.src=new URL(files.Textures[1],base).href;
-  const [binary,motion]=await Promise.all([
-    get(files.Moc,true),get(files.Motions.Tap[0].File),silk.decode()
+  const {FileReferences:files,Interactions:hits}=await get(id+'.model3.json');
+  const [binary,motions,art]=await Promise.all([
+    get(files.Moc,true),
+    Promise.all(['Tap','Pat','Magic','Encore'].map(group=>get(files.Motions[group][0].File))),
+    Promise.all(files.Textures.map(async path=>{
+      const sprite=new Image();
+      sprite.src=new URL(path,base).href;
+      await sprite.decode();
+      return sprite;
+    }))
   ]);
   if(signal.aborted) return;
   const model=Mochi.loadMoc(binary);
@@ -110,7 +115,7 @@ async function portraitPuppet(image,character,signal) {
   canvas.height=1380;
   canvas.setAttribute('aria-hidden','true');
   canvas.dataset.model=id;
-  const gl=canvas.getContext('webgl',{alpha:false,antialias:false,depth:false,stencil:false});
+  const gl=canvas.getContext('webgl',{alpha:true,antialias:false,depth:false,stencil:false});
   if(!gl) throw Error('WebGL unavailable');
   const program=gl.createProgram();
   function shader(type,source) {
@@ -144,7 +149,7 @@ async function portraitPuppet(image,character,signal) {
   gl.enable(gl.BLEND);
   gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
   gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);
-  const textures=[image,silk].map(source=>{
+  const textures=art.map(source=>{
     const tex=gl.createTexture();
     gl.bindTexture(gl.TEXTURE_2D,tex);
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
@@ -187,7 +192,7 @@ async function portraitPuppet(image,character,signal) {
     canvas.remove();
     gl.getExtension('WEBGL_lose_context')?.loseContext();
   }
-  // Linear segments in each character's authored tap.motion3.json.
+  // Sample the four authored reactions. Ease each axis on interruption.
   function sample(curve,t){
     const a=curve.Segments;
     for(let i=2;i<a.length;i+=3){
@@ -215,42 +220,65 @@ async function portraitPuppet(image,character,signal) {
   const jewel=joint(93,3.4),glance=joint(128,20),lookUp=joint(128,20);
   const seed=Number(character.num),rate=.94+seed%7*.047;
   const values={};
-  let last=0,clock=0,blinkAt=1.2+seed*.13,previous=0;
+  const relic=meshes.ids.indexOf('Relic0');
+  // Critically damped follow-through for gaze, eyelids and the neck.
+  const lean=joint(54,13),incline=joint(88,15),nod=joint(105,16),ear=joint(175,7);
+  const token={};
+  let last=0,clock=0,blinkAt=1.45+seed*.126,previous=0,attention=0;
   function draw(time,age,kind,tx,ty){
-    const dt=Math.min(.064,(time-last)/1000);
+    const dt=Math.max(.001,Math.min(.06,(time-last)/1000));
     last=time;
     clock+=dt;
     const t=clock*rate;
-    const local=age*[1,.88,1.1,1.33][kind];
-    for(const curve of motion.Curves) values[curve.Id]=sample(curve,local);
-    const pose=values.ParamPose;
-    const impulse=Math.max(-1,Math.min(1,(pose-previous)/Math.max(dt,.001)*.24));
-    previous=pose;
-    const wind=.45*Math.sin(t*1.65)+.21*Math.sin(t*2.63+seed)+.11*Math.sin(t*.78);
-    const gust=wind+impulse*.69+tx*.15;
-    values.ParamBreath=.48-.41*Math.cos(t*1.63)+pose*.15;
-    values.ParamHairBack=wind+.24*pose;
-    values.ParamHairFront=fore(gust,dt);
-    values.ParamHairTip=tips(values.ParamHairFront+.16*Math.cos(t*3),dt);
-    values.ParamCloth=cape(.86*gust+.13*Math.sin(t*1.14),dt);
-    values.ParamRibbon=ribbon(values.ParamCloth+.22*Math.sin(t*2.96),dt);
-    values.ParamPendant=jewel(.21*Math.sin(t*2.4)+.1*Math.sin(t*3.6)+.56*impulse,dt);
-    values.ParamEyeBallX=glance(tx,dt);
-    values.ParamEyeBallY=lookUp(ty,dt);
-    if(clock>blinkAt+.24) blinkAt=clock+2.6+Math.random()*3.4;
-    const blink=Math.max(0,Math.min(1,(clock-blinkAt)*11,(blinkAt+.23-clock)*9));
-    for(const key of ['ParamEyeLOpen','ParamEyeROpen']){
-      if(kind===1 && pose>.05) values[key]=Math.min(values[key]??1,1-pose);
-      values[key]=(values[key]??1)*(1-blink);
+    const sequence=motions[kind];
+    const active=age<sequence.Meta.Duration;
+    for(const curve of sequence.Curves){
+      const k=curve.Id;
+      const raw=sample(curve,Math.max(0,age));
+      const a=k.endsWith('Open')?42:k==='ParamPose'?15:23;
+      token[k]=k==='ParamMagic'?raw:(token[k]??raw)+(raw-(token[k]??raw))*(1-Math.exp(-a*dt));
+      values[k]=token[k];
     }
-    if(kind===1) values.ParamBlush=Math.max(values.ParamBlush,pose);
-    values.ParamFlash=Math.max(values.ParamFlash,.14+.54*(.5+.5*Math.cos(t*2.4))**6);
+    const pose=values.ParamPose;
+    const impulse=Math.max(-1,Math.min(1,(pose-previous)/dt*.32));
+    previous=pose;
+    const breeze=.44*Math.sin(t*1.42)+.26*Math.sin(t*2.29+seed)+.13*Math.sin(t*.58);
+    const gust=breeze+impulse*.7+tx*.12;
+    values.ParamBreath=.48-.4*Math.cos(t*1.69)+pose*.095;
+    values.ParamBodyAngleZ=lean(.135*Math.sin(t*1.02)+tx*.20+values.ParamBodyAngleZ,dt);
+    values.ParamAngleX=incline(.14*Math.sin(t*.93)+tx*.64+values.ParamAngleX,dt);
+    values.ParamAngleZ=.13*Math.sin(t*.92+seed)+tx*.12+values.ParamAngleZ;
+    values.ParamAngleY=nod(.14*Math.sin(t*1.69+.65)+ty*.46+values.ParamAngleY,dt);
+    values.ParamEar=ear((values.ParamEar||0)+.16*Math.sin(t*2.65),dt);
+    values.ParamHairFront=fore(gust-.32*values.ParamAngleX,dt);
+    values.ParamHairBack=.72*breeze-.24*values.ParamAngleZ;
+    values.ParamHairTip=tips(values.ParamHairFront+.14*Math.cos(t*3),dt);
+    values.ParamCloth=cape(.78*gust+.14*Math.sin(t*1.14),dt);
+    values.ParamRibbon=ribbon(values.ParamCloth+.28*Math.sin(t*2.96),dt);
+    values.ParamPendant=jewel(.25*Math.sin(t*2.51)+.13*Math.sin(t*3.64)+.49*impulse,dt);
+    values.ParamHover=.57*Math.sin(t*1.89)+.13*Math.sin(t*3.04);
+    if(!active && clock>attention) attention=clock+2.4+Math.random()*3;
+    const dart=attention-clock<.62 ? .29*Math.sin(seed+Math.round(attention)) : 0;
+    values.ParamEyeBallX=glance(tx*.93+values.ParamEyeBallX+dart,dt);
+    values.ParamEyeBallY=lookUp(ty*.95+values.ParamEyeBallY,dt);
+    if(active) blinkAt=clock+1.6+seed%4*.3;
+    if(clock>blinkAt+.26) blinkAt=clock+2.2+Math.random()*3.2;
+    const blink=Math.max(0,Math.min(1,(clock-blinkAt)*11,(blinkAt+.24-clock)*8));
+    for(const key of ['ParamEyeLOpen','ParamEyeROpen']) values[key]*=1-blink;
+    values.ParamGleam=Math.max(values.ParamGleam,.16+.14*Math.sin(t*3.4));
+    values.ParamFlash=Math.max(values.ParamFlash,.12+.48*(.5+.5*Math.cos(t*2.4))**6);
     model.parameters.ids.forEach((name,i)=>actor.setParameter(i,values[name]??0));
     actor.evaluate();
+    if(relic>=0){
+      const v=actor.drawableVertices[relic];
+      hits.prop[0]=460+230*(v[0]+v.at(-2));
+      hits.prop[1]=690-230*(v[1]+v.at(-1));
+    }
     paint();
   }
-  return {canvas,draw,dispose};
+  return {canvas,draw,dispose,hits};
 }
+
 
 // Only the frontmost, on-screen portrait runs. Releasing a hidden puppet
 // also drops its canvas textures while browsing the gallery.
@@ -297,13 +325,13 @@ function attachCompanions() {
       toggle.querySelector('span').textContent=enabled?'动态':'静止';
       const active=onscreen && !document.hidden &&
         (dialog ? dialog.open : !document.querySelector('dialog[open]'));
-      if(!enabled || !active) {
+      if(!enabled || !active || parent.classList.contains("original")) {
         stop();
-        if(!active) clearReply();
+        if(!active || parent.classList.contains("original")) clearReply();
         return;
       }
       if(location.protocol==='file:') return unavailable();
-      if(!pending && !request && rig && img.naturalWidth===920) {
+      if(!pending && !request && rig && img) {
         const controller=pending=new AbortController();
         const signal=controller.signal;
         portraitPuppet(img,c,signal).then(actor=>{
@@ -340,6 +368,8 @@ function attachCompanions() {
       rig=companionRigs[c.id];
       img=image;
       parent.style.setProperty('--accent',c.color);
+      const themes={sufe:'regions',nexitally:'regions',u1s1:'regions',sntp:'daily',liangxin:'daily',tag:'daily',flybit:'backup',chuixue:'backup',byg:'backup',boostnet:'backup'};
+      node.style.setProperty('--scenery','url("../assets/sky/'+(themes[c.id]||'premium')+'.webp")');
       node.setAttribute('aria-label','与'+c.name+'互动');
       image.addEventListener('load',refresh,{once:true});
       refresh();
@@ -362,26 +392,27 @@ function attachCompanions() {
       fx.querySelector('svg').addEventListener('animationend',e=>e.target.parentElement?.remove(),{once:true});
     }
     function react(event) {
-      if(!rig || !img) return;
+      if(!rig || !img || parent.classList.contains("original")) return;
       const r=node.getBoundingClientRect();
       const center=!event.detail || event.currentTarget===balloon;
-      const x=center?r.width*.5:event.clientX-r.left;
-      const y=center?r.height*.48:event.clientY-r.top;
+      const x=center?r.width*.75:event.clientX-r.left;
+      const y=center?r.height*.51:event.clientY-r.top;
       // Undo CSS object-fit / object-position for accurate hit testing in
       // cropped, landscape and full-portrait modes.
       const bounds=puppet?.canvas.getBoundingClientRect()||r;
-      const css=getComputedStyle(img);
+      const css=getComputedStyle(puppet?.canvas||img);
       const scale=(css.objectFit==='contain'?Math.min:Math.max)(bounds.width/920,bounds.height/1380);
       const pan=parseFloat(css.objectPosition.split(' ')[1])/100;
       const u=(x+r.left-bounds.left-bounds.width/2)/scale+460;
       const v=(y+r.top-bounds.top-(bounds.height-1380*scale)*pan)/scale;
-      const nearGem=Math.hypot(u-rig.gem[0],v-rig.gem[1])<Math.max(50,23/scale);
-      const face=Math.hypot((u-rig.lips[0])/156,(v-rig.lips[1]+86)/174)<1;
+      const target=puppet?.hits||rig;
+      const nearGem=Math.hypot(u-target.gem[0],v-target.gem[1])<Math.max(45,18/scale) ||
+        (target.prop && Math.hypot(u-target.prop[0],v-target.prop[1])<target.prop[2]*.73);
+      const face=Math.hypot((u-target.lips[0])/187,(v-target.lips[1]+126)/214)<1 ||
+        (target.ears && v<target.ears+125 && Math.abs(u-460)<240);
       const now=performance.now();
       kind=now-lastTap<780?3:center?0:nearGem?2:face?1:0;
-      if(reply && balloon.querySelector('span').textContent===rig.lines[kind]) {
-        kind=kind===3?1:3;
-      }
+      if(kind===3 && reply && balloon.querySelector('span').textContent===rig.lines[3]) kind=0;
       lastTap=now;
       clearTimeout(timer);
       reply=true;
@@ -427,6 +458,7 @@ function attachCompanions() {
       refresh();
     });
     observer.observe(node);
+    if(dialog) new MutationObserver(refresh).observe(parent,{attributes:true,attributeFilter:["class"]});
     views.push({refresh});
     return bind;
   }

@@ -46,9 +46,11 @@
 
 ### 无声互动立绘
 
-`tools/models/<id>/` 中每位领航员有独立的 Cubism 模型、配置、透明贴图、待机与点击动作、物理配置。网页复用原画作为第一张贴图，使用 [Mochi2D](https://mochi2d.com/) 0.24.1 的模型解析和参数计算模块。授权说明在 [LICENSE.txt](tools/engine/LICENSE.txt) 和 [第三方声明](tools/engine/THIRD_PARTY_NOTICES.txt)。
+`tools/models/<id>/` 中每位领航员有独立的 Cubism 模型、配置、透明贴图、待机与点击动作、物理配置。网页使用 [Mochi2D](https://mochi2d.com/) 0.24.1 的模型解析和参数计算模块。授权说明在 [LICENSE.txt](tools/engine/LICENSE.txt) 和 [第三方声明](tools/engine/THIRD_PARTY_NOTICES.txt)。
 
-网页使用 [companion.js](tools/companion.js) 中的弹簧模拟驱动头发、衣料和挂坠，按 `Tap` 动作文件播放线性关键帧。导出的待机动作与物理文件可供其他播放器使用。更换原画需要重新绑定对应网格，并按 920 × 1380 原图坐标同步更新 `companionRigs` 的嘴部和饰品触碰区域。台词依次对应普通轻点、摸头、点饰品和连点。
+模型使用独立的后发或披风（`back.webp`）、身体（`body.webp`）、头部（`head.webp`）、道具（`prop.webp`）和表情特效贴图（`silk.png`）。`still.webp` 提供加载时和静态模式的预览，图鉴另有「看原画」入口。更换分件时需同步更新网格、预览和模型配置中的 `Interactions` 坐标，坐标基于 920 × 1380 画布。
+
+网页使用 [companion.js](tools/companion.js) 中的弹簧模拟驱动发梢、披风和挂坠。四个动作组按 `Tap`、`Pat`、`Magic`、`Encore` 排列，分别对应轻点、摸头、触碰道具或饰品、连点。每组对应一段角色动作和一句文字，使用线性关键帧。独立播放器还可使用 `Idle` 动作与物理配置。
 
 本地预览时在仓库根目录运行 `python -m http.server 8000 --bind 127.0.0.1`，在浏览器访问 `http://127.0.0.1:8000/tools/compare.html`。直接打开 HTML 文件时只显示静态原画。发布前检查比价台与图鉴的动作、表情、暂停和滑动切换。
 

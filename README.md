@@ -979,7 +979,7 @@
 <details>
 <summary>更新记录</summary>
 
-- **2026-12-13** · [比价台](https://oxwwxo.github.io/VPN-suggestions/)和[角色图鉴](https://oxwwxo.github.io/VPN-suggestions/#gallery)加入 16 位领航员的无声动态立绘。点角色看招牌动作，摸头、碰饰品或连点两下解锁不同回应。7 家暂停推荐服务仅在图鉴保留资料。
+- **2026-12-13** · [比价台](https://oxwwxo.github.io/VPN-suggestions/)和[角色图鉴](https://oxwwxo.github.io/VPN-suggestions/#gallery)为 16 位领航员重绘分层立绘。试试轻点、摸头、碰道具或连点两下。放大后可收起资料看动作，也可切回原画。7 家暂停推荐服务仅在图鉴保留资料。
 
 - **2026-12-13** · 换上星空航线主题的双版封面、四张角色导航卡和章节插画，更新在线比价入口。套餐记录与核查日期未变。
 
