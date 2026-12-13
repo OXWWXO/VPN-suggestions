@@ -81,6 +81,20 @@ def check_characters(source, allowed, held, catalog, errors):
     if not isinstance(rigs, dict) or set(rigs) != set(allowed + held):
         errors.append('companion.js: expected one rig per character')
         return
+    voice_dir = ROOT / 'tools/voices'
+    try:
+        script = (voice_dir / 'cues.js').read_text(encoding='utf-8')
+        tracks, _ = json.JSONDecoder().raw_decode(script.split('const speechCues = ', 1)[1])
+    except (OSError, IndexError, ValueError) as exc:
+        errors.append(f'voices: cannot read mouth cues: {exc}')
+        return
+    expected = {f'{slug}-{i}' for slug in rigs for i in range(4)}
+    clips = {p.stem for p in voice_dir.glob('*.mp3') if p.stat().st_size}
+    if clips != expected or set(tracks) != expected:
+        errors.append('voices: expected one MP3 and one mouth track for each line')
+    for key, track in tracks.items():
+        if not re.fullmatch(r'[A-Za-z0-9_-]+', track) or not track.strip('A'):
+            errors.append(f'voices: missing or invalid mouth movements for {key}')
     for slug, rig in rigs.items():
         lines = rig.get('lines', [])
         if len(lines) != 4 or len(set(lines)) != 4 or not all(lines):

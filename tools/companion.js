@@ -1,12 +1,12 @@
 /* Portrait coordinates are in original 920 × 1380 pixels.
    Eyes and lips: center x/y, width, height, roll (degrees).
-   Neck: pivot. Lock: root and tip of free hair, ribbon or scarf. Gem: light anchor.
+   Neck: tempo seed. Lock: light path along hair, ribbon or scarf. Gem: light anchor.
    Lines: greeting, head, accessory, quick second tap. */
 const companionRigs = {
   "niva": {
     "eyes":[[371,224,43,21,-29],[443,186,51,21,-17]], "lips":[426,257,47,23,-22],
     "neck":[468,336], "lock":[541,276,837,473], "gem":[526,278], "skin":"#ffcadb", "ink":"#431445",
-    "lines":["来得正好，借你的手指连一颗星。","嘘，帽檐上睡着一颗小行星。","这颗星坠亮了。它好像认得你。","好啦好啦，下一颗就用你的名字。"]
+    "lines":["来得正好，借你的手指连一颗星。","嘘，小行星在帽檐上睡觉呢。","这颗星坠亮了。它好像认得你。","好啦好啦，下一颗就用你的名字。"]
   },
   "flybit": {
     "eyes":[[407,254,53,25,-32],null], "lips":[483,289,57,34,-24],
@@ -51,7 +51,7 @@ const companionRigs = {
   "u1s1": {
     "eyes":[[408,218,39,11,-13],[486,196,40,11,-13]], "lips":[463,261,55,5,-15],
     "neck":[475,336], "lock":[367,204,250,272], "gem":[394,295], "skin":"#d3977c", "ink":"#29121f",
-    "lines":["选一张牌。别急着告诉我。","看着我的眼睛，猜猜哪边是真？","这枚水晶会把谎话折成彩虹。","第二次也选它？有意思。"]
+    "lines":["选一张牌。别急着告诉我。","看着我的眼睛，猜猜哪边是真？","对着水晶说谎，就会出现彩虹。","第二次也选它？有意思。"]
   },
   "yuzhou": {
     "eyes":[[401,254,46,18,-17],[483,239,43,17,-5]], "lips":[460,295,53,13,-12],
@@ -76,7 +76,7 @@ const companionRigs = {
   "flowercloud": {
     "eyes":[[419,234,44,18,-19],[499,211,46,18,-15]], "lips":[475,273,42,7,-17],
     "neck":[479,341], "lock":[359,240,123,400], "gem":[542,281], "skin":"#ffbdb5", "ink":"#59132d",
-    "lines":["挑一朵花吧，今晚它会开在梦里。","小心惊醒发间的蝴蝶。","猜猜看，翡翠里封着哪种花香？","两个愿望？那要再种一朵花。"]
+    "lines":["挑一朵花吧，今晚它会开在梦里。","小心惊醒发间的蝴蝶。","猜猜看，翡翠里藏的是什么花香？","两个愿望？那要再种一朵花。"]
   },
   "nexitally": {
     "eyes":[[440,236,43,19,-21],[520,208,41,17,-15]], "lips":[498,274,48,17,-20],
@@ -85,8 +85,6 @@ const companionRigs = {
   }
 };
 
-// A portrait is a hierarchy of movable cutouts, not a video. Bake the soft
-// joints once on selection. The backdrop remains pinned to the original img.
 function portraitPuppet(image, rig, accent) {
   const canvas = document.createElement('canvas');
   canvas.width=920;
@@ -97,36 +95,6 @@ function portraitPuppet(image, rig, accent) {
   const {neck:[nx,ny],lock:[ax,ay,bx,by],gem,eyes,lips,skin,ink}=rig;
   const rad=Math.PI/180;
   const clamp=v=>Math.max(0,Math.min(1,v));
-  // Rounded mattes feather into the backing painting around the joints.
-  function cutout(x,y,rx,ry,angle,core) {
-    const sheet=document.createElement('canvas');
-    const w=Math.ceil(Math.hypot(rx*Math.cos(angle),ry*Math.sin(angle)));
-    const h=Math.ceil(Math.hypot(ry*Math.cos(angle),rx*Math.sin(angle)));
-    sheet.width=w*2;
-    sheet.height=h*2;
-    const g=sheet.getContext('2d');
-    g.translate(w,h);
-    g.rotate(angle);
-    g.scale(rx,ry);
-    const fade=g.createRadialGradient(0,0,core,0,0,1);
-    fade.addColorStop(0,'#fff');
-    fade.addColorStop(1,'#fff0');
-    g.fillStyle=fade;
-    g.fillRect(-1,-1,2,2);
-    g.setTransform(1,0,0,1,w-x,h-y);
-    g.globalCompositeOperation='source-in';
-    g.drawImage(image,0,0);
-    return ()=>ctx.drawImage(sheet,x-w,y-h);
-  }
-  const torso=cutout(nx,ny+167,410,508,0,.49);
-  const head=cutout(lips[0],ny-167,246,248,0,.63);
-  const strand=cutout((ax+bx)/2,(ay+by)/2,Math.hypot(bx-ax,by-ay)*.72,106,Math.atan2(by-ay,bx-ax),.38);
-
-  function hinge(x,y,angle,dx=0,dy=0) {
-    ctx.translate(x+dx,y+dy);
-    ctx.rotate(angle*rad);
-    ctx.translate(-x,-y);
-  }
   function stroke(path,width,color) {
     ctx.lineWidth=width;
     ctx.strokeStyle=color;
@@ -197,7 +165,7 @@ function portraitPuppet(image, rig, accent) {
     }
     ctx.restore();
   }
-  function speak(open) {
+  function speak(open,round,blend) {
     const [x,y,w,h,angle]=lips;
     ctx.save();
     ctx.translate(x,y);
@@ -206,7 +174,7 @@ function portraitPuppet(image, rig, accent) {
     if(h>=15) {
       // Keep the smile, teeth and tongue from the drawing, closing the jaw
       // between syllables around the two fixed corners.
-      const gap=h*(.24+open*.76);
+      const gap=h*(1-blend*(.88-open*.88));
       ctx.save();
       ctx.scale(r*1.44,h*1.02);
       const fill=ctx.createRadialGradient(0,0,.65,0,0,1);
@@ -215,14 +183,16 @@ function portraitPuppet(image, rig, accent) {
       ctx.fillStyle=fill;
       ctx.fillRect(-1,-1,2,2);
       ctx.restore();
-      ctx.scale(1,gap/h);
+      ctx.scale(1-.14*round*blend,gap/h);
       ctx.beginPath();
       ctx.ellipse(0,0,r+3,h*.66,0,0,2*Math.PI);
       ctx.clip();
       ctx.rotate(-angle*rad);
       ctx.drawImage(image,x-w,y-w,2*w,2*w,-w,-w,2*w,2*w);
     } else {
-      const gap=open*Math.min(w*.22,10);
+      if(open<.06) {ctx.restore();return;}
+      ctx.scale(1-.23*round,1);
+      const gap=open*Math.min(w*.28,14);
       const mouth=new Path2D();
       mouth.moveTo(-r*.85,0);
       mouth.quadraticCurveTo(0,-gap*.49,r*.85,0);
@@ -255,7 +225,7 @@ function portraitPuppet(image, rig, accent) {
     ctx.fill(new Path2D('M0 -1Q.04 -.05 .72 0Q.04 .04 0 1Q-.04 .04 -.72 0Q-.04 -.05 0 -1'));
     ctx.restore();
   }
-  // Damped joints keep momentum when the pointer changes direction.
+  // Ease pointer and camera movement, including mid-reaction changes.
   function spring(stiffness,damping) {
     let pos=0,v=0;
     return (target,dt)=>{
@@ -265,40 +235,41 @@ function portraitPuppet(image, rig, accent) {
       return pos;
     };
   }
-  const tilt=spring(184,17),nod=spring(230,18),swing=spring(82,9);
-  const look=spring(275,22),raise=spring(275,22);
+  // Animate the entire painting as one surface. Never paste a second
+  // head over a stationary portrait. The expression uses the same coordinates.
+  const look=spring(215,22),raise=spring(215,22);
+  const approach=spring(110,18),sway=spring(85,17);
   const tempo=1.28+(nx%17)*.029;
   let last=0,blinkAt=1.2+ny%10/8,clock=0;
-  function draw(time,age,kind,tx,ty) {
+  function draw(time,age,kind,tx,ty,viseme) {
     const dt=Math.min(.05,(time-last)/1000);
     last=time;
     clock+=dt;
     const t=clock;
     const breath=Math.sin(tempo*t);
-    const beat=age<1.4 ? Math.sin(age*6.4)*Math.exp(-age*2.6) : 0;
+    const beat=age<1.35 ? Math.sin(Math.PI*age/1.35)**2 : 0;
     const gx=look(tx,dt),gy=raise(ty,dt);
-    const turn=tilt(gx*1.6+Math.sin(.87*t)*.55+beat*(kind===1?-6:4),dt);
-    const dy=nod(gy*3.6+beat*(kind===3?-19:13),dt);
-    const wave=swing(turn*-1.1+Math.sin(1.9*t)*1.4+beat*5,dt);
+    const lean=approach(beat*[.021,.027,.017,.013][kind],dt);
+    const dx=sway(.27*gx+.14*Math.sin(t*.84)+beat*(kind===2 ? .37 : -.28),dt);
+    const dy=breath*.27+gy*.18+lean*(kind===1?23:-13);
+    canvas.style.transform='translate('+dx+'%,'+dy+'%) scale('+(1.014+lean+.003*breath)+')';
     if(t>blinkAt+.32) blinkAt=t+2.5+Math.random()*3.2;
     const close=u=>clamp(Math.min(u*10,(.28-u)*7));
     const blink=Math.max(close(t-blinkAt),close(age),kind===1?close(age-.12):0);
-    ctx.clearRect(0,0,920,1380);
+    ctx.drawImage(image,0,0);
     ctx.save();
-    hinge(nx,ny+400,.29*Math.sin(.85*t)+gx*.31,0,-breath*4.4);
-    torso();
-    ctx.save();
-    hinge(ax,ay,wave);
-    strand();
-    ctx.restore();
-    hinge(nx,ny,turn,gx*2,dy-1.45*Math.sin(tempo*t-.45));
-    head();
     eyes.forEach((p,i)=>eye(p,i?1:-1,blink,gx,gy));
-    if(age<1.84) speak(.52+.39*Math.sin(28*age+.7*Math.sin(age*11))+.08*Math.sin(47*age));
+    if(viseme) speak(viseme.open,viseme.round,viseme.blend);
     ctx.globalCompositeOperation='lighter';
     const shine=Math.pow(.5+.5*Math.cos(2.7*t),5);
     ctx.globalAlpha=.72;
-    glint(...gem,6+shine*16+(kind===2?Math.abs(beat)*48:0));
+    glint(...gem,6+shine*16+(kind===2?beat*36:0));
+    if(beat>0) {
+      // Reflected light travels down the original hair or fabric on touch.
+      ctx.globalAlpha=beat*.52;
+      const u=age/1.35;
+      glint(ax+(bx-ax)*u,ay+(by-ay)*u,24);
+    }
     ctx.restore();
   }
   return {canvas,draw};
@@ -309,6 +280,78 @@ function portraitPuppet(image, rig, accent) {
 function attachCompanions() {
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
   let enabled=!reduce.matches;
+  // One player across the stage and gallery. The clock belongs to the media,
+  // so waiting for the network or interrupting a line also stops the lips.
+  const player=new Audio();
+  player.preload='none';
+  let voiced=true,session=null;
+  try {voiced=localStorage.getItem('guide-voice')!=='off'} catch {}
+  const soundButtons=document.querySelectorAll('.voiceSwitch');
+  function updateSound() {
+    for(const b of soundButtons) {
+      b.setAttribute('aria-pressed',String(voiced));
+      b.title=voiced?'关闭角色语音':'开启角色语音';
+      b.setAttribute('aria-label',b.title);
+    }
+  }
+  function remaining() {
+    return Number.isFinite(player.duration) ? Math.max(0,player.duration-player.currentTime) : 5;
+  }
+  function silence() {
+    if(!session) return;
+    session.node.parentElement.classList.remove('voicing');
+    session=null;
+    player.onplaying=player.onerror=player.onended=player.onwaiting=null;
+    player.pause();
+  }
+  function playLine(node,key,expire) {
+    silence();
+    if(!voiced) return;
+    const take={node,track:typeof speechCues==='undefined'?'':speechCues[key],playing:false};
+    session=take;
+    const fail=()=>{
+      if(session!==take) return;
+      silence();
+      node.parentElement.querySelector('.voiceSwitch').title='音频未能播放，点角色重试';
+      expire(4400);
+    };
+    player.onerror=fail;
+    player.onwaiting=()=>{
+      take.playing=false;
+      node.parentElement.classList.remove('voicing');
+    };
+    player.onplaying=()=>{
+      take.playing=true;
+      node.parentElement.classList.add('voicing');
+      expire(Math.max(4200,1000*remaining()+1400));
+    };
+    player.onended=()=>{
+      silence();
+      expire(1450);
+    };
+    player.src='voices/'+key+'.mp3';
+    player.play().catch(fail);
+  }
+  function mouthAt(node) {
+    if(!session?.playing || session.node!==node || !session.track || player.paused) return null;
+    const alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+    const phase=player.currentTime*25;
+    const frame=Math.floor(phase), t=phase-frame;
+    const a=alphabet.indexOf(session.track[frame]||'A');
+    const b=alphabet.indexOf(session.track[frame+1]||'A');
+    return {
+      blend:Math.min(1,player.currentTime*10,remaining()*7),
+      open:((a&15)*(1-t)+(b&15)*t)/15,
+      round:((a>>4)*(1-t)+(b>>4)*t)/3
+    };
+  }
+  for(const b of soundButtons) b.onclick=()=>{
+    voiced=!voiced;
+    try {localStorage.setItem('guide-voice',voiced?'on':'off')} catch {}
+    if(!voiced) silence();
+    updateSound();
+  };
+  updateSound();
   const views=[];
   function sync() {
     for(const view of views) view.refresh();
@@ -324,13 +367,14 @@ function attachCompanions() {
       cancelAnimationFrame(request);
       if(puppet) puppet.canvas.remove();
       puppet=null;
+      current=0;
       request=0;
     }
     function animate(now) {
       request=requestAnimationFrame(animate);
       if(now-current<1000/36) return;
       current=now;
-      puppet.draw(now,(now-lastTap)/1000,kind,tx,ty);
+      puppet.draw(now,(now-lastTap)/1000,kind,tx,ty,mouthAt(node));
     }
     function refresh() {
       toggle.setAttribute('aria-pressed',String(enabled));
@@ -352,6 +396,7 @@ function attachCompanions() {
       }
     }
     function clearReply() {
+      if(session?.node===node) silence();
       clearTimeout(timer);
       fx?.remove();
       if(!reply) return;
@@ -397,11 +442,12 @@ function attachCompanions() {
       const y=center?r.height*.48:event.clientY-r.top;
       // Undo CSS object-fit / object-position for accurate hit testing in
       // cropped, landscape and full-portrait modes.
+      const bounds=puppet?.canvas.getBoundingClientRect()||r;
       const css=getComputedStyle(img);
-      const scale=(css.objectFit==='contain'?Math.min:Math.max)(r.width/920,r.height/1380);
+      const scale=(css.objectFit==='contain'?Math.min:Math.max)(bounds.width/920,bounds.height/1380);
       const pan=parseFloat(css.objectPosition.split(' ')[1])/100;
-      const u=(x-r.width/2)/scale+460;
-      const v=(y-(r.height-1380*scale)*pan)/scale;
+      const u=(x+r.left-bounds.left-bounds.width/2)/scale+460;
+      const v=(y+r.top-bounds.top-(bounds.height-1380*scale)*pan)/scale;
       const nearGem=Math.hypot(u-rig.gem[0],v-rig.gem[1])<Math.max(50,23/scale);
       const face=Math.hypot((u-rig.lips[0])/156,(v-rig.lips[1]+86)/174)<1;
       const now=performance.now();
@@ -415,7 +461,12 @@ function attachCompanions() {
       balloon.querySelector('span').textContent=rig.lines[kind];
       balloon.classList.add('speaking');
       if(enabled) effect(x,y);
-      timer=setTimeout(clearReply,4400);
+      const expire=ms=>{
+        clearTimeout(timer);
+        timer=setTimeout(clearReply,ms);
+      };
+      expire(voiced?8500:4400);
+      playLine(node,c.id+'-'+kind,expire);
     }
     // A browser may suppress a synthetic click during the dialog entry
     // transition. Resolve a short, stationary touch on release instead.

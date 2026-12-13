@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0a1030">
 <meta name="description" content="按实际预算、用量和付款周期比较套餐。16 位原创角色，9 家可选服务，79 种历史付款方案。">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>套餐比价台 · 机场选购指南</title>
 <style>
 *{box-sizing:border-box}
@@ -472,6 +472,21 @@ dialog::backdrop{background:#03051ace;backdrop-filter:blur(14px)}
  .frame .talk{left:4%;right:auto;max-width:33%;bottom:8%;font-size:13px}
  .frame .bio{pointer-events:auto}
 }
+.stageArt:has(canvas) img,.viewerArt:has(canvas) img{opacity:0;animation:none}
+.frame,.viewerArt,.stageArt{overflow:clip}
+.clean .viewerArt canvas{transform:none!important}
+.voiceSwitch{position:absolute;top:30px;left:4%;z-index:1}
+.voiceSwitch[aria-pressed=true] .muted,.voiceSwitch[aria-pressed=false] .audible{display:none}
+.voiceSwitch[aria-pressed=false]{color:var(--muted)}
+.voicing .voiceSwitch{color:#fff3b8;border-color:#fff6d7;box-shadow:0 0 14px var(--accent)}
+.voicing .talk svg{color:var(--pale)}
+.stage .serial{left:calc(4% + 48px)}
+.frame .voiceSwitch{left:63px;top:14px}
+.clean .voiceSwitch{opacity:.75}
+@media(max-width:960px){.voiceSwitch{top:20px}}
+@media(max-width:800px){.voiceSwitch{top:14px}.stage .serial{left:calc(4% + 42px);top:17px}}
+@media(max-width:565px){.frame .voiceSwitch{left:58px}}
+@media(max-width:365px){.stage .serial{display:none}}
 </style>
 </head>
 <body>
@@ -526,6 +541,9 @@ dialog::backdrop{background:#03051ace;backdrop-filter:blur(14px)}
  <div id="compareView" class="lobby">
    <section class="stage" aria-label="角色展示">
    <div class="stageArt" id="stageArt" role="button" tabindex="0"></div>
+   <button class="round voiceSwitch" type="button" aria-label="关闭角色语音" aria-pressed="true">
+     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="audible" d="M16 8q4 4 0 8M19 5q7 7 0 14"/><path class="muted" d="m16 9 6 6m0-6-6 6"/></svg>
+   </button>
    <button class="motionSwitch" type="button"><b aria-hidden="true"><i></i><i></i><i></i><i></i></b><span>动态</span></button>
    <button class="talk" type="button"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 19H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6l-6 4z"/><path fill="currentColor" stroke="none" d="M12 5Q12.6 10 18 11Q12.6 12 12 17Q11.4 12 6 11Q11.4 10 12 5"/></svg><span aria-live="polite">点我互动</span></button>
      <div class="sparkles" aria-hidden="true"></div>
@@ -611,6 +629,9 @@ dialog::backdrop{background:#03051ace;backdrop-filter:blur(14px)}
 <dialog class="artViewer" id="viewer" aria-labelledby="viewerName">
  <div class="frame" id="frame">
    <div class="viewerArt" id="viewerArt" role="button" tabindex="0"></div>
+   <button class="round voiceSwitch" type="button" aria-label="关闭角色语音" aria-pressed="true">
+     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="audible" d="M16 8q4 4 0 8M19 5q7 7 0 14"/><path class="muted" d="m16 9 6 6m0-6-6 6"/></svg>
+   </button>
    <button class="motionSwitch" type="button"><b aria-hidden="true"><i></i><i></i><i></i><i></i></b><span>动态</span></button>
    <button class="talk" type="button"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 19H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6l-6 4z"/><path fill="currentColor" stroke="none" d="M12 5Q12.6 10 18 11Q12.6 12 12 17Q11.4 12 6 11Q11.4 10 12 5"/></svg><span aria-live="polite">点我互动</span></button>
    <button class="round close" data-close aria-label="关闭立绘"><svg class="icon i-close" aria-hidden="true"><use href="#ico-close"/></svg></button>
@@ -630,6 +651,7 @@ dialog::backdrop{background:#03051ace;backdrop-filter:blur(14px)}
  <h3>怎样看其他档位？</h3>
  <p>每家先列排序最靠前的一档。展开报价后选「只看这家」，就能看符合条件的其他方案。左侧或上方的角色切换只换立绘，不改变筛选。</p>
  <h3>和领航员互动</h3>
+ <p>点击角色才会播放合成语音。扬声器按钮可以静音，本机记住你的选择。口型随配音变化，开启「动态」即可看到。</p>
  <p>点一下立绘、摸摸头、轻触发光的饰品，或快速点两下。按空格或回车也能对话。点「动态」暂停动作，左右滑动换人，点右上角放大图标查看全身。</p>
  <h3>资料与角色</h3>
  <p>按 2026 年 12 月 12 日整理的历史记录估算，入口沿用 12 月 8 日核查结果。价格和可用性请在下单前核对。预算与用量仅在浏览器中计算。</p>
@@ -712,6 +734,7 @@ dialog::backdrop{background:#03051ace;backdrop-filter:blur(14px)}
   }
 }
 </script>
+<script src="voices/cues.js"></script>
 <script src="companion.js"></script>
 <script>
 'use strict';
@@ -775,7 +798,7 @@ function stepIn(items,current,direction) {
   return items[(items.indexOf(current)+direction+items.length)%items.length];
 }
 const bindCompanion = typeof attachCompanions==='function' ? attachCompanions() : null;
-if(!bindCompanion) document.querySelectorAll('.motionSwitch,.talk').forEach(b=>b.hidden=true);
+if(!bindCompanion) document.querySelectorAll('.voiceSwitch,.motionSwitch,.talk').forEach(b=>b.hidden=true);
 function loadPortrait(node,c) {
   node.style.setProperty('--preview','url('+art(c,true)+')');
   const img = new Image();

@@ -5,6 +5,7 @@ on:
     paths:
       - tools/compare.html
       - tools/companion.js
+      - tools/voices/**
       - tools/art/**
       - assets/sky/backup.webp
       - .github/workflows/pages.yml
@@ -29,6 +30,7 @@ jobs:
           mkdir public
           cp -R tools/art public/art
           cp tools/companion.js public/
+          cp -R tools/voices public/voices
           python3 - <<'PY'
           from base64 import b64encode
           from pathlib import Path
