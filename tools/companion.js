@@ -199,7 +199,7 @@ const illustrationRigs = {
  * a seam. Each movement has a compact influence field in illustration pixels.
  * A coarse field covers the body; finer subdivisions follow the eyes and lips.
  */
-function illustrationMesh(rig) {
+function illustrationMesh(rig,featured) {
   const W=920,H=1380;
   const smooth=t=>{ t=Math.max(0,Math.min(1,t));return t*t*(3-2*t); };
   const radians=Math.PI/180;
@@ -233,19 +233,30 @@ function illustrationMesh(rig) {
   }
 
   const fields=[];
-  // Store only vertices each channel actually moves; the edges stay pinned.
-  function field(strength,vector) {
-    const vertices=[],offsets=[];
-    for(let j=1;j<ys.length-1;j++) for(let i=1;i<xs.length-1;i++){
-      const x=xs[i],y=ys[j];
-      const delta=vector(x,y);
+  // Store only vertices each channel actually moves. Featured cages can
+  // overscan an outward-moving border. An inward border stays pinned.
+  function field(strength,vector,overscan=false) {
+    const vertices=[],offsets=[],reverse=[];
+    const from=overscan?0:1;
+    for(let j=from;j<ys.length-from;j++) for(let i=from;i<xs.length-from;i++){
+      const x=xs[i],y=ys[j],delta=vector(x,y);
       if(!delta) continue;
+      const [dx,dy]=delta;
+      if(Math.abs(dx)+Math.abs(dy)<.008) continue;
       const edge=smooth(Math.min(x,W-x,y,H-y)/48);
-      if(Math.hypot(...delta)*edge<.009) continue;
+      if(overscan){
+        const left=smooth(x/122),right=smooth((W-x)/122);
+        const top=smooth(y/115),bottom=smooth((H-y)/115);
+        offsets.push(dx*(dx>0?left:right)/460,-dy*(dy>0?top:bottom)/460);
+        reverse.push(dx*(dx>0?right:left)/460,-dy*(dy>0?bottom:top)/460);
+      }else{
+        if((Math.abs(dx)+Math.abs(dy))*edge<.008) continue;
+        offsets.push(dx*edge/460,-dy*edge/460);
+      }
       vertices.push(2*(j*xs.length+i));
-      offsets.push(delta[0]*edge/460,-delta[1]*edge/460);
     }
-    if(vertices.length) fields.push({strength,vertices:Uint32Array.from(vertices),offsets:Float32Array.from(offsets)});
+    if(vertices.length) fields.push({strength,vertices:Uint32Array.from(vertices),
+      offsets:Float32Array.from(offsets),reverse:overscan?Float32Array.from(reverse):null});
   }
   const get=name=>v=>v[name]??0;
   const support=(box,x,y,inner=.25)=>{
@@ -340,16 +351,19 @@ function illustrationMesh(rig) {
   faceField(rig.mouth,get('ParamMouthOpenY'),(u,v,w,h)=>[u*.1,v*.47+h*.13]);
   faceField(rig.mouth,get('ParamSmile'),(u,_v,w)=>[u*.13,1.3-5.6*(u/w)**2],1.5,2.1);
 
+  if(featured) gestureCages(featured,field);
+
   const positions=new Float32Array(neutral.length);
   function draw(values) {
     positions.set(neutral);
-    for(const {strength,vertices,offsets} of fields){
+    for(const {strength,vertices,offsets,reverse} of fields){
       const factor=Math.max(-1.25,Math.min(1.25,strength(values)));
       if(!factor) continue;
+      const vectors=factor<0 && reverse ? reverse : offsets;
       for(let i=0;i<vertices.length;i++){
         const n=vertices[i];
-        positions[n]+=offsets[2*i]*factor;
-        positions[n+1]+=offsets[2*i+1]*factor;
+        positions[n]+=vectors[2*i]*factor;
+        positions[n+1]+=vectors[2*i+1]*factor;
       }
     }
   }
@@ -368,22 +382,31 @@ async function portraitPuppet(image,character,signal) {
   }
   const {FileReferences:files,Interactions:legacyHits}=await get(id+'.model3.json');
   const rig=illustrationRigs[id];
-  const hits=rig||legacyHits;
+  const performance=rig && typeof featurePerformance==='function' ? featurePerformance(id) : null;
   async function texture(path,sprite=new Image()) {
     if(!sprite.src) sprite.src=new URL(path,base).href;
     await sprite.decode();
     return sprite;
   }
-  const [binary,motions,art]=await Promise.all([
+  const enhanced=performance ? get('gesture.json').then(async data=>({
+    data,sprites:await Promise.all(data.artwork.map(path=>texture(path)))
+  })).catch(error=>{
+    if(!signal.aborted) console.warn('专属互动资源未加载',error.message);
+    return null;
+  }) : null;
+  const [binary,motions,art,feature]=await Promise.all([
     rig?null:get(files.Moc,true),
     Promise.all(['Tap','Pat','Magic','Encore'].map(group=>get(files.Motions[group][0].File))),
-    rig?Promise.all([texture('../../art/'+id+'.webp',image||undefined)]):Promise.all(files.Textures.map(path=>texture(path)))
+    rig?Promise.all([texture('../../art/'+id+'.webp',image||undefined)]):Promise.all(files.Textures.map(path=>texture(path))),
+    enhanced
   ]);
   if(signal.aborted) return;
+  const hits=feature?.data.hits||rig||legacyHits;
+  const originalProp=feature?.data.hits.prop.slice(0,2);
   const model=rig?null:Mochi.loadMoc(binary);
   const actor=model?new Mochi.ModelInstance(model,{kernels:'js'}):null;
   const meshes=model?.meshes;
-  const illustration=rig?illustrationMesh(rig):null;
+  const illustration=rig?illustrationMesh(rig,feature?.data):null;
   const canvas=document.createElement('canvas');
   canvas.width=920;
   canvas.height=1380;
@@ -410,12 +433,21 @@ async function portraitPuppet(image,character,signal) {
   shader(gl.FRAGMENT_SHADER,`
     precision highp float;
     uniform sampler2D tex;
+    uniform sampler2D repairTex;
+    uniform float repairMix;
     uniform float opacity;
     uniform vec2 jewelAt;
     uniform float glint;
     varying vec2 coord;
     void main(){
       vec4 color=texture2D(tex,coord);
+      if(repairMix>.001){
+        vec2 local=(coord*vec2(920.0,1380.0)-vec2(0.0,124.0))/vec2(290.0,252.0);
+        if(all(greaterThanEqual(local,vec2(0.0))) && all(lessThanEqual(local,vec2(1.0)))){
+          vec4 sky=texture2D(repairTex,local)*repairMix;
+          color=sky+color*(1.0-sky.a);
+        }
+      }
       if(glint>.001){
         vec2 d=(coord-jewelAt)*vec2(920.0,1380.0);
         color.rgb=mix(color.rgb,vec3(1.0,.93,.78)*color.a,glint*exp(-dot(d,d)/72.0));
@@ -428,13 +460,14 @@ async function portraitPuppet(image,character,signal) {
   const pos=gl.getAttribLocation(program,'pos'),uv=gl.getAttribLocation(program,'uv');
   const opacity=gl.getUniformLocation(program,'opacity');
   const glint=gl.getUniformLocation(program,'glint');
+  const repairMix=gl.getUniformLocation(program,'repairMix');
   if(rig) gl.uniform2f(gl.getUniformLocation(program,'jewelAt'),rig.gem[0]/920,rig.gem[1]/1380);
   gl.enableVertexAttribArray(pos);
   gl.enableVertexAttribArray(uv);
   gl.enable(gl.BLEND);
   gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
   gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);
-  const textures=art.map(source=>{
+  const upload=source=>{
     const tex=gl.createTexture();
     gl.bindTexture(gl.TEXTURE_2D,tex);
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
@@ -442,7 +475,15 @@ async function portraitPuppet(image,character,signal) {
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
     gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,source);
     return tex;
-  });
+  };
+  const textures=art.map(upload),extra=feature?.sprites.map(upload)??[];
+  const perform=feature && gesturePass(gl,{pos,uv,opacity,glint},performance,extra[0],upload);
+  if(extra[1]){
+    gl.activeTexture(gl.TEXTURE1);
+    gl.bindTexture(gl.TEXTURE_2D,extra[1]);
+    gl.uniform1i(gl.getUniformLocation(program,'repairTex'),1);
+    gl.activeTexture(gl.TEXTURE0);
+  }
   function buffer(data,type=gl.ARRAY_BUFFER,hint=gl.STATIC_DRAW) {
     const b=gl.createBuffer();
     gl.bindBuffer(type,b);
@@ -458,7 +499,7 @@ async function portraitPuppet(image,character,signal) {
     uv:buffer(illustration.uv),position:buffer(illustration.positions,gl.ARRAY_BUFFER,gl.DYNAMIC_DRAW),
     index:buffer(illustration.indices,gl.ELEMENT_ARRAY_BUFFER)
   };
-  function paint(active){
+  function paint(active,frame){
     gl.clear(gl.COLOR_BUFFER_BIT);
     if(originalBatch){
       illustration.draw(values);
@@ -470,8 +511,10 @@ async function portraitPuppet(image,character,signal) {
       gl.vertexAttribPointer(pos,2,gl.FLOAT,false,0,0);
       gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,originalBatch.index);
       gl.uniform1f(opacity,1);
+      if(extra[1]) gl.uniform1f(repairMix,gestureSeparation(frame));
       gl.uniform1f(glint,active ? .36*Math.max(0,values.ParamGleam??0) : 0);
       gl.drawElements(gl.TRIANGLES,illustration.indices.length,gl.UNSIGNED_SHORT,0);
+      if(extra[1]) gl.uniform1f(repairMix,0);
       return;
     }
     for(const batch of batches){
@@ -600,9 +643,15 @@ async function portraitPuppet(image,character,signal) {
       hits.prop[0]=460+230*(v[0]+v.at(-2));
       hits.prop[1]=690-230*(v[1]+v.at(-1));
     }
-    paint(active);
+    const frame=feature && performance.read(values,age,kind,dt,clock);
+    if(frame && id==='niva'){
+      hits.prop[0]=originalProp[0]+frame.objectX;
+      hits.prop[1]=originalProp[1]+frame.objectY;
+    }
+    paint(active,frame);
+    if(perform) perform(frame);
   }
-  return {canvas,draw,dispose,hits};
+  return {canvas,draw,dispose,hits,featured:!!feature};
 }
 
 
@@ -734,10 +783,11 @@ function attachCompanions() {
       const u=(x+r.left-bounds.left-bounds.width/2)/scale+460;
       const v=(y+r.top-bounds.top-(bounds.height-1380*scale)*pan)/scale;
       const target=puppet?.hits||illustrationRigs[c.id]||rig;
-      const nearGem=Math.hypot(u-target.gem[0],v-target.gem[1])<(target.head?Math.max(29,12/scale):Math.max(45,18/scale)) ||
-        (target.prop && (target.prop[3] ?
-          Math.hypot((u-target.prop[0])/target.prop[2],(v-target.prop[1])/target.prop[3])<1 :
-          Math.hypot(u-target.prop[0],v-target.prop[1])<target.prop[2]*.73));
+      const inside=box=>box && (box[3] ? Math.hypot((u-box[0])/box[2],(v-box[1])/box[3])<1 :
+        Math.hypot(u-box[0],v-box[1])<box[2]*.73);
+      const near=point=>point && Math.hypot(u-point[0],v-point[1])<
+        (target.head?Math.max(29,12/scale):Math.max(45,18/scale));
+      const nearGem=near(target.gem) || near(target.extraGem) || inside(target.prop) || inside(target.extraProp);
       const face=target.head ?
         Math.hypot((u-target.head[0])/target.head[2],(v-target.head[1])/target.head[3])<1 :
         Math.hypot((u-target.lips[0])/187,(v-target.lips[1]+126)/214)<1 ||
@@ -750,7 +800,7 @@ function attachCompanions() {
       reply=true;
       balloon.querySelector('span').textContent=rig.lines[kind];
       balloon.classList.add('speaking');
-      if(enabled) effect(x,y);
+      if(enabled && !puppet?.featured) effect(x,y);
       timer=setTimeout(clearReply,4400);
     }
     // A browser may suppress a synthetic click during the dialog entry
