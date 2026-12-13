@@ -5,6 +5,8 @@ on:
     paths:
       - tools/compare.html
       - tools/companion.js
+      - tools/engine/**
+      - tools/models/**
       - tools/art/**
       - assets/sky/backup.webp
       - .github/workflows/pages.yml
@@ -27,7 +29,7 @@ jobs:
       - run: python3 scripts/check_docs.py
       - run: |
           mkdir public
-          cp -R tools/art public/art
+          cp -R tools/art tools/engine tools/models public/
           cp tools/companion.js public/
           python3 - <<'PY'
           from base64 import b64encode

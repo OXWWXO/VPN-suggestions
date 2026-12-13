@@ -71,6 +71,11 @@ def check_characters(source, allowed, held, catalog, errors):
             path = folder / f'{slug}.webp'
             if not path.is_file() or path.read_bytes()[8:12] != b'WEBP':
                 errors.append(f'{path.relative_to(ROOT)}: missing or invalid portrait')
+    # The two interactive views use the same model player and separate controls.
+    if source.count('class="motionSwitch"') != 2 or source.count('class="talk"') != 2:
+        errors.append('compare.html: missing portrait controls')
+    if not (ROOT / 'tools/engine/mochi.js').is_file():
+        errors.append('Missing model runtime')
     print(f'Gallery: {len(crew)} characters with full-size art and thumbnails.')
     try:
         script = (ROOT / 'tools/companion.js').read_text(encoding='utf-8')
@@ -82,6 +87,22 @@ def check_characters(source, allowed, held, catalog, errors):
         errors.append('companion.js: expected one rig per character')
         return
     for slug, rig in rigs.items():
+        folder = ROOT / 'tools/models' / slug
+        try:
+            refs = json.loads((folder / f'{slug}.model3.json').read_text('utf-8'))['FileReferences']
+            if refs['Moc'] != f'{slug}.moc3' or (folder / refs['Moc']).read_bytes()[:4] != b'MOC3':
+                errors.append(f'{slug}: missing or invalid Cubism model')
+            if refs['Textures'] != [f'../../art/{slug}.webp', 'silk.png'] or not (folder / 'silk.png').is_file():
+                errors.append(f'{slug}: missing model textures')
+            physics = json.loads((folder / refs['Physics']).read_text('utf-8'))
+            if not physics['PhysicsSettings']:
+                errors.append(f'{slug}: empty physics')
+            for group in ('Idle', 'Tap'):
+                motion = json.loads((folder / refs['Motions'][group][0]['File']).read_text('utf-8'))
+                if not motion['Curves'] or motion['Meta']['CurveCount'] != len(motion['Curves']):
+                    errors.append(f'{slug}: invalid motion {group}')
+        except (OSError, ValueError, KeyError, IndexError, TypeError) as exc:
+            errors.append(f'{slug}: cannot load model assets: {exc}')
         lines = rig.get('lines', [])
         if len(lines) != 4 or len(set(lines)) != 4 or not all(lines):
             errors.append(f'{slug}: expected four different replies')

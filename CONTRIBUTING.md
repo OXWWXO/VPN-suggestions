@@ -44,7 +44,13 @@
 
 每个条目在 `characters` 中对应一位领航员，使用相同的服务商 ID。原画存放在 `tools/art/<id>.webp`，预览图存放在 `tools/art/thumb/<id>.webp`。暂停推荐时从 `catalog` 移除，并在角色资料中写明 `reason`。恢复时同步修改目录并移除该字段。
 
-更换立绘时，按 920 × 1380 原图像素更新 [companion.js](tools/companion.js) 中的 `companionRigs`。眼睛和嘴唇依次填写中心横纵坐标、宽、高和顺时针角度，原画中闭着的眼睛填 `null`。`neck` 记录颈部位置，用于错开待机节奏，`lock` 为发丝或衣料上光点路径的起止点，`gem` 为饰品发光和点击位置。四句台词依次对应普通轻点、摸头、点饰品和连点。发布前在比价台与图鉴分别检查动作、台词和滑动切换。
+### 无声互动立绘
+
+`tools/models/<id>/` 中每位领航员有独立的 Cubism 模型、配置、透明贴图、待机与点击动作、物理配置。网页复用原画作为第一张贴图，使用 [Mochi2D](https://mochi2d.com/) 0.24.1 的模型解析和参数计算模块。授权说明在 [LICENSE.txt](tools/engine/LICENSE.txt) 和 [第三方声明](tools/engine/THIRD_PARTY_NOTICES.txt)。
+
+网页使用 [companion.js](tools/companion.js) 中的弹簧模拟驱动头发、衣料和挂坠，按 `Tap` 动作文件播放线性关键帧。导出的待机动作与物理文件可供其他播放器使用。更换原画需要重新绑定对应网格，并按 920 × 1380 原图坐标同步更新 `companionRigs` 的嘴部和饰品触碰区域。台词依次对应普通轻点、摸头、点饰品和连点。
+
+本地预览时在仓库根目录运行 `python -m http.server 8000 --bind 127.0.0.1`，在浏览器访问 `http://127.0.0.1:8000/tools/compare.html`。直接打开 HTML 文件时只显示静态原画。发布前检查比价台与图鉴的动作、表情、暂停和滑动切换。
 
 
 修改套餐或暂停状态时，同步核对 README、[算例](docs/comparison.md)和工具。调整报价后保留依据和日期。运行 `python scripts/check_docs.py` 检查目录与工具是否一致。用浏览器打开工具，试算 30 GB × 3 个月、2 倍率和单次预算不足的情况。
