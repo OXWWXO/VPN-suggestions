@@ -819,7 +819,7 @@ const active = crew.filter(c=>catalog[c.id]);
 const held = crew.filter(c=>!catalog[c.id]);
 const linkTo = id => 'https://github.com/OXWWXO/VPN-suggestions#'+id;
 const art = (c,small=false) => 'art/'+(small?'thumb/':'')+c.id+'.webp';
-const staticPortrait = c => c.id==='sufe' ? 'models/sufe/still.webp' : art(c);
+const staticPortrait = c => 'models/'+c.id+'/still.webp';
 const icon = name => '<svg class="icon i-'+name+'" aria-hidden="true"><use href="#ico-'+name+'"/></svg>';
 const portrait = c => `<span class="portrait" style="--accent:${c.color};--fx:-${c.focus[0]}%;--fy:-${c.focus[1]}%"><i><img src="${art(c,true)}" alt=""></i></span>`;
 const stage = document.querySelector('.stage');
@@ -936,7 +936,7 @@ function plain(on,original=false) {
   el('originalArt').textContent=original?'返回':'看原画';
   el('viewerArt').tabIndex=original?-1:0;
   const img=el('viewerArt').querySelector('img');
-  if(img && viewer.open && inspecting.id==='sufe') img.src=original?art(inspecting):staticPortrait(inspecting);
+  if(img && viewer.open) img.src=original?art(inspecting):staticPortrait(inspecting);
   el('frame').classList.toggle('clean',on);
   el('focusArt').setAttribute('aria-pressed',String(on));
   el('focusArt').title=on?'显示角色资料':'隐藏角色资料';
@@ -1099,5 +1099,11 @@ const index=steps.indexOf(example);
 if(index>=0) apply(presets[index]);
 else render();
 switchPage();
+const portraitId=new URLSearchParams(location.search).get('character');
+const initialPortrait=crew.find(c=>c.id===portraitId);
+if(initialPortrait){
+  if(location.hash==='#gallery') openViewer(initialPortrait);
+  else if(active.includes(initialPortrait)) setHero(initialPortrait);
+}
 </script>
 </body></html>
