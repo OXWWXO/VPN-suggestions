@@ -5,6 +5,7 @@ on:
     paths:
       - tools/compare.html
       - tools/companion.js
+      - tools/gestures.js
       - tools/engine/**
       - tools/models/**
       - tools/art/**
@@ -30,6 +31,7 @@ jobs:
       - run: |
           mkdir public
           cp -R tools/art tools/engine tools/models public/
+          cp tools/gestures.js public/gestures.js
           mkdir public/scenes
           cp assets/sky/{backup,daily,premium,regions}.webp public/scenes/
           sed 's|\.\./assets/sky/|scenes/|g' tools/companion.js > public/companion.js

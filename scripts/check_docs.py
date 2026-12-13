@@ -154,6 +154,27 @@ def check_characters(source, allowed, held, catalog, errors):
                 errors.append(f'{slug}: invalid {field} coordinates')
 
 
+    for slug in ('niva', 'flybit'):
+        folder = ROOT / 'tools/models' / slug
+        try:
+            gesture = json.loads((folder / 'gesture.json').read_text('utf-8'))
+            artwork = ['astrolabe.webp', 'sky-patch.webp'] if slug == 'niva' else ['airmail.webp']
+            if gesture['artwork'] != artwork or any(
+                    (folder / file).read_bytes()[8:12] != b'WEBP' for file in artwork):
+                errors.append(f'{slug}: missing featured gesture artwork')
+            paths = gesture['paths']
+            channels = {'StageLift', 'StageReach', 'StageSalute', 'StageBow', 'StageTurn', 'StageWind'}
+            for cage in gesture['cages']:
+                if (cage['name'] not in channels or not cage['shapes']
+                        or any(not paths[part].startswith('M') for part in cage['shapes'])
+                        or not 0 < cage['falloff'] <= 260 or cage['travel'] <= 0):
+                    errors.append(f'{slug}: invalid featured gesture cage')
+            if not all(gesture['hits'].get(k) for k in ('head', 'gem', 'prop')):
+                errors.append(f'{slug}: missing featured gesture hit targets')
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            errors.append(f'{slug}: cannot load featured gesture configuration: {exc}')
+
+
 def check_catalog(contents, errors):
     """Keep offers in the calculator consistent with the public directory."""
     readme = contents.get(ROOT / 'README.md', '')
