@@ -19,7 +19,8 @@
 2. 对应更新目录、数量、导航卡片和相关表格。
 3. 图片添加说明文字；新增锚点使用清楚稳定的名称。
 4. 在仓库根目录执行 `python scripts/check_docs.py`（Python 3.9+），检查本地文档链接和 SVG。
-5. 分别查看 GitHub 深浅主题与窄屏下的效果。
+5. 运行 `node --test scripts/check_compare.cjs`（Node.js 18+），验证比价结果和无匹配提示。
+6. 分别查看 GitHub 深浅主题与窄屏下的效果。
 
 记录方法详见[测试标准](docs/testing.md)。本地检查不会验证外部商家是否可达、价格是否最新或线路是否好用。
 
