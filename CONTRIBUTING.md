@@ -44,6 +44,8 @@
 
 每个条目在 `characters` 中对应一位领航员，使用相同的服务商 ID。原画存放在 `tools/art/<id>.webp`，预览图存放在 `tools/art/thumb/<id>.webp`。暂停推荐时从 `catalog` 移除，并在角色资料中写明 `reason`。恢复时同步修改目录并移除该字段。
 
-更换立绘时，按 920 × 1380 原图像素更新 [companion.js](tools/companion.js) 中的 `companionRigs`。眼睛和嘴唇依次填写中心横纵坐标、宽、高和顺时针角度，原画中闭着的眼睛填 `null`。`neck` 为颈部支点，`lock` 为飘动部件的起止点，`gem` 为饰品发光和点击位置。四句台词依次对应普通轻点、摸头、点饰品和连点。发布前在比价台与图鉴分别检查动作、台词和滑动切换。
+更换立绘时，按 920 × 1380 原图像素更新 [companion.js](tools/companion.js) 中的 `companionRigs`。眼睛和嘴唇依次填写中心横纵坐标、宽、高和顺时针角度，原画中闭着的眼睛填 `null`。`neck` 记录颈部位置，用于错开待机节奏，`lock` 为发丝或衣料上光点路径的起止点，`gem` 为饰品发光和点击位置。四句台词依次对应普通轻点、摸头、点饰品和连点。发布前在比价台与图鉴分别检查动作、台词和滑动切换。
+
+角色中文配音由 [Kokoro v1.1 中文模型](https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh) 离线合成。四句语音按上述顺序保存到 `tools/voices/<id>-0.mp3` 至 `<id>-3.mp3`。替换台词时同步更新音频，在装有 FFmpeg 和 NumPy 的环境运行 `python scripts/make_cues.py`，提交更新后的 `tools/voices/cues.js`。口型根据声音强弱和频谱估算，每秒采样 25 次，播放以音频时间为准。
 
 修改套餐或暂停状态时，同步核对 README、[算例](docs/comparison.md)和工具。调整报价后保留依据和日期。运行 `python scripts/check_docs.py` 检查目录与工具是否一致。用浏览器打开工具，试算 30 GB × 3 个月、2 倍率和单次预算不足的情况。
