@@ -11,6 +11,7 @@
 
 <p align="center">
   <a href="docs/getting-started.md"><strong>新手入门</strong></a>&nbsp; ·
+  <a href="https://oxwwxo.github.io/VPN-suggestions/?theme=ink"><strong>水墨比价</strong></a>&nbsp; ·
   <a href="https://oxwwxo.github.io/VPN-suggestions/#gallery"><strong>角色图鉴</strong></a>&nbsp; ·
   <a href="#providers"><strong>全部目录</strong></a>&nbsp; ·
   <a href="#risk"><strong>风险</strong></a>

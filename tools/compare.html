@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0a1030">
 <meta name="description" content="按实际预算、用量和付款周期比较套餐。16 位原创角色，9 家可选服务，79 种历史付款方案。">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>套餐比价台 · 机场选购指南</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2223%22%20fill%3D%22%23111d45%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2234%22%20stroke%3D%22%23efbc66%22%20stroke-width%3D%224%22%20fill%3D%22none%22%2F%3E%3Cpath%20fill%3D%22%23ffe8a2%22%20d%3D%22M50%201%2058%2036%2075%2024%2064%2042%2099%2050%2064%2058%2075%2076%2058%2064%2050%2099%2042%2064%2025%2076%2036%2058%201%2050%2036%2042%2025%2024%2042%2036Z%22%2F%3E%3Cpath%20fill%3D%22%234c86f9%22%20d%3D%22M50%2030%2064%2050%2050%2070%2036%2050Z%22%2F%3E%3C%2Fsvg%3E">
 <style>
@@ -562,13 +562,64 @@ dialog::backdrop{background:#03051ace;backdrop-filter:blur(14px)}
  .frame[data-scene="sufe"]:not(.clean) .talk{bottom:30%}
  .frame[data-scene="sufe"]:not(.clean)>:is(.next,.prev){top:42%}
 }
+
+/* Theme controls remain available in either edition. */
+.inkMark{display:none}
+.editions{display:flex;align-items:center;border:1px solid #cdb27799;border-radius:24px;padding:3px;background:#07102c;gap:1px;white-space:nowrap}
+.editions button,.swapArt{gap:5px;font-size:14px;padding:0 11px;min-height:32px;border-radius:20px;color:#e5e7ff}
+.editions button[aria-pressed=true]{background:linear-gradient(120deg,#ffefbb,#e5b367);color:#171c37;font-weight:bold}
+.editions button:not([aria-pressed=true]):hover{color:#ffdc92}
+.swapArt{position:absolute;right:7%;top:auto;margin-top:-3px;border:1px solid #f1cf8e99;background:#101739;z-index:1}
+.tools{gap:14px}
+@media(max-width:1110px){.tools>a{display:none}}
+@media(max-width:960px){
+ .bar{gap:6px}
+ .editions button{padding-inline:8px}
+ .tools{gap:8px}
+}
+@media(max-width:800px){
+ .bar{grid-template-columns:1fr auto 1fr}
+ .brand span{display:none}
+ nav{white-space:nowrap}
+}
+@media(max-width:680px){
+ .bar{grid-template-columns:auto 1fr auto;gap:5px}
+ .editions button{padding:0 8px;font-size:13px}
+ .editions svg,nav svg.icon{display:none}
+ .brand .i-logo{width:32px;height:32px}
+ nav a{padding-inline:5px}
+ .swapArt{font-size:12px;padding-inline:8px}
+}
+@media(max-width:399px){
+ .bar{padding-inline:6px;gap:3px}
+ .tools{gap:4px}
+ nav{gap:1px}
+ nav a{padding-inline:4px}
+ .editions button{padding-inline:6px}
+}
+@media(max-width:359px){.bar{grid-template-columns:1fr auto}.brand{display:none}.swapArt .icon{display:none}}
+@media(max-height:550px) and (orientation:landscape){.swapArt{position:static;margin:0 0 5px}}
 </style>
+<link rel="stylesheet" href="art/ink/theme.css">
+<script>
+(() => {
+  let theme=new URLSearchParams(location.search).get('theme');
+  if(theme!=='ink' && theme!=='sky'){
+    try {theme=localStorage.getItem('vpn-suggestions.theme')} catch {}
+  }
+  document.documentElement.dataset.theme=theme==='ink'?'ink':'sky';
+})();
+</script>
 </head>
 <body>
 <svg class="library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <defs>
  <linearGradient id="metal" x2=".12" y2="1"><stop stop-color="#fffbca"/><stop offset=".5" stop-color="#f3c374"/><stop offset=".74" stop-color="#fff6c0"/><stop offset="1" stop-color="#d89549"/></linearGradient>
  <linearGradient id="ice" x2=".4" y2="1"><stop stop-color="#edfcff"/><stop offset=".55" stop-color="#70d8ff"/><stop offset="1" stop-color="#8256f5"/></linearGradient>
+ <symbol id="ico-hills" viewBox="0 0 24 24">
+   <circle cx="6" cy="6" r="2.4" fill="currentColor" stroke="none"/>
+   <path d="M1 18 7 10 13 18 M9 13 15 5 23 18 M4 21H20 M14 15 17 11 20 14"/>
+ </symbol>
  <symbol id="ico-logo" viewBox="0 0 100 100">
    <g fill="none" stroke="url(#metal)" stroke-width="2"><circle cx="50" cy="50" r="34"/><circle cx="50" cy="50" r="40" stroke-dasharray="1 6"/><ellipse cx="50" cy="50" rx="51" ry="13" transform="rotate(-29 50 50)"/></g>
    <path fill="url(#metal)" stroke="#fff5c5" d="M50 1 58 36 75 24 64 42 99 50 64 58 75 76 58 64 50 99 42 64 25 76 36 58 1 50 36 42 25 24 42 36Z"/>
@@ -608,6 +659,10 @@ dialog::backdrop{background:#03051ace;backdrop-filter:blur(14px)}
    </nav>
    <div class="tools">
      <a href="https://github.com/OXWWXO/VPN-suggestions#providers" target="_blank" rel="noreferrer"><svg class="icon i-book" aria-hidden="true"><use href="#ico-book"/></svg>选购指南 <svg class="icon i-jump" aria-hidden="true"><use href="#ico-jump"/></svg></a>
+     <div class="editions" role="group" aria-label="切换画风">
+       <button data-edition="sky"><svg class="icon" aria-hidden="true"><use href="#ico-moon"/></svg>星空</button>
+       <button data-edition="ink"><svg class="icon" aria-hidden="true"><use href="#ico-hills"/></svg>水墨</button>
+     </div>
      <button class="round" id="help" aria-label="比价说明" title="比价说明">?</button>
    </div>
  </div>
@@ -634,7 +689,7 @@ dialog::backdrop{background:#03051ace;backdrop-filter:blur(14px)}
    <section class="deck" aria-label="比价工具">
      <div class="panel">
        <div class="row titlebar">
-         <h1><svg class="icon i-logo" aria-hidden="true"><use href="#ico-logo"/></svg>套餐比价台</h1>
+         <h1><svg class="icon inkMark" aria-hidden="true"><use href="#ico-hills"/></svg><svg class="icon i-logo" aria-hidden="true"><use href="#ico-logo"/></svg>套餐比价台</h1>
          <button id="reset"><svg class="icon i-reset" aria-hidden="true"><use href="#ico-reset"/></svg>重置</button>
        </div>
        <div class="presets" role="group" aria-label="快捷场景">
@@ -713,13 +768,15 @@ dialog::backdrop{background:#03051ace;backdrop-filter:blur(14px)}
 </dialog>
 <dialog class="helpBox" id="how" aria-labelledby="helpTitle">
  <button class="round close" data-close aria-label="关闭说明"><svg class="icon i-close" aria-hidden="true"><use href="#ico-close"/></svg></button>
- <h2 id="helpTitle"><svg class="icon i-logo" aria-hidden="true"><use href="#ico-logo"/></svg> 比价说明</h2>
+ <h2 id="helpTitle"><svg class="icon inkMark" aria-hidden="true"><use href="#ico-hills"/></svg><svg class="icon i-logo" aria-hidden="true"><use href="#ico-logo"/></svg> 比价说明</h2>
  <h3>先看每次要付的钱</h3>
  <p>单次上限指每笔付款。按同一周期续费，整单计价。比如季付套餐用四个月就要付两次。总价未计优惠、手续费、额外 IP 与重置费用。</p>
  <h3>额度和倍率</h3>
  <p>每月用量 × 节点倍率 = 每月扣量。1 GiB 约为 1.074 GB，按字节计算。每 30 天重置近似一个月。全年共用和不限时包需要一次覆盖全部用量。</p>
  <h3>怎样看其他档位？</h3>
  <p>每家先列排序最靠前的一档。展开报价后选「只看这家」，就能看符合条件的其他方案。左侧或上方的角色切换只换立绘，不改变筛选。</p>
+ <h3>切换画风</h3>
+ <p>顶部可切换「星空」和「水墨」，当前筛选不变。浏览器允许时会记住画风。水墨版默认展示新绘的静态画卷，点「开启动画」可看原角色模型的水墨演出。</p>
  <h3>和领航员互动</h3>
  <p>放大立绘后，左上角可收起资料，单独欣赏动态角色。「看原画」可切换到原来的全身插画。</p>
  <p>点立绘看招牌动作。放大绫音的动态立绘后，可从「动作」里选一段表演。试试绫音的折扇、弥悠的兔耳，或凌彻的护目镜。摸头、轻触发光饰品、快速连点有不同的文字回应。也可聚焦立绘后按空格或回车。</p>
@@ -859,10 +916,11 @@ const byId = Object.fromEntries(crew.map(c=>[c.id,c]));
 const active = crew.filter(c=>catalog[c.id]);
 const held = crew.filter(c=>!catalog[c.id]);
 const linkTo = id => 'https://github.com/OXWWXO/VPN-suggestions#'+id;
-const art = (c,small=false) => 'art/'+(small?'thumb/':'')+c.id+'.webp';
-const staticPortrait = c => 'models/'+c.id+'/still.webp';
+const ink = () => document.documentElement.dataset.theme==='ink';
+const art = (c,small=false) => (ink()?'art/ink/':'art/')+(small?'thumb/':'')+c.id+'.webp';
+const staticPortrait = c => ink()?art(c):'models/'+c.id+'/still.webp';
 const icon = name => '<svg class="icon i-'+name+'" aria-hidden="true"><use href="#ico-'+name+'"/></svg>';
-const portrait = c => `<span class="portrait" style="--accent:${c.color};--fx:-${c.focus[0]}%;--fy:-${c.focus[1]}%"><i><img src="${art(c,true)}" alt=""></i></span>`;
+const portrait = c => `<span class="portrait" style="--accent:${c.color};--fx:-${c.focus[0]}%;--fy:-${c.focus[1]}%"><i><img data-thumbnail="${c.id}" src="${art(c,true)}" alt=""></i></span>`;
 const stage = document.querySelector('.stage');
 let featured, inspecting;
 const viewer = el('viewer');
@@ -872,6 +930,34 @@ function stepIn(items,current,direction) {
 }
 const bindCompanion = typeof attachCompanions==='function' ? attachCompanions() : null;
 if(!bindCompanion) document.querySelectorAll('.motionSwitch,.talk').forEach(b=>b.hidden=true);
+function paintSwitches(){
+  document.querySelector('meta[name=theme-color]').content=ink()?'#f8f2e5':'#0a1030';
+  for(const b of document.querySelectorAll('[data-edition]')){
+    b.setAttribute('aria-pressed',String(b.dataset.edition===document.documentElement.dataset.theme));
+  }
+  const swap=el('swapArt');
+  if(swap) swap.innerHTML=ink()?icon('moon')+'换星空':icon('hills')+'换水墨';
+}
+function selectEdition(theme){
+  try {localStorage.setItem('vpn-suggestions.theme',theme)} catch {}
+  if(theme===document.documentElement.dataset.theme) return;
+  document.documentElement.dataset.theme=theme;
+  const url=new URL(location.href);
+  if(url.searchParams.has('theme')){
+    url.searchParams.set('theme',theme);
+    history.replaceState(history.state,'',url);
+  }
+  paintSwitches();
+  for(const img of document.querySelectorAll('[data-thumbnail]')){
+    img.src=art(byId[img.dataset.thumbnail],true);
+  }
+  // Only change the art. Preserve the open quote, filters and focused control.
+  for(const node of [el('stageArt'),el('viewerArt')]){
+    if(node.dataset.scene) loadPortrait(node,byId[node.dataset.scene]);
+  }
+}
+paintSwitches();
+for(const b of document.querySelectorAll('[data-edition]')) b.onclick=()=>selectEdition(b.dataset.edition);
 function loadPortrait(node,c) {
   node.dataset.scene=c.id;
   node.parentElement.dataset.scene=c.id;
@@ -960,6 +1046,7 @@ function showCard(c){
   const archive=!catalog[c.id];
   loadPortrait(el('viewerArt'),c);
   el('bio').innerHTML=`
+    <button id="swapArt" class="swapArt"></button>
     <p class="kicker">${icon('wing')}${c.role}${icon('wing')}</p>
     <h2 id="viewerName">${c.name}<small>${c.provider}</small></h2>
     <p class="quote">「${c.quote}」</p>
@@ -968,6 +1055,8 @@ function showCard(c){
       ${archive?'':'<button class="primary" id="priceFromArt">带入比价 '+icon('prism')+'</button>'}
       <a href="${linkTo(c.id)}" target="_blank" rel="noreferrer">${archive?'查看暂停原因':'查看评测'} ${icon('jump')}</a>
     </div>`;
+  paintSwitches();
+  el('swapArt').onclick=()=>selectEdition(ink()?'sky':'ink');
   if(!archive) el('priceFromArt').onclick=()=>chooseProvider(c.id);
   viewer.setAttribute('aria-label',c.provider+' · '+c.name);
 }
@@ -1034,7 +1123,7 @@ function album(cards,title,paused) {
   return `<h3 class="collectionTitle ${paused?'heldTitle':''}">${icon('gem')}${title}<small>${String(cards.length).padStart(2,'0')}</small></h3>
     <div class="album">${cards.map((c,i)=>`
       <button class="card" data-character="${c.id}" style="--accent:${c.color};--delay:${i*.045}s">
-        <img loading="lazy" alt="" src="${art(c,true)}">
+        <img loading="lazy" alt="" data-thumbnail="${c.id}" src="${art(c,true)}">
         <span>${paused?'<em>暂停推荐</em>':''}<b>${c.name}</b><small>${c.provider}</small></span>
       </button>`).join('')}</div>`;
 }

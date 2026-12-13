@@ -1,0 +1,174 @@
+/* 水墨 · 云山。 All assets are local and loaded only for this edition. */
+@font-face{
+ font-family:"Ma Shan Zheng";src:url("brush.woff") format("woff");
+ font-display:swap;font-weight:400;
+}
+:root[data-theme="ink"]{
+ color-scheme:light;
+ --night:#f9f2e5;--ink:#202f2c;--gold:#993123;--pale:#182f2d;--rim:#977146;
+ --muted:#57584f;--line:#75502d45;--jade:#205951;--seal:#a83424;--ivory:#fff9ec;
+ --brush:"Ma Shan Zheng","STKaiti","KaiTi",var(--serif);
+ background:#f8efdf;
+}
+[data-theme=ink] :is(a,button,summary,input,select):focus-visible{outline-color:#bd3c27}
+[data-theme=ink] ::selection{background:#a33023;color:white}
+[data-theme=ink] .sky{background:#faf1e2 url(mountains.webp) left center/cover no-repeat}
+[data-theme=ink] .stardust{display:none}
+[data-theme=ink] .top{background:#fff9eced;border-color:#94734582;box-shadow:0 2px 14px #6d4d2d1c}
+[data-theme=ink] .brand{gap:8px;text-shadow:none}
+[data-theme=ink] .brand span{font:400 32px/1.1 var(--brush);letter-spacing:.04em}
+[data-theme=ink] .brand small{font-size:9px}
+[data-theme=ink] .i-logo{display:none}
+[data-theme=ink] .brand::before{
+ content:"云山";display:grid;place-items:center;
+ background:var(--seal);color:#fff3da;border:1px solid #922c17;
+ box-shadow:inset 0 0 0 2px var(--seal),inset 0 0 0 3px #fff1cdad;
+ writing-mode:vertical-rl;font:400 19px/1 var(--brush);width:30px;height:49px;
+ border-radius:5px 2px 4px 3px;transform:rotate(-4deg);letter-spacing:-.02em;
+}
+[data-theme=ink] .inkMark{display:block;color:var(--ivory);background:var(--seal);width:1em;height:1em;padding:.13em;transform:rotate(-3deg);border-radius:4px 2px;outline:1px solid #f4dbb9;outline-offset:-3px}
+[data-theme=ink] nav a,[data-theme=ink] .tools{color:#354c45}
+[data-theme=ink] nav a[aria-current]{color:var(--seal);background:linear-gradient(transparent 10%,#ac402112);text-shadow:none}
+[data-theme=ink] nav a[aria-current]::before{box-shadow:none;background:linear-gradient(90deg,transparent,#ad3523 28% 73%,transparent)}
+[data-theme=ink] nav a[aria-current]::after{background:var(--seal);border-color:#ffebc7;box-shadow:0 0 0 1px var(--seal);width:8px;height:8px;bottom:-4px}
+[data-theme=ink] .editions{background:#eee4d3;border-color:#b8a387}
+[data-theme=ink] .editions button{color:var(--ink)}
+[data-theme=ink] .editions button:not([aria-pressed=true]):hover{color:var(--gold)}
+[data-theme=ink] .editions button[aria-pressed=true]{background:var(--seal);color:var(--ivory)}
+[data-theme=ink] :is(.titlebar h1,.helpBox h2,.collectionTop h2,.card b,.signature h2,.bio h2){
+ font-family:var(--brush);font-weight:400;color:var(--pale)
+}
+[data-theme=ink] .titlebar h1{font-size:clamp(27px,2.45vw,40px)}
+[data-theme=ink] .panel,[data-theme=ink] .helpBox{
+ border-radius:3px;background:linear-gradient(112deg,#fffaf0f7,#fcf6eafa),url(mountains.webp) right bottom/cover;
+ border:1px solid #96744f;backdrop-filter:none;
+ box-shadow:0 12px 32px #2b261b21,inset 0 0 0 5px #fff8e6,inset 0 0 0 6px #a1865973,inset 0 0 35px #90603b13
+}
+[data-theme=ink] .panel::before,[data-theme=ink] .panel::after{width:52px;height:52px;background:var(--seal)}
+[data-theme=ink] .presets button{
+ color:var(--jade);background:#f6f3e8;border-color:#32605269;border-radius:2px;
+}
+[data-theme=ink] .presets button .icon{color:inherit}
+[data-theme=ink] .presets button:is(:hover,[aria-pressed=true]){
+ background:var(--jade);border-color:#17443f;color:#fff9e7;box-shadow:inset 0 0 0 2px var(--jade),inset 0 0 0 3px #e9cb8a63
+}
+[data-theme=ink] :is(label,input,.name,.helpBox p,.empty,.collectionTop p){color:var(--ink)}
+[data-theme=ink] :is(.stepper,select,.extra input,#sort){
+ background:#fffdf6;border:1px solid #a39376b8;border-radius:3px;color:#282f2d
+}
+[data-theme=ink] :is(.stepper button,#advanced summary,.chevron,.meta button:not(.primary)){color:var(--jade)}
+[data-theme=ink] .stepper button:hover{background:#21594e17}
+[data-theme=ink] :is(input:invalid,#advanced summary:hover,.helpBox h3,.heldTitle){color:var(--seal)}
+[data-theme=ink] .ornament::before,[data-theme=ink] .ornament::after,[data-theme=ink] .railLabel i{background:linear-gradient(90deg,transparent,#947344)}
+[data-theme=ink] .ornament .icon{filter:none}
+[data-theme=ink] article{border-radius:1px;border-color:#7958343b;background:#fffdf7ab}
+[data-theme=ink] article[data-chosen]{border-color:#b95435a6;background:linear-gradient(95deg,#f8dfc7a1,#fff8e7)}
+[data-theme=ink] article[data-chosen]::before{box-shadow:none}
+[data-theme=ink] article:hover{border-color:var(--jade)}
+[data-theme=ink] :is(.plan,.price){color:var(--muted)}
+[data-theme=ink] :is(.primary,.meta .primary,#solo){
+ background:var(--seal);color:#fff8e7;border-radius:3px;border:1px solid #8f311f;
+ box-shadow:inset 0 0 0 2px var(--seal),inset 0 0 0 3px #f6d39375;text-shadow:none
+}
+[data-theme=ink] :is(.primary,.meta .primary,#solo):hover{color:white;filter:brightness(1.12)}
+[data-theme=ink] footer{background:#fff9ebdc;padding-inline:16px;color:#4a4740}
+[data-theme=ink] footer a{color:var(--jade)}
+/* The ink poster feathers into the mountains. The puppet has no baked sky. */
+[data-theme=ink] .stageArt[data-scene]::before{display:none}
+[data-theme=ink] .stage .stageArt[data-scene]{mask-image:linear-gradient(black 66%,transparent 97%),linear-gradient(90deg,transparent,black 6% 94%,transparent);mask-composite:intersect}
+[data-theme=ink] .stage .stageArt[data-scene] :is(img,canvas){
+ mask-image:linear-gradient(90deg,transparent,black 14%,black 86%,transparent),linear-gradient(transparent,black 6% 79%,transparent 99%);
+ mask-composite:intersect;
+}
+[data-theme=ink] .stage .stageArt[data-scene]::after{
+ background:radial-gradient(ellipse 56% 37% at 12% 78%,#fff9ec 10%,#fff9ecd9 40%,transparent 88%),
+ linear-gradient(transparent 49%,#fff9ec55 65%,#f8f1e1 84%)
+}
+[data-theme=ink] .sparkles{background:none;opacity:.67;mask-image:linear-gradient(transparent 2%,black 40%,transparent 90%)}
+[data-theme=ink] .sparkles i{clip-path:none;border-radius:80% 0 80% 5%;background:#b6462c;filter:none;rotate:32deg;scale:.7 1}
+[data-theme=ink] .sparkles i:nth-child(3n){background:#b17b30;rotate:-32deg}
+[data-theme=ink] .serial{background:#fffaebdc;color:var(--seal);border:1px solid var(--seal);padding:5px 9px;border-radius:2px;letter-spacing:.12em}
+[data-theme=ink] :is(.round,.motionSwitch,.talk,.swapArt,#originalArt,.frame .fanSelect){
+ background:#fffbf1f5;border:1px solid #9f835d;color:#23433d;box-shadow:0 2px 8px #49341a26,inset 0 0 0 3px #fff9eb,inset 0 0 0 4px #b5a07857;
+ text-shadow:none
+}
+[data-theme=ink] :is(.round,.motionSwitch,.talk,.swapArt,#originalArt,.frame .fanSelect):hover{color:var(--gold);border-color:var(--gold)}
+[data-theme=ink] .talk{border-radius:3px 14px 3px 14px}
+[data-theme=ink] .talk svg{color:var(--seal)}
+[data-theme=ink] .signature,[data-theme=ink] .rail{text-shadow:0 1px 3px #fff9ed,0 0 10px #fff9ed,0 0 18px #fff9ed}
+[data-theme=ink] .signature h2{font-size:clamp(50px,5vw,80px);line-height:1.16}
+[data-theme=ink] .signature .kicker,[data-theme=ink] .bio .kicker{letter-spacing:.09em}
+[data-theme=ink] .i-wing{width:1.7em}
+[data-theme=ink] .rail{background:radial-gradient(ellipse at center,#fff7e5 40%,transparent 72%)}
+[data-theme=ink] .portrait,[data-theme=ink] .portrait i{border-radius:50%}
+[data-theme=ink] .portrait{background:#ab9065}
+[data-theme=ink] .portrait img{background:#fff9eb}
+[data-theme=ink] .cast button{aspect-ratio:1}
+[data-theme=ink] .cast .portrait{filter:none}
+[data-theme=ink] .cast button:is(:hover,[aria-pressed=true]){filter:none}
+[data-theme=ink] .cast button:is(:hover,[aria-pressed=true]) .portrait{background:var(--seal);box-shadow:0 0 0 2px #fff9ed,0 0 0 3px var(--seal)}
+[data-theme=ink] .cast button[aria-pressed=true]::after{background:var(--seal)}
+
+/* Album and overlays */
+[data-theme=ink] #collection{background:linear-gradient(#fffae9a6,#fff8e484);box-shadow:0 0 38px #fff7e7a3}
+[data-theme=ink] .collectionTitle::after{background:linear-gradient(90deg,#967349a6,transparent)}
+[data-theme=ink] :is(.collectionTop,.collectionTitle){text-shadow:0 0 10px #fffaed,0 0 5px #fffaed}
+[data-theme=ink] .card{border-radius:3px;background:#fffaf0;border:1px solid #a28150;box-shadow:0 5px 15px #513b201f}
+[data-theme=ink] .card::before{border:1px solid #ab814c85;border-radius:0}
+[data-theme=ink] .card::after{background:linear-gradient(transparent 54%,#fffaefd9 80%,#fffaef 99%)}
+[data-theme=ink] .card span{text-shadow:none}
+[data-theme=ink] .card b{font-size:clamp(24px,2.4vw,35px)}
+[data-theme=ink] .card small{color:var(--jade)}
+[data-theme=ink] .card em{background:#71301ff2;color:white;border-radius:2px}
+[data-theme=ink] .card:hover{border-color:var(--seal);box-shadow:0 8px 21px #482c1933}
+[data-theme=ink] dialog::backdrop{background:#0e2626bd;backdrop-filter:blur(9px)}
+[data-theme=ink] .frame{background:#fcf5e6;border-radius:2px}
+[data-theme=ink] .frame[data-scene] .viewerArt[data-scene]{background:#fcf5e6 url(mountains.webp) 13% center/cover;border-radius:2px}
+[data-theme=ink] .frame.original .viewerArt[data-scene]{background:#fbf4e7}
+[data-theme=ink] .bio{background:linear-gradient(transparent,#fff9ebeb 34%,#fffbf2 75%);text-shadow:none}
+[data-theme=ink] .bio a{color:var(--jade)}
+[data-theme=ink] .bio .flag{color:var(--seal)}
+[data-theme=ink] .frame #fanScenes{
+ border-radius:3px;color:var(--jade);background:#fff9edfa;border-color:#94734f;
+ box-shadow:0 3px 24px #241c1733,inset 0 0 0 4px #fff9ec,inset 0 0 0 5px #ab905d
+}
+[data-theme=ink] .frame #fanScenes button{border-color:#b5a482;border-radius:2px}
+[data-theme=ink] .frame #fanScenes button:is([aria-current],:hover,:focus-visible){color:#fff9ec;background:var(--seal)}
+@media(min-width:801px){
+ [data-theme=ink] .stage .stageArt[data-scene] :is(img,canvas){height:min(110cqh,150cqw)}
+ [data-theme=ink] .stage .stageArt[data-scene] img{mask-image:linear-gradient(90deg,transparent,black 16% 84%,transparent),linear-gradient(transparent,black 6% 79%,transparent 99%)}
+ [data-theme=ink] .stage .stageArt[data-scene]::after{background:radial-gradient(ellipse 58% 39% at 16% 78%,#fff9ec 10%,#fff9ecdf 42%,transparent 90%),linear-gradient(transparent 55%,#fff9ec44 66%,#f8f1e1 87%)}
+}
+@media(min-width:801px) and (max-width:960px){
+ [data-theme=ink] .signature{bottom:132px}
+ [data-theme=ink] .stage .talk{bottom:183px}
+ [data-theme=ink] .stage .talk.speaking{bottom:233px;max-width:70%}
+}
+@media(max-width:960px){
+ [data-theme=ink] .signature h2{font-size:43px}
+ [data-theme=ink] .brand span{font-size:24px}
+}
+@media(max-width:800px){
+ [data-theme=ink] .brand::before{font-size:16px;height:41px;width:26px}
+ [data-theme=ink] .sky{background-size:auto 100%;background-position:9% center}
+ [data-theme=ink] .stage .stageArt[data-scene]::after{
+   background:radial-gradient(ellipse 55% 41% at 11% 65%,#fff9ec 5%,#fff9ecdc 38%,transparent 88%),
+   linear-gradient(transparent 53%,#fff9ed99 74%,#f8f1e1 91%)
+ }
+ [data-theme=ink] .signature h2{font-size:38px}
+ [data-theme=ink] .rail{background:linear-gradient(transparent,#fff5e2bb 18%,#fff5e2e6)}
+}
+@media(max-width:565px){
+ [data-theme=ink] .titlebar h1{font-size:26px}
+ [data-theme=ink] .signature h2{font-size:35px}
+ [data-theme=ink] .signature .kicker{gap:4px}
+ [data-theme=ink] .association::before{display:none}
+ [data-theme=ink] .association b{font-size:14px}
+ [data-theme=ink] .stage .stageArt[data-scene] :is(img,canvas){height:140%;max-width:93.34cqh}
+ [data-theme=ink] .stage .talk{bottom:98px;right:4%}
+ [data-theme=ink] .stage .talk.speaking{bottom:103px}
+ [data-theme=ink] .stage .signature{bottom:66px}
+}
+@media(max-height:550px) and (orientation:landscape){
+ [data-theme=ink] .bio{background:#fff9eced}
+}

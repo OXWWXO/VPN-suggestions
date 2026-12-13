@@ -197,6 +197,7 @@ const illustrationRigs = {
 // Some models include a stationary scene behind the moving layers.
 async function portraitPuppet(image,character,signal) {
   const id=character.id;
+  const wash=document.documentElement.dataset.theme==='ink';
   const base=new URL('models/'+id+'/',document.baseURI);
   async function get(file,binary=false) {
     const response=await fetch(new URL(file,base),{signal});
@@ -250,7 +251,18 @@ async function portraitPuppet(image,character,signal) {
     uniform sampler2D tex;
     uniform float opacity;
     varying vec2 coord;
-    void main(){gl_FragColor=texture2D(tex,coord)*opacity;}`);
+    ${wash?`
+    void main(){
+      vec4 sampleColor=texture2D(tex,coord);
+      vec3 raw=sampleColor.rgb/max(sampleColor.a,0.001);
+      // Wash out luminous highlights, retain colored pigment in the midtones.
+      float light=dot(raw,vec3(0.299,0.587,0.114));
+      float grain=fract(52.982*fract(dot(gl_FragCoord.xy,vec2(0.06711,0.00584))))-0.5;
+      vec3 paper=vec3(1.0,0.968,0.91);
+      vec3 ink=mix(vec3(0.067,0.113,0.121),paper,smoothstep(0.05,0.91,light));
+      vec3 color=mix(ink,raw,0.54)+0.045*grain;
+      gl_FragColor=vec4(clamp(color,0.0,1.0),1.0)*sampleColor.a*opacity;
+    }`:'void main(){gl_FragColor=texture2D(tex,coord)*opacity;}'}`);
   gl.linkProgram(program);
   if(!gl.getProgramParameter(program,gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program));
   gl.useProgram(program);
@@ -286,6 +298,7 @@ async function portraitPuppet(image,character,signal) {
   function paint(){
     gl.clear(gl.COLOR_BUFFER_BIT);
     for(const batch of batches){
+      if(wash && (meshes.ids[batch.i]==='Scenery' || meshes.ids[batch.i]==='Sunset')) continue;
       const i=batch.i;
       if(!actor.drawableVisible[i] || actor.drawableOpacity[i]===0) continue;
       gl.bindTexture(gl.TEXTURE_2D,textures[meshes.texture[i]]);
@@ -440,7 +453,11 @@ async function portraitPuppet(image,character,signal) {
 // also drops its canvas textures while browsing the gallery.
 function attachCompanions() {
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
-  let enabled=!reduce.matches;
+  // The ink illustrations have their own costumes. Show them before opting
+  // into the existing animated models, independently of the sky preference.
+  const edition=()=>document.documentElement.dataset.theme;
+  const motion={sky:!reduce.matches,ink:false};
+  const enabled=()=>motion[edition()];
   const views=[];
   function sync() {
     for(const view of views) view.refresh();
@@ -525,13 +542,14 @@ function attachCompanions() {
       toggle.setAttribute('aria-label',toggle.title);
     }
     function refresh() {
-      toggle.setAttribute('aria-pressed',String(enabled));
-      toggle.title=enabled?'暂停动态立绘':'开启动态立绘';
+      toggle.setAttribute('aria-pressed',String(enabled()));
+      toggle.title=enabled()?'暂停动态立绘':'开启动态立绘';
       toggle.setAttribute('aria-label',toggle.title);
-      toggle.querySelector('span').textContent=enabled?'动态':'静止';
+      toggle.querySelector('span').textContent=edition()==='ink' ?
+        (enabled()?'返回画卷':'开启动画') : (enabled()?'动态':'静止');
       const active=onscreen && !document.hidden &&
         (dialog ? dialog.open : !document.querySelector('dialog[open]'));
-      if(!enabled || !active || parent.classList.contains("original")) {
+      if(!enabled() || !active || parent.classList.contains("original")) {
         if(kind>3){clearReply();kind=0;lastTap=-Infinity}
         stop();
         if(!active || parent.classList.contains("original")) clearReply();
@@ -585,7 +603,7 @@ function attachCompanions() {
       image.addEventListener('load',refresh,{once:true});
       refresh();
     }
-    toggle.onclick=()=>{enabled=toggle.getAttribute('aria-pressed')!=='true'; sync()};
+    toggle.onclick=()=>{motion[edition()]=toggle.getAttribute('aria-pressed')!=='true'; sync()};
     function effect(x,y) {
       fx?.remove();
       fx=document.createElement('div');
@@ -645,7 +663,7 @@ function attachCompanions() {
       reply=true;
       balloon.querySelector('span').textContent=scene?.line??rig.lines[kind];
       balloon.classList.add('speaking');
-      if(enabled && !puppet?.featured && !scene) effect(x,y);
+      if(enabled() && !puppet?.featured && !scene) effect(x,y);
       timer=setTimeout(clearReply,scene?Math.max(3300,scene.duration*1000):4400);
     }
     // A browser may suppress a synthetic click during the dialog entry
@@ -693,6 +711,6 @@ function attachCompanions() {
   const bindViewer=mount(document.getElementById('viewerArt'));
   document.addEventListener('visibilitychange',sync);
   document.querySelectorAll('dialog').forEach(box=>new MutationObserver(sync).observe(box,{attributes:true,attributeFilter:['open']}));
-  reduce.addEventListener('change',()=>{enabled=!reduce.matches;sync()});
+  reduce.addEventListener('change',()=>{motion.sky=!reduce.matches;motion.ink=false;sync()});
   return (node,data,image)=>(node.id==='stageArt'?bindStage:bindViewer)(data,image);
 }
