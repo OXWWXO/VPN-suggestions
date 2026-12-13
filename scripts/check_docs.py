@@ -72,6 +72,25 @@ def check_characters(source, allowed, held, catalog, errors):
             if not path.is_file() or path.read_bytes()[8:12] != b'WEBP':
                 errors.append(f'{path.relative_to(ROOT)}: missing or invalid portrait')
     print(f'Gallery: {len(crew)} characters with full-size art and thumbnails.')
+    try:
+        script = (ROOT / 'tools/companion.js').read_text(encoding='utf-8')
+        rigs, _ = json.JSONDecoder().raw_decode(script.split('const companionRigs = ', 1)[1])
+    except (OSError, IndexError, ValueError) as exc:
+        errors.append(f'companion.js: cannot read portrait data: {exc}')
+        return
+    if not isinstance(rigs, dict) or set(rigs) != set(allowed + held):
+        errors.append('companion.js: expected one rig per character')
+        return
+    for slug, rig in rigs.items():
+        lines = rig.get('lines', [])
+        if len(lines) != 4 or len(set(lines)) != 4 or not all(lines):
+            errors.append(f'{slug}: expected four different replies')
+        eyes = rig.get('eyes', [])
+        if len(eyes) != 2 or not any(eyes) or any(len(e) != 5 for e in eyes if e is not None):
+            errors.append(f'{slug}: invalid eye positions')
+        for field, size in [('neck', 2), ('gem', 2), ('lock', 4), ('lips', 5)]:
+            if len(rig.get(field, [])) != size:
+                errors.append(f'{slug}: invalid {field} coordinates')
 
 
 def check_catalog(contents, errors):

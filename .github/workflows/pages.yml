@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - tools/compare.html
+      - tools/companion.js
       - tools/art/**
       - assets/sky/backup.webp
       - .github/workflows/pages.yml
@@ -27,6 +28,7 @@ jobs:
       - run: |
           mkdir public
           cp -R tools/art public/art
+          cp tools/companion.js public/
           python3 - <<'PY'
           from base64 import b64encode
           from pathlib import Path
