@@ -89,15 +89,25 @@ def check_characters(source, allowed, held, catalog, errors):
     for slug, rig in rigs.items():
         folder = ROOT / 'tools/models' / slug
         try:
-            refs = json.loads((folder / f'{slug}.model3.json').read_text('utf-8'))['FileReferences']
+            model = json.loads((folder / f'{slug}.model3.json').read_text('utf-8'))
+            refs = model['FileReferences']
+            if not all(model['Interactions'].get(k) for k in ('gem', 'lips', 'prop')):
+                errors.append(f'{slug}: missing touch regions')
             if refs['Moc'] != f'{slug}.moc3' or (folder / refs['Moc']).read_bytes()[:4] != b'MOC3':
                 errors.append(f'{slug}: missing or invalid Cubism model')
-            if refs['Textures'] != [f'../../art/{slug}.webp', 'silk.png'] or not (folder / 'silk.png').is_file():
-                errors.append(f'{slug}: missing model textures')
+            layers = ['back.webp', 'body.webp', 'head.webp', 'prop.webp', 'silk.png']
+            if refs['Textures'] != layers or not all((folder / k).is_file() for k in layers):
+                errors.append(f'{slug}: missing model layers')
+            for key in layers[:4]:
+                data = (folder / key).read_bytes()
+                if data[8:16] != b'WEBPVP8X' or not (data[20] & 16):
+                    errors.append(f'{slug}: {key} needs a transparency channel')
+            if not (folder / 'still.webp').is_file():
+                errors.append(f'{slug}: missing static preview')
             physics = json.loads((folder / refs['Physics']).read_text('utf-8'))
             if not physics['PhysicsSettings']:
                 errors.append(f'{slug}: empty physics')
-            for group in ('Idle', 'Tap'):
+            for group in ('Idle', 'Tap', 'Pat', 'Magic', 'Encore'):
                 motion = json.loads((folder / refs['Motions'][group][0]['File']).read_text('utf-8'))
                 if not motion['Curves'] or motion['Meta']['CurveCount'] != len(motion['Curves']):
                     errors.append(f'{slug}: invalid motion {group}')

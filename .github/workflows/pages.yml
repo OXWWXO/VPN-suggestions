@@ -8,7 +8,7 @@ on:
       - tools/engine/**
       - tools/models/**
       - tools/art/**
-      - assets/sky/backup.webp
+      - assets/sky/*.webp
       - .github/workflows/pages.yml
   workflow_dispatch:
 
@@ -30,7 +30,9 @@ jobs:
       - run: |
           mkdir public
           cp -R tools/art tools/engine tools/models public/
-          cp tools/companion.js public/
+          mkdir public/scenes
+          cp assets/sky/{backup,daily,premium,regions}.webp public/scenes/
+          sed 's|\.\./assets/sky/|scenes/|g' tools/companion.js > public/companion.js
           python3 - <<'PY'
           from base64 import b64encode
           from pathlib import Path

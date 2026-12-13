@@ -4,7 +4,10 @@
     "Physics": "sway.physics3.json",
     "Moc": "chuixue.moc3",
     "Textures": [
-      "../../art/chuixue.webp",
+      "back.webp",
+      "body.webp",
+      "head.webp",
+      "prop.webp",
       "silk.png"
     ],
     "Motions": {
@@ -16,8 +19,29 @@
       "Tap": [
         {
           "File": "tap.motion3.json",
-          "FadeInTime": 0.1,
-          "FadeOutTime": 0.25
+          "FadeInTime": 0.14,
+          "FadeOutTime": 0.22
+        }
+      ],
+      "Pat": [
+        {
+          "File": "pat.motion3.json",
+          "FadeInTime": 0.14,
+          "FadeOutTime": 0.22
+        }
+      ],
+      "Magic": [
+        {
+          "File": "magic.motion3.json",
+          "FadeInTime": 0.14,
+          "FadeOutTime": 0.22
+        }
+      ],
+      "Encore": [
+        {
+          "File": "encore.motion3.json",
+          "FadeInTime": 0.14,
+          "FadeOutTime": 0.22
         }
       ]
     }
@@ -31,5 +55,21 @@
         "ParamEyeROpen"
       ]
     }
-  ]
+  ],
+  "Interactions": {
+    "lips": [
+      459,
+      435
+    ],
+    "gem": [
+      549,
+      478
+    ],
+    "prop": [
+      212,
+      352,
+      127
+    ],
+    "ears": 151
+  }
 }

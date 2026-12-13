@@ -474,6 +474,30 @@ dialog::backdrop{background:#03051ace;backdrop-filter:blur(14px)}
  .frame .bio{pointer-events:auto}
 }
 .stageArt:has(canvas) img,.viewerArt:has(canvas) img{opacity:0;animation:none}
+.stageArt::before,.viewerArt{background:linear-gradient(180deg,#05042430,#11093560),var(--scenery,none) center/cover;filter:none}
+.stageArt::before{filter:blur(1.6px)}
+.stageArt :is(canvas,img),.viewerArt :is(canvas,img){object-position:50% 4%;filter:drop-shadow(0 2px 12px #09042a80)}
+.original .viewerArt img{object-fit:contain;object-position:center;filter:none}
+.clean .viewerArt :is(canvas,img){object-position:center}
+.original .viewerArt{background:#070c21}
+.original .viewerArt img{opacity:1}
+.original .viewerArt canvas{display:none}
+.original .viewerArt{cursor:default}
+#originalArt{position:absolute;left:63px;top:16px;min-height:34px;padding:4px 13px;border:1px solid #ffda8da6;border-radius:22px;background:#0c132fe8;color:var(--pale);font-size:13px;z-index:2}
+.clean .viewerArt:has(canvas){background-color:#111832}
+.clean:not(.original) .viewerArt canvas{mask-image:linear-gradient(#000 84%,transparent)}
+@media(min-width:801px){
+ .stageArt :is(canvas,img){width:94%;left:3%;object-position:50% 5%}
+}
+@media(max-width:800px){
+ .stageArt :is(canvas,img){height:146%;object-fit:contain;object-position:50% 0%}
+ .stageArt:has(canvas)::after{background:linear-gradient(90deg,#06092b66,transparent 50%),linear-gradient(transparent 45%,#080d2399 73%,#080d23)}
+ .stage:has(canvas) .talk.speaking{max-width:42%;right:3%}
+}
+@media(max-width:565px){
+ #originalArt{left:57px;top:15px}
+ .stage:has(canvas) .talk.speaking{font-size:12px;max-width:39%}
+}
 .frame,.viewerArt,.stageArt{overflow:clip}
 .clean .viewerArt canvas{transform:none!important}
 </style>
@@ -614,6 +638,7 @@ dialog::backdrop{background:#03051ace;backdrop-filter:blur(14px)}
 </footer>
 <dialog class="artViewer" id="viewer" aria-labelledby="viewerName">
  <div class="frame" id="frame">
+   <button type="button" id="originalArt" aria-pressed="false">看原画</button>
    <div class="viewerArt" id="viewerArt" role="button" tabindex="0"></div>
    <button class="motionSwitch" type="button"><b aria-hidden="true"><i></i><i></i><i></i><i></i></b><span>动态</span></button>
    <button class="talk" type="button"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 19H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6l-6 4z"/><path fill="currentColor" stroke="none" d="M12 5Q12.6 10 18 11Q12.6 12 12 17Q11.4 12 6 11Q11.4 10 12 5"/></svg><span aria-live="polite">点我互动</span></button>
@@ -634,6 +659,7 @@ dialog::backdrop{background:#03051ace;backdrop-filter:blur(14px)}
  <h3>怎样看其他档位？</h3>
  <p>每家先列排序最靠前的一档。展开报价后选「只看这家」，就能看符合条件的其他方案。左侧或上方的角色切换只换立绘，不改变筛选。</p>
  <h3>和领航员互动</h3>
+ <p>放大立绘后，左上角可收起资料，单独欣赏动态角色。「看原画」可切换到原来的全身插画。</p>
  <p>点立绘看招牌动作。试试绫音的折扇、弥悠的兔耳，或凌彻的护目镜。摸头、轻触发光饰品、快速连点有不同的文字回应。也可聚焦立绘后按空格或回车。</p>
  <p>点「动态」暂停动作，左右滑动换人，点右上角放大图标查看全身。动态立绘需要 WebGL，静态模式保留文字互动。</p>
  <h3>资料与角色</h3>
@@ -788,7 +814,8 @@ function loadPortrait(node,c) {
   img.alt=c.provider+' · '+c.role+' '+c.name;
   img.fetchPriority='high';
   img.onerror=()=>{ img.onerror=null; img.src=art(c,true); };
-  img.src=art(c);
+  img.src=node.id==='viewerArt' && el('frame').classList.contains('original') ?
+    art(c) : 'models/'+c.id+'/still.webp';
   node.replaceChildren(img);
   bindCompanion?.(node,c,img);
 }
@@ -879,7 +906,13 @@ function showCard(c){
   if(!archive) el('priceFromArt').onclick=()=>chooseProvider(c.id);
   viewer.setAttribute('aria-label',c.provider+' · '+c.name);
 }
-function plain(on) {
+function plain(on,original=false) {
+  el('frame').classList.toggle('original',original);
+  el('originalArt').setAttribute('aria-pressed',String(original));
+  el('originalArt').textContent=original?'返回':'看原画';
+  el('viewerArt').tabIndex=original?-1:0;
+  const img=el('viewerArt').querySelector('img');
+  if(img && viewer.open) img.src=original?art(inspecting):'models/'+inspecting.id+'/still.webp';
   el('frame').classList.toggle('clean',on);
   el('focusArt').setAttribute('aria-pressed',String(on));
   el('focusArt').title=on?'显示角色资料':'隐藏角色资料';
@@ -897,6 +930,10 @@ function stepCard(dir) {
 el('pBack').onclick=()=>stepCard(-1);
 el('pNext').onclick=()=>stepCard(1);
 el('focusArt').onclick=()=>plain(!el('frame').classList.contains('clean'));
+el('originalArt').onclick=()=>{
+  const show=!el('frame').classList.contains('original');
+  plain(show,show);
+};
 viewer.addEventListener('keydown',e=>{
   if(e.key==='ArrowLeft' || e.key==='ArrowRight'){
     e.preventDefault();

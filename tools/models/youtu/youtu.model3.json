@@ -4,7 +4,10 @@
     "Physics": "sway.physics3.json",
     "Moc": "youtu.moc3",
     "Textures": [
-      "../../art/youtu.webp",
+      "back.webp",
+      "body.webp",
+      "head.webp",
+      "prop.webp",
       "silk.png"
     ],
     "Motions": {
@@ -16,8 +19,29 @@
       "Tap": [
         {
           "File": "tap.motion3.json",
-          "FadeInTime": 0.1,
-          "FadeOutTime": 0.25
+          "FadeInTime": 0.14,
+          "FadeOutTime": 0.22
+        }
+      ],
+      "Pat": [
+        {
+          "File": "pat.motion3.json",
+          "FadeInTime": 0.14,
+          "FadeOutTime": 0.22
+        }
+      ],
+      "Magic": [
+        {
+          "File": "magic.motion3.json",
+          "FadeInTime": 0.14,
+          "FadeOutTime": 0.22
+        }
+      ],
+      "Encore": [
+        {
+          "File": "encore.motion3.json",
+          "FadeInTime": 0.14,
+          "FadeOutTime": 0.22
         }
       ]
     }
@@ -31,5 +55,21 @@
         "ParamEyeROpen"
       ]
     }
-  ]
+  ],
+  "Interactions": {
+    "lips": [
+      458,
+      470
+    ],
+    "gem": [
+      527,
+      274
+    ],
+    "prop": [
+      134,
+      387,
+      113
+    ],
+    "ears": 175
+  }
 }
