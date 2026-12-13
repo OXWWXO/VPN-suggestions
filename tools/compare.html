@@ -500,6 +500,17 @@ dialog::backdrop{background:#03051ace;backdrop-filter:blur(14px)}
 }
 .frame,.viewerArt,.stageArt{overflow:clip}
 .clean .viewerArt canvas{transform:none!important}
+.stageArt[data-scene="sufe"]{inset-inline:0;mask-image:linear-gradient(black 66%,transparent)}
+.stageArt[data-scene="sufe"]::before{background:var(--preview) center 20%/cover;filter:blur(15px) brightness(.66);transform:scale(1.1)}
+.stage[data-scene="sufe"]{container-type:size}
+.stageArt[data-scene="sufe"] :is(canvas,img){width:100%;left:50%;transform:translateX(-50%);object-fit:contain;object-position:50% 0%;mask-image:linear-gradient(90deg,transparent,#000 13%,#000 87%,transparent);filter:none}
+.clean:not(.original) .viewerArt[data-scene="sufe"] canvas{mask-image:none}
+@media(min-width:801px){
+ .stageArt[data-scene="sufe"] :is(canvas,img){height:110%;max-width:73.333cqh}
+}
+@media(max-width:800px){
+ .stageArt[data-scene="sufe"] :is(canvas,img){height:144%;max-width:96cqh}
+}
 </style>
 </head>
 <body>
@@ -809,6 +820,8 @@ function stepIn(items,current,direction) {
 const bindCompanion = typeof attachCompanions==='function' ? attachCompanions() : null;
 if(!bindCompanion) document.querySelectorAll('.motionSwitch,.talk').forEach(b=>b.hidden=true);
 function loadPortrait(node,c) {
+  node.dataset.scene=c.id;
+  if(node.id==='stageArt') node.parentElement.dataset.scene=c.id;
   node.style.setProperty('--preview','url('+art(c,true)+')');
   const img = new Image();
   img.alt=c.provider+' · '+c.role+' '+c.name;
