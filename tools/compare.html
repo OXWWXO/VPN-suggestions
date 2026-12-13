@@ -832,21 +832,34 @@ for (const [id,info] of Object.entries(catalog)) {
   }
 }
 function compare({usage,rate,months,limit,kind,provider,sort}) {
-  // Inputs have at most two decimal places. Compare integer byte counts.
-  const bytes = Math.round(usage*100)*Math.round(rate*100)*100000;
+  // Inputs have at most two decimal places. Compare integer bytes and cents.
+  const bytesPerHundredth = Math.round(rate*100)*100000;
+  const usageHundredths = Math.round(usage*100);
+  const budget = Math.round(limit*100);
   const matches = [];
+  let minimum = Infinity;
+  let maxHundredths = -1;
   for (const plan of plans) {
     if (provider !== 'all' && provider !== plan.id) continue;
     if (kind === 'home' && !['home','static'].includes(plan.kind)) continue;
     if (kind === 'static' && plan.kind !== 'static') continue;
     if (kind === 'monthly' && (plan.pooled || plan.term !== 1)) continue;
     if (kind === 'pool' && !plan.pooled) continue;
-    const needed = bytes * (plan.pooled ? months : 1);
-    if (plan.capacity < needed || plan.amount > Math.round(limit*100)) continue;
+    const bytesPerMonthlyHundredth = bytesPerHundredth * (plan.pooled ? months : 1);
+    maxHundredths = Math.max(maxHundredths, Math.floor(plan.capacity / bytesPerMonthlyHundredth));
+    if (plan.capacity < bytesPerMonthlyHundredth * usageHundredths) continue;
+    minimum = Math.min(minimum, plan.amount);
+    if (plan.amount > budget) continue;
     const count = plan.pooled ? 1 : Math.ceil(months / plan.term);
     matches.push({...plan,count,total:count*plan.amount});
   }
-  return matches.sort((a,b) => a[sort]-b[sort] || a.total-b.total || a.amount-b.amount || b.capacity-a.capacity);
+  matches.sort((a,b) => a[sort]-b[sort] || a.total-b.total || a.amount-b.amount || b.capacity-a.capacity);
+  return {matches, hint: matches.length ? '' :
+    Number.isFinite(minimum) ? '按当前用量和筛选，单次预算至少需要 ' + money(minimum) + '。' :
+    maxHundredths < 0 ? '当前服务商没有这种套餐。试试放宽套餐类型或服务商筛选。' :
+    maxHundredths === 0 ? '即使不设预算上限，当前筛选下也无法覆盖每月 0.01 GB。试试降低倍率或放宽筛选。' :
+    '即使不设预算上限，当前筛选下每月最多可用 ' + maxHundredths / 100 + ' GB。试试降低用量或倍率。'
+  };
 }
 const presets = [
   [30,1,3,50,'all','flybit'], [100,1,1,30,'static','all'],
@@ -1078,12 +1091,12 @@ function render(){
   }
   const opts=Object.fromEntries(inputs.map(i=>[i.id,i.valueAsNumber]));
   for(const field of ['sort','kind','provider']) opts[field]=el(field).value;
-  const all=compare(opts);
+  const {matches:all,hint}=compare(opts);
   const overview=opts.provider==='all';
   const rows=overview ? all.filter((p,i)=>all.findIndex(x=>p.id===x.id)===i) : all;
-  el('title').textContent=overview ? rows.length+' 家符合预算' : catalog[opts.provider].name;
-  el('stats').textContent=opts.months+' 个月总价 · 预计扣量 '+format(opts.usage*opts.rate*opts.months)+' GB · '+
-    (overview ? '每家显示一档' : rows.length+' 种方案');
+  el('title').textContent=overview ? rows.length+' 家符合条件' : catalog[opts.provider].name;
+  el('stats').textContent=hint || (opts.months+' 个月总价 · 预计扣量 '+format(opts.usage*opts.rate*opts.months)+' GB · '+
+    (overview ? '每家显示一档' : rows.length+' 种方案'));
   el('list').innerHTML=rows.length ? rows.map(p=>{
     const c=byId[p.id];
     return `<article data-slug="${p.id}">
@@ -1107,7 +1120,7 @@ function render(){
           </div>
         </div>
       </details></article>`;
-  }).join('') : `<div class="empty">暂无匹配方案。试试调整单次预算或用量。
+  }).join('') : `<div class="empty">暂无匹配方案。
        <button class="primary" id="recover">重置条件</button></div>`;
   if(!rows.length)el('recover').onclick=reset;
   setHero(overview ? byId[rows[0]?.id]||featured||active[0] : byId[opts.provider]);
