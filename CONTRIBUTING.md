@@ -46,13 +46,13 @@
 
 ### 无声互动立绘
 
-比价台和图鉴共用 [companion.js](tools/companion.js)。绫音沿用 Cubism 分件模型，网页通过 [Mochi2D](https://mochi2d.com/) 0.24.1 解析并驱动；授权见 [LICENSE.txt](tools/engine/LICENSE.txt) 和 [第三方声明](tools/engine/THIRD_PARTY_NOTICES.txt)。其余角色直接使用各自的原画做连续网格形变，暂停、等待加载和开启动态时保留相同构图。此前的分件模型保存在 `tools/models/<id>/`，但网页不再加载其贴图或 MOC3。
+比价台和图鉴共用 [companion.js](tools/companion.js)。16 位领航员都通过 [Mochi2D](https://mochi2d.com/) 0.24.1 加载各自的 Cubism 分件模型。授权见 [LICENSE.txt](tools/engine/LICENSE.txt) 和 [第三方声明](tools/engine/THIRD_PARTY_NOTICES.txt)。
 
-`illustrationRigs` 中以 920 × 1380 原画为基准标注肩颈、手臂支点、饰品、眼唇和织物动区。动区以椭圆包围，宽高填写半径；面部角度以画面顺时针为正。手臂支点要落在肘、肩或腕上，避免移动手时与袖口互相滑动。修改动区后同时检查点按位置和静、动切换。绫音仍使用模型配置中的 `Interactions` 和模型专属预览。
+每位角色的 `tools/models/<id>/` 目录包含模型、动作、物理配置和贴图。五张图集会装入多个分件，数量与原画图层数不同。换模型时同步更新 `still.webp`，用于等待加载、关闭动态和浏览器不支持 WebGL 的情况。「看原画」始终打开 `tools/art/<id>.webp`。可以通过[角色直达链接](https://oxwwxo.github.io/VPN-suggestions/?character=sntp#gallery)检查单个角色。
 
-网页使用 [companion.js](tools/companion.js) 中的弹簧模拟驱动发梢、披风和挂坠。四个动作组按 `Tap`、`Pat`、`Magic`、`Encore` 排列，分别对应轻点、摸头、触碰道具或饰品、连点。每组对应一段角色动作和一句文字，使用线性关键帧。独立播放器还可使用 `Idle` 动作与物理配置。
+`Interactions` 和 `illustrationRigs` 的坐标基于 920 × 1380 原画。头部和道具范围用中心坐标与椭圆半径标注。修改道具位置时要检查静态和动态两种点按区域，尤其要确认飞离手心的物件能被点中。NIVA 和 FlyBit 的额外光效和飞信轨迹由 [gestures.js](tools/gestures.js) 绘制。
 
-NIVA 和 FlyBit 有额外的专属动作。节拍、转场和道具轨迹在 [gestures.js](tools/gestures.js)，手、袖、发梢等活动范围在各自的 `gesture.json` 中，使用同一套原画坐标。头颈和衣领在连续网格上变形；星盘与空邮信封是可独立运动的透明贴图。修改星盘补底时，务必保留原画手指的透明区，并在星盘升离指尖的关键帧检查。资源未加载时会回到原画网格动作。
+网页用弹簧模拟驱动发梢、披风和挂坠。四个动作组 `Tap`、`Pat`、`Magic`、`Encore` 分别对应轻点、摸头、触碰道具或饰品、连点。每组对应一段动作和一句文字。独立播放器还可使用 `Idle` 动作与物理配置。
 
 本地预览时在仓库根目录运行 `python -m http.server 8000 --bind 127.0.0.1`，在浏览器访问 `http://127.0.0.1:8000/tools/compare.html`。直接打开 HTML 文件时只显示静态原画。发布前检查比价台与图鉴的动作、表情、暂停和滑动切换。
 

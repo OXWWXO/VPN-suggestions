@@ -88,7 +88,7 @@ function featurePerformance(id) {
   let lastKind=-1,lastAge=0,start=0;
   const d=new Float32Array(visit.length);
   const now={};
-  return {spec,id,read(values,age,kind,dt,t){
+  return {spec,id,read(age,kind,dt,t){
     const clip=spec.tracks[kind];
     if(age<lastAge || kind!==lastKind && age<.35) start=t;
     lastKind=kind;lastAge=age;
@@ -100,29 +100,14 @@ function featurePerformance(id) {
       now[k]=d[i];
     }
     now.age=age;now.kind=kind;now.clip=clip;now.clock=t;now.start=start;
-    const idle=age>clip.duration ? Math.min(1,(age-clip.duration)*1.8) : 0;
-    values.StageLift=now.lift+(id==='niva' ? .095*Math.sin(t*1.51)*idle:0);
-    values.StageReach=now.reach+(id==='flybit' ? .12*Math.sin(t*1.63)*idle:0);
-    values.StageSalute=now.salute;
-    values.StageTurn=now.turn+.07*Math.sin(t*1.19)*idle;
-    values.StageBow=now.bow;
-    values.StageWind=Math.sin((t-start)*5.5)*Math.max(Math.abs(now.reach),Math.abs(now.lift),Math.abs(now.salute))*.7
-      +(.27*Math.sin(t*2.12)+.12*Math.cos(t*3.14))*idle;
-    if(now.blink){
-      values.ParamEyeLOpen*=1-.84*now.blink;
-      if(id==='niva') values.ParamEyeROpen*=1-.84*now.blink;
-    }
     return now;
   }};
 }
 /* Standalone sprites and trails are composited on the same canvas as the actor.
    This uses the illustration coordinate space, so the arcs stay on the fingers
    when the portrait is resized or expanded. */
-function gestureSeparation(p){
-  return p ? Math.min(1,(Math.abs(p.objectX)+Math.abs(p.objectY)+Math.abs(p.roll)*2)/24) : 0;
-}
 function gesturePass(gl,paintState,performance,sprite,upload) {
-  const {pos,uv,opacity,glint}=paintState;
+  const {pos,uv,opacity}=paintState;
   const buffer=gl.createBuffer();
   const fx=document.createElement('canvas');
   fx.width=256;fx.height=128;
@@ -149,7 +134,6 @@ function gesturePass(gl,paintState,performance,sprite,upload) {
     gl.bufferData(gl.ARRAY_BUFFER,Float32Array.from(points),gl.STREAM_DRAW);
     gl.vertexAttribPointer(pos,2,gl.FLOAT,false,16,0);
     gl.vertexAttribPointer(uv,2,gl.FLOAT,false,16,8);
-    gl.uniform1f(glint,0);
     gl.uniform1f(opacity,Math.min(1,alpha));
     gl.drawArrays(gl.TRIANGLES,0,points.length/4);
     if(add) gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
@@ -184,12 +168,6 @@ function gesturePass(gl,paintState,performance,sprite,upload) {
     const front=[],trail=[],near=[],stars=[],prop=[];
     if(N){
       const y=250+p.objectY,x=144+p.objectX;
-      const separate=gestureSeparation(p);
-      if(separate>.01){
-        const size=1+depth*.18;
-        quad(prop,x,y,226*size,258*size,roll*rad);
-        batch(sprite,prop,separate);
-      }
       if(light>.025 && alive && kind===1){
         const x=548+p.turn*15,y=137+p.bow*18;
         glow(near,x,y,87,69);
@@ -261,60 +239,4 @@ function gesturePass(gl,paintState,performance,sprite,upload) {
       batch(fxTex,stars,.77*a,true);
     }
   };
-}
-/* Cages are traced against the original image. Their deformations cross the
-   illustrated joints with a shared mesh; a puppet may bend a sleeve without
-   uncovering the original fingers underneath or tearing the collar. */
-function gestureCages(data,field){
-  const step=5,W=184,H=276;
-  const canvas=document.createElement('canvas');
-  canvas.width=W;canvas.height=H;
-  const ctx=canvas.getContext('2d',{willReadFrequently:true});
-  ctx.scale(1/step,1/step);
-  const clamp=x=>Math.max(0,Math.min(1,x));
-  const smooth=x=>{const v=clamp(x);return v*v*(3-2*v);};
-  function proximity(paths,radius){
-    ctx.clearRect(0,0,920,1380);
-    for(const path of paths) ctx.fill(new Path2D(path),'evenodd');
-    const alpha=ctx.getImageData(0,0,W,H).data;
-    const distance=new Float32Array(W*H);
-    for(let i=0;i<distance.length;i++) distance[i]=alpha[i*4+3]>64?0:10000;
-    for(let y=1;y<H;y++) for(let x=0;x<W;x++){
-      const i=y*W+x;
-      const left=x?distance[i-1]+1:10000;
-      const diag=x?distance[i-W-1]+1.414:10000;
-      const other=x<W-1?distance[i-W+1]+1.414:10000;
-      distance[i]=Math.min(distance[i],left,distance[i-W]+1,diag,other);
-    }
-    for(let y=H-2;y>=0;y--) for(let x=W-1;x>=0;x--){
-      const i=y*W+x;
-      const right=x<W-1?distance[i+1]+1:10000;
-      const diag=x<W-1?distance[i+W+1]+1.414:10000;
-      const other=x?distance[i+W-1]+1.414:10000;
-      distance[i]=Math.min(distance[i],right,distance[i+W]+1,diag,other);
-    }
-    return (x,y)=>{
-      // Interpolate neighboring distance samples to avoid stepped edges.
-      const u=Math.max(0,Math.min(W-1.01,x/step-.5)),v=Math.max(0,Math.min(H-1.01,y/step-.5));
-      const i=Math.floor(u),j=Math.floor(v),a=u-i,b=v-j,k=j*W+i;
-      const d=(1-b)*(distance[k]*(1-a)+distance[k+1]*a)+b*(distance[k+W]*(1-a)+distance[k+W+1]*a);
-      return 1-smooth(d*step/radius);
-    };
-  }
-  for(const {shapes,name,center,anchor,vector,falloff,travel,neck,delay} of data.cages){
-    const strength=v=>delay==='wind' ? v.StageWind+(v.ParamHairTip??0)*.62 : v[name]??0;
-    const near=proximity(shapes.map(id=>data.paths[id]),falloff);
-    const [px,py]=anchor,[cx,cy]=center,[dx,dy,degrees,scale=0]=vector;
-    const az=degrees*Math.PI/180;
-    field(strength,(x,y)=>{
-      const k=near(x,y);
-      if(k<.002) return null;
-      const u=x-px,v=y-py;
-      const blend=neck ? 1-smooth((y-neck[0])/(neck[1]-neck[0])) :
-        smooth(((x-px)*(cx-px)+(y-py)*(cy-py))/(Math.max(1,Math.hypot(cx-px,cy-py))*travel));
-      const weight=k*blend;
-      if(weight<.002) return null;
-      return [(dx-v*az+(x-cx)*scale)*weight,(dy+u*az+(y-cy)*scale)*weight];
-    },true);
-  }
 }

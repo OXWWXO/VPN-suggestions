@@ -193,183 +193,6 @@ const illustrationRigs = {
   }
 };
 
-/*
- * Animate the original composition on one continuous triangle mesh. Neighboring
- * triangles share vertices, including across the collar, so they cannot reveal
- * a seam. Each movement has a compact influence field in illustration pixels.
- * A coarse field covers the body; finer subdivisions follow the eyes and lips.
- */
-function illustrationMesh(rig,featured) {
-  const W=920,H=1380;
-  const smooth=t=>{ t=Math.max(0,Math.min(1,t));return t*t*(3-2*t); };
-  const radians=Math.PI/180;
-  const axes=(length,dimension)=>{
-    const stops=new Set([0,length]);
-    for(let p=14;p<length;p+=14) stops.add(p);
-    for(const box of [...rig.eyes,rig.mouth].filter(Boolean)){
-      const [x,y,w,h,angle]=box;
-      const a=angle*radians;
-      const extent=(dimension===0 ? w*Math.abs(Math.cos(a))+h*Math.abs(Math.sin(a)) :
-        w*Math.abs(Math.sin(a))+h*Math.abs(Math.cos(a)))*1.8+12;
-      const center=dimension===0?x:y;
-      for(let p=Math.max(3,Math.floor((center-extent)/3)*3);p<Math.min(length,center+extent);p+=3) stops.add(p);
-    }
-    const sorted=[...stops].sort((a,b)=>a-b);
-    return sorted.filter((p,i)=>i===0 || p===length || (p-sorted[i-1]>=2 && length-p>=2));
-  };
-  const xs=axes(W,0),ys=axes(H,1),count=xs.length*ys.length;
-  const neutral=new Float32Array(count*2),uv=new Float32Array(count*2);
-  const indices=new Uint16Array((xs.length-1)*(ys.length-1)*6);
-  let triangle=0;
-  for(let j=0;j<ys.length;j++) for(let i=0;i<xs.length;i++){
-    const n=j*xs.length+i,x=xs[i],y=ys[j];
-    neutral[2*n]=(x-460)/460; neutral[2*n+1]=(690-y)/460;
-    uv[2*n]=x/W; uv[2*n+1]=y/H;
-    if(i+1<xs.length && j+1<ys.length){
-      const s=n+xs.length;
-      indices.set([n,n+1,s,s,n+1,s+1],triangle);
-      triangle+=6;
-    }
-  }
-
-  const fields=[];
-  // Store only vertices each channel actually moves. Featured cages can
-  // overscan an outward-moving border. An inward border stays pinned.
-  function field(strength,vector,overscan=false) {
-    const vertices=[],offsets=[],reverse=[];
-    const from=overscan?0:1;
-    for(let j=from;j<ys.length-from;j++) for(let i=from;i<xs.length-from;i++){
-      const x=xs[i],y=ys[j],delta=vector(x,y);
-      if(!delta) continue;
-      const [dx,dy]=delta;
-      if(Math.abs(dx)+Math.abs(dy)<.008) continue;
-      const edge=smooth(Math.min(x,W-x,y,H-y)/48);
-      if(overscan){
-        const left=smooth(x/122),right=smooth((W-x)/122);
-        const top=smooth(y/115),bottom=smooth((H-y)/115);
-        offsets.push(dx*(dx>0?left:right)/460,-dy*(dy>0?top:bottom)/460);
-        reverse.push(dx*(dx>0?right:left)/460,-dy*(dy>0?bottom:top)/460);
-      }else{
-        if((Math.abs(dx)+Math.abs(dy))*edge<.008) continue;
-        offsets.push(dx*edge/460,-dy*edge/460);
-      }
-      vertices.push(2*(j*xs.length+i));
-    }
-    if(vertices.length) fields.push({strength,vertices:Uint32Array.from(vertices),
-      offsets:Float32Array.from(offsets),reverse:overscan?Float32Array.from(reverse):null});
-  }
-  const get=name=>v=>v[name]??0;
-  const support=(box,x,y,inner=.25)=>{
-    const distance=Math.hypot((x-box[0])/box[2],(y-box[1])/box[3]);
-    return 1-smooth((distance-inner)/(1-inner));
-  };
-  const expand=([x,y,w,h],factor)=>[x,y,w*factor,h*factor];
-  const move=(strength,box,dx,dy,inner)=>field(strength,(x,y)=>{
-    const weight=support(box,x,y,inner);
-    return weight?[dx*weight,dy*weight]:null;
-  });
-  const rotate=(strength,box,pivot,angle,inner)=>field(strength,(x,y)=>{
-    const weight=support(box,x,y,inner);
-    const r=angle*radians,u=x-pivot[0],v=y-pivot[1];
-    return weight?[(-v*r)*weight,(u*r)*weight]:null;
-  });
-
-  const [nx,ny]=rig.neck;
-  const [hx,hy,hw,hh]=rig.head;
-  const [bx,by,bw,bh]=rig.torso;
-  // The shoulder follows the torso; head movement blends to zero at the collar.
-  const bodyReach=[bx,by-bh*.49,bw*1.85,Math.max(bh*1.86,(by-ny)*1.8)];
-  rotate(get('ParamBodyAngleZ'),bodyReach,rig.pelvis,2.9,.49);
-  move(get('ParamPose'),bodyReach,(hx-bx)*.055,-8,.45);
-  const breathReach=expand(rig.torso,1.4);
-  field(get('ParamBreath'),(x,y)=>{
-    const w=support(breathReach,x,y,.4);
-    return w?[(x-bx)*.016*w,-4*w]:null;
-  });
-  // Keep the bangs and jaw together without shifting the whole background.
-  const headReach=[hx,hy-18,hw*1.65,Math.max(hh*1.75,(ny-hy+18)*1.15)];
-  const headWeight=(x,y)=>support(headReach,x,y,.53)*(1-smooth((y-ny+16)/64));
-  field(get('ParamAngleZ'),(x,y)=>{
-    const w=headWeight(x,y)*.066;
-    return w?[-(y-ny)*w,(x-nx)*w]:null;
-  });
-  field(get('ParamAngleX'),(x,y)=>{
-    const w=headWeight(x,y);
-    return w?[9*w,(x-hx)*w*.022]:null;
-  });
-  field(get('ParamAngleY'),(x,y)=>{
-    const w=headWeight(x,y);
-    return w?[(x-hx)*w*.025,8*w]:null;
-  });
-
-  if(rig.arm){
-    const [x,y,w,h,px,py,degrees]=rig.arm;
-    const arm=v=>.64*(v.ParamPose??0)+.58*(v.ParamProp??0);
-    // Overlapping weights carry the bend into the sleeve, rather than sliding
-    // the visible hand over the original arm like a separate sticker.
-    const dx=x-px,dy=y-py;
-    const maxAngle=Math.sign(degrees)*Math.min(Math.abs(degrees),24/Math.max(1,Math.hypot(dx,dy))/radians);
-    const reach=[x,y,Math.max(85,w*2.1),Math.max(79,h*2.1)];
-    rotate(arm,reach,[px,py],maxAngle,.48);
-    rotate(arm,[(x+px)/2,(y+py)/2,w+Math.abs(dx)*.85,h+Math.abs(dy)*.85],
-      [px,py],maxAngle*.26,.32);
-  }
-  if(rig.prop){
-    const [x,y,w,h,dx,dy,degrees]=rig.prop;
-    const prop=v=>.70*(v.ParamProp??0)+.22*(v.ParamPose??0)+.09*(v.ParamHover??0);
-    const reach=[x,y,Math.max(54,w*1.7),Math.max(54,h*1.7)];
-    move(prop,reach,dx,dy,.48);
-    rotate(prop,reach,[x,y],degrees,.5);
-  }
-  for(const [list,channels] of [[rig.hair,['ParamHairTip','ParamHairBack','ParamHairFront']],
-    [rig.fabric,['ParamCloth','ParamRibbon']], [rig.ears,['ParamEar']]]){
-    list.forEach(([x,y,w,h,dx,dy],i)=>
-      move(get(channels[i%channels.length]),[x,y,Math.max(w*1.65,30),Math.max(h*1.65,30)],dx,dy,.28));
-  }
-
-  // Local facial transforms happen in each feature's original tilted coordinates.
-  function faceField(box,strength,vector,ex=1.9,ey=2.35) {
-    const [cx,cy,w,h,a]=box,c=Math.cos(a*radians),s=Math.sin(a*radians);
-    field(strength,(x,y)=>{
-      const dx=x-cx,dy=y-cy,u=c*dx+s*dy,v=c*dy-s*dx;
-      const q=Math.hypot(u/(w*ex),v/Math.max(h*ey,18));
-      const weight=1-smooth((q-.32)/.68);
-      if(!weight) return null;
-      const [du,dv]=vector(u,v,w,h);
-      return [(c*du-s*dv)*weight,(s*du+c*dv)*weight];
-    });
-  }
-  rig.eyes.forEach((eye,i)=>{
-    if(!eye) return;
-    const name=i===0?'ParamEyeLOpen':'ParamEyeROpen';
-    faceField(eye,v=>smooth((1-(v[name]??1))/.84),(_u,v,_w,h)=>[0,-v*.72+h*.13]);
-    faceField(eye,get('ParamEyeBallX'),()=>[2.4,0],1,1.3);
-    faceField(eye,get('ParamEyeBallY'),()=>[0,1.5],1,1.3);
-    const [x,y,w,h,a]=eye;
-    faceField([x,y-h*1.55-6,w,h,a],get('ParamBrow'),()=>[0,-2.8],1.35,1.8);
-  });
-  faceField(rig.mouth,get('ParamMouthOpenY'),(u,v,w,h)=>[u*.1,v*.47+h*.13]);
-  faceField(rig.mouth,get('ParamSmile'),(u,_v,w)=>[u*.13,1.3-5.6*(u/w)**2],1.5,2.1);
-
-  if(featured) gestureCages(featured,field);
-
-  const positions=new Float32Array(neutral.length);
-  function draw(values) {
-    positions.set(neutral);
-    for(const {strength,vertices,offsets,reverse} of fields){
-      const factor=Math.max(-1.25,Math.min(1.25,strength(values)));
-      if(!factor) continue;
-      const vectors=factor<0 && reverse ? reverse : offsets;
-      for(let i=0;i<vertices.length;i++){
-        const n=vertices[i];
-        positions[n]+=vectors[2*i]*factor;
-        positions[n+1]+=vectors[2*i+1]*factor;
-      }
-    }
-  }
-  return {draw,positions,uv,indices};
-}
-
 // Atlas textures are shared by independently rigged character parts.
 // Some models include a stationary scene behind the moving layers.
 async function portraitPuppet(image,character,signal) {
@@ -380,33 +203,22 @@ async function portraitPuppet(image,character,signal) {
     if(!response.ok) throw Error(file+' '+response.status);
     return binary?response.arrayBuffer():response.json();
   }
-  const {FileReferences:files,Interactions:legacyHits}=await get(id+'.model3.json');
-  const rig=illustrationRigs[id];
-  const performance=rig && typeof featurePerformance==='function' ? featurePerformance(id) : null;
-  async function texture(path,sprite=new Image()) {
-    if(!sprite.src) sprite.src=new URL(path,base).href;
-    await sprite.decode();
-    return sprite;
-  }
-  const enhanced=performance ? get('gesture.json').then(async data=>({
-    data,sprites:await Promise.all(data.artwork.map(path=>texture(path)))
-  })).catch(error=>{
-    if(!signal.aborted) console.warn('专属互动资源未加载',error.message);
-    return null;
-  }) : null;
-  const [binary,motions,art,feature]=await Promise.all([
-    rig?null:get(files.Moc,true),
+  const {FileReferences:files,Interactions:hits}=await get(id+'.model3.json');
+  const lighting=typeof featurePerformance==='function'?featurePerformance(id):null;
+  const [binary,motions,art]=await Promise.all([
+    get(files.Moc,true),
     Promise.all(['Tap','Pat','Magic','Encore'].map(group=>get(files.Motions[group][0].File))),
-    rig?Promise.all([texture('../../art/'+id+'.webp',image||undefined)]):Promise.all(files.Textures.map(path=>texture(path))),
-    enhanced
+    Promise.all(files.Textures.concat(lighting && id==="flybit"?["airmail.webp"]:[]).map(async path=>{
+      const sprite=new Image();
+      sprite.src=new URL(path,base).href;
+      await sprite.decode();
+      return sprite;
+    }))
   ]);
   if(signal.aborted) return;
-  const hits=feature?.data.hits||rig||legacyHits;
-  const originalProp=feature?.data.hits.prop.slice(0,2);
-  const model=rig?null:Mochi.loadMoc(binary);
-  const actor=model?new Mochi.ModelInstance(model,{kernels:'js'}):null;
-  const meshes=model?.meshes;
-  const illustration=rig?illustrationMesh(rig,feature?.data):null;
+  const model=Mochi.loadMoc(binary);
+  const actor=new Mochi.ModelInstance(model,{kernels:'js'});
+  const meshes=model.meshes;
   const canvas=document.createElement('canvas');
   canvas.width=920;
   canvas.height=1380;
@@ -433,35 +245,14 @@ async function portraitPuppet(image,character,signal) {
   shader(gl.FRAGMENT_SHADER,`
     precision highp float;
     uniform sampler2D tex;
-    uniform sampler2D repairTex;
-    uniform float repairMix;
     uniform float opacity;
-    uniform vec2 jewelAt;
-    uniform float glint;
     varying vec2 coord;
-    void main(){
-      vec4 color=texture2D(tex,coord);
-      if(repairMix>.001){
-        vec2 local=(coord*vec2(920.0,1380.0)-vec2(0.0,124.0))/vec2(290.0,252.0);
-        if(all(greaterThanEqual(local,vec2(0.0))) && all(lessThanEqual(local,vec2(1.0)))){
-          vec4 sky=texture2D(repairTex,local)*repairMix;
-          color=sky+color*(1.0-sky.a);
-        }
-      }
-      if(glint>.001){
-        vec2 d=(coord-jewelAt)*vec2(920.0,1380.0);
-        color.rgb=mix(color.rgb,vec3(1.0,.93,.78)*color.a,glint*exp(-dot(d,d)/72.0));
-      }
-      gl_FragColor=color*opacity;
-    }`);
+    void main(){gl_FragColor=texture2D(tex,coord)*opacity;}`);
   gl.linkProgram(program);
   if(!gl.getProgramParameter(program,gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program));
   gl.useProgram(program);
   const pos=gl.getAttribLocation(program,'pos'),uv=gl.getAttribLocation(program,'uv');
   const opacity=gl.getUniformLocation(program,'opacity');
-  const glint=gl.getUniformLocation(program,'glint');
-  const repairMix=gl.getUniformLocation(program,'repairMix');
-  if(rig) gl.uniform2f(gl.getUniformLocation(program,'jewelAt'),rig.gem[0]/920,rig.gem[1]/1380);
   gl.enableVertexAttribArray(pos);
   gl.enableVertexAttribArray(uv);
   gl.enable(gl.BLEND);
@@ -476,47 +267,21 @@ async function portraitPuppet(image,character,signal) {
     gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,source);
     return tex;
   };
-  const textures=art.map(upload),extra=feature?.sprites.map(upload)??[];
-  const perform=feature && gesturePass(gl,{pos,uv,opacity,glint},performance,extra[0],upload);
-  if(extra[1]){
-    gl.activeTexture(gl.TEXTURE1);
-    gl.bindTexture(gl.TEXTURE_2D,extra[1]);
-    gl.uniform1i(gl.getUniformLocation(program,'repairTex'),1);
-    gl.activeTexture(gl.TEXTURE0);
-  }
+  const textures=art.map(upload);
+  const perform=lighting && gesturePass(gl,{pos,uv,opacity},lighting,textures[5],upload);
   function buffer(data,type=gl.ARRAY_BUFFER,hint=gl.STATIC_DRAW) {
     const b=gl.createBuffer();
     gl.bindBuffer(type,b);
     gl.bufferData(type,data,hint);
     return b;
   }
-  const batches=meshes?.ids.map((_,i)=>({
+  const batches=meshes.ids.map((_,i)=>({
     uv:buffer(meshes.uvs[i]),position:buffer(actor.drawableVertices[i],gl.ARRAY_BUFFER,gl.DYNAMIC_DRAW),
     index:buffer(meshes.triangles[i],gl.ELEMENT_ARRAY_BUFFER),
     version:actor.drawableVertexVersion[i],i
   })).sort((a,b)=>actor.drawableRenderOrder[a.i]-actor.drawableRenderOrder[b.i]);
-  const originalBatch=illustration && {
-    uv:buffer(illustration.uv),position:buffer(illustration.positions,gl.ARRAY_BUFFER,gl.DYNAMIC_DRAW),
-    index:buffer(illustration.indices,gl.ELEMENT_ARRAY_BUFFER)
-  };
-  function paint(active,frame){
+  function paint(){
     gl.clear(gl.COLOR_BUFFER_BIT);
-    if(originalBatch){
-      illustration.draw(values);
-      gl.bindTexture(gl.TEXTURE_2D,textures[0]);
-      gl.bindBuffer(gl.ARRAY_BUFFER,originalBatch.uv);
-      gl.vertexAttribPointer(uv,2,gl.FLOAT,false,0,0);
-      gl.bindBuffer(gl.ARRAY_BUFFER,originalBatch.position);
-      gl.bufferSubData(gl.ARRAY_BUFFER,0,illustration.positions);
-      gl.vertexAttribPointer(pos,2,gl.FLOAT,false,0,0);
-      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,originalBatch.index);
-      gl.uniform1f(opacity,1);
-      if(extra[1]) gl.uniform1f(repairMix,gestureSeparation(frame));
-      gl.uniform1f(glint,active ? .36*Math.max(0,values.ParamGleam??0) : 0);
-      gl.drawElements(gl.TRIANGLES,illustration.indices.length,gl.UNSIGNED_SHORT,0);
-      if(extra[1]) gl.uniform1f(repairMix,0);
-      return;
-    }
     for(const batch of batches){
       const i=batch.i;
       if(!actor.drawableVisible[i] || actor.drawableOpacity[i]===0) continue;
@@ -566,12 +331,13 @@ async function portraitPuppet(image,character,signal) {
   const jewel=joint(93,3.4),glance=joint(128,20),lookUp=joint(128,20);
   const seed=Number(character.num),rate=.94+seed%7*.047;
   const values={};
-  const relic=meshes?.ids.indexOf('Relic0')??-1;
-  const fan=meshes?.ids.indexOf('Fan')??-1;
+  const focus=({niva:'StarChart',sntp:'Dove',u1s1:'Diamond',yuzhou:'Planet',chuixue:'Lamp',liangxin:'Bottle',flowercloud:'Bloom',nexitally:'Milkshake'})[id];
+  const relic=focus ? meshes.ids.indexOf(focus) : -1;
+  const fan=meshes.ids.indexOf('Fan');
   // Critically damped follow-through for gaze, eyelids and the neck.
   const lean=joint(54,13),incline=joint(88,15),nod=joint(105,16),ear=joint(175,7);
   const thread=joint(61,5.2),hem=joint(28,5.8),secondEar=joint(136,8);
-  const hasFan=model?.parameters.ids.includes('ParamFan');
+  const hasFan=model.parameters.ids.includes('ParamFan');
   const token={};
   let last=0,clock=0,blinkAt=1.45+seed*.126,previous=0,attention=0;
   function draw(time,age,kind,tx,ty){
@@ -588,7 +354,7 @@ async function portraitPuppet(image,character,signal) {
       token[k]=k==='ParamMagic'?raw:(token[k]??raw)+(raw-(token[k]??raw))*(1-Math.exp(-a*dt));
       values[k]=token[k];
     }
-    const pose=values.ParamPose;
+    const pose=values.ParamPose||0;
     const impulse=Math.max(-1,Math.min(1,(pose-previous)/dt*.32));
     previous=pose;
     const breeze=.44*Math.sin(t*1.42)+.26*Math.sin(t*2.29+seed)+.13*Math.sin(t*.58);
@@ -606,6 +372,10 @@ async function portraitPuppet(image,character,signal) {
     values.ParamRibbon=ribbon(values.ParamCloth+.28*Math.sin(t*2.96),dt);
     values.ParamPendant=jewel(.25*Math.sin(t*2.51)+.13*Math.sin(t*3.64)+.49*impulse,dt);
     values.ParamHover=.57*Math.sin(t*1.89)+.13*Math.sin(t*3.04);
+    if(!hasFan){
+      values.ParamBelt=hem(.31*gust-.42*values.ParamBodyAngleZ,dt);
+      values.ParamBeat=(values.ParamBeat||0)+.12*Math.sin(t*5.5);
+    }
     if(hasFan){
       values.ParamEarR=secondEar(values.ParamEarR+.09*Math.sin(t*2.45+.7),dt);
       values.ParamFan+=.105*Math.sin(t*1.78)+.075*Math.cos(t*2.51);
@@ -622,10 +392,8 @@ async function portraitPuppet(image,character,signal) {
     for(const key of ['ParamEyeLOpen','ParamEyeROpen']) values[key]*=1-blink;
     values.ParamGleam=Math.max(values.ParamGleam,.16+.14*Math.sin(t*3.4));
     values.ParamFlash=Math.max(values.ParamFlash,.12+.48*(.5+.5*Math.cos(t*2.4))**6);
-    if(actor){
-      model.parameters.ids.forEach((name,i)=>actor.setParameter(i,values[name]??0));
-      actor.evaluate();
-    }
+    model.parameters.ids.forEach((name,i)=>actor.setParameter(i,values[name]??0));
+    actor.evaluate();
     if(fan>=0 && hits.prop){
       // Map the moving fan mesh back to the 920 × 1380 portrait.
       const v=actor.drawableVertices[fan];
@@ -643,15 +411,10 @@ async function portraitPuppet(image,character,signal) {
       hits.prop[0]=460+230*(v[0]+v.at(-2));
       hits.prop[1]=690-230*(v[1]+v.at(-1));
     }
-    const frame=feature && performance.read(values,age,kind,dt,clock);
-    if(frame && id==='niva'){
-      hits.prop[0]=originalProp[0]+frame.objectX;
-      hits.prop[1]=originalProp[1]+frame.objectY;
-    }
-    paint(active,frame);
-    if(perform) perform(frame);
+    paint();
+    if(perform) perform(lighting.read(age,kind,dt,clock));
   }
-  return {canvas,draw,dispose,hits,featured:!!feature};
+  return {canvas,draw,dispose,hits,featured:!!lighting};
 }
 
 
