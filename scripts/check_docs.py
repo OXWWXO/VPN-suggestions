@@ -67,10 +67,14 @@ def check_characters(source, allowed, held, catalog, errors):
             errors.append(f'{slug}: only paused services must have a reason')
         if slug in catalog and c.get('provider') != catalog[slug].get('name'):
             errors.append(f'{slug}: character and catalog provider names differ')
-        for folder in (ROOT / 'tools/art', ROOT / 'tools/art/thumb'):
+        for folder in (ROOT / 'tools/art', ROOT / 'tools/art/thumb',
+                       ROOT / 'tools/art/ink', ROOT / 'tools/art/ink/thumb'):
             path = folder / f'{slug}.webp'
             if not path.is_file() or path.read_bytes()[8:12] != b'WEBP':
                 errors.append(f'{path.relative_to(ROOT)}: missing or invalid portrait')
+    for name in ('mountains.webp', 'brush.woff', 'OFL.txt', 'theme.css'):
+        if not (ROOT / 'tools/art/ink' / name).is_file():
+            errors.append(f'Missing ink theme asset: {name}')
     # The two interactive views use the same model player and separate controls.
     if source.count('class="motionSwitch"') != 2 or source.count('class="talk"') != 2:
         errors.append('compare.html: missing portrait controls')
