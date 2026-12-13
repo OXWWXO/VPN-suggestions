@@ -1,0 +1,35 @@
+{
+  "Version": 3,
+  "FileReferences": {
+    "Physics": "sway.physics3.json",
+    "Moc": "chuixue.moc3",
+    "Textures": [
+      "../../art/chuixue.webp",
+      "silk.png"
+    ],
+    "Motions": {
+      "Idle": [
+        {
+          "File": "idle.motion3.json"
+        }
+      ],
+      "Tap": [
+        {
+          "File": "tap.motion3.json",
+          "FadeInTime": 0.1,
+          "FadeOutTime": 0.25
+        }
+      ]
+    }
+  },
+  "Groups": [
+    {
+      "Target": "Parameter",
+      "Name": "EyeBlink",
+      "Ids": [
+        "ParamEyeLOpen",
+        "ParamEyeROpen"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "Version": 3,
+  "FileReferences": {
+    "Physics": "sway.physics3.json",
+    "Moc": "u1s1.moc3",
+    "Textures": [
+      "../../art/u1s1.webp",
+      "silk.png"
+    ],
+    "Motions": {
+      "Idle": [
+        {
+          "File": "idle.motion3.json"
+        }
+      ],
+      "Tap": [
+        {
+          "File": "tap.motion3.json",
+          "FadeInTime": 0.1,
+          "FadeOutTime": 0.25
+        }
+      ]
+    }
+  },
+  "Groups": [
+    {
+      "Target": "Parameter",
+      "Name": "EyeBlink",
+      "Ids": [
+        "ParamEyeLOpen",
+        "ParamEyeROpen"
+      ]
+    }
+  ]
+}

@@ -85,138 +85,171 @@ const companionRigs = {
   }
 };
 
-function portraitPuppet(image, rig, accent) {
-  const canvas = document.createElement('canvas');
+// Render the exported Cubism meshes. The camera and canvas never move.
+// Every model has one opaque painting and one atlas with transparent parts.
+async function portraitPuppet(image,character,signal) {
+  const id=character.id;
+  const base=new URL('models/'+id+'/',document.baseURI);
+  async function get(file,binary=false) {
+    const response=await fetch(new URL(file,base),{signal});
+    if(!response.ok) throw Error(file+' '+response.status);
+    return binary?response.arrayBuffer():response.json();
+  }
+  const {FileReferences:files}=await get(id+'.model3.json');
+  const silk=new Image();
+  silk.src=new URL(files.Textures[1],base).href;
+  const [binary,motion]=await Promise.all([
+    get(files.Moc,true),get(files.Motions.Tap[0].File),silk.decode()
+  ]);
+  if(signal.aborted) return;
+  const model=Mochi.loadMoc(binary);
+  const actor=new Mochi.ModelInstance(model,{kernels:'js'});
+  const meshes=model.meshes;
+  const canvas=document.createElement('canvas');
   canvas.width=920;
   canvas.height=1380;
   canvas.setAttribute('aria-hidden','true');
-  const ctx=canvas.getContext('2d');
-  if (!ctx) return null;
-  const {neck:[nx,ny],lock:[ax,ay,bx,by],gem,eyes,lips,skin,ink}=rig;
-  const rad=Math.PI/180;
-  const clamp=v=>Math.max(0,Math.min(1,v));
-  function stroke(path,width,color) {
-    ctx.lineWidth=width;
-    ctx.strokeStyle=color;
-    ctx.stroke(path);
+  canvas.dataset.model=id;
+  const gl=canvas.getContext('webgl',{alpha:false,antialias:false,depth:false,stencil:false});
+  if(!gl) throw Error('WebGL unavailable');
+  const program=gl.createProgram();
+  function shader(type,source) {
+    const s=gl.createShader(type);
+    gl.shaderSource(s,source);
+    gl.compileShader(s);
+    if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(s));
+    gl.attachShader(program,s);
+    gl.deleteShader(s);
   }
-  function gradient(y0,y1,a,b,c) {
-    const g=ctx.createLinearGradient(0,y0,0,y1);
-    g.addColorStop(0,a);
-    g.addColorStop(.54,b);
-    g.addColorStop(1,c);
-    return g;
+  shader(gl.VERTEX_SHADER,`
+    attribute vec2 pos,uv;
+    varying vec2 coord;
+    void main() {
+      gl_Position=vec4(pos.x,pos.y/1.5,0.0,1.0);
+      coord=uv;
+    }`);
+  shader(gl.FRAGMENT_SHADER,`
+    precision highp float;
+    uniform sampler2D tex;
+    uniform float opacity;
+    varying vec2 coord;
+    void main(){gl_FragColor=texture2D(tex,coord)*opacity;}`);
+  gl.linkProgram(program);
+  if(!gl.getProgramParameter(program,gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program));
+  gl.useProgram(program);
+  const pos=gl.getAttribLocation(program,'pos'),uv=gl.getAttribLocation(program,'uv');
+  const opacity=gl.getUniformLocation(program,'opacity');
+  gl.enableVertexAttribArray(pos);
+  gl.enableVertexAttribArray(uv);
+  gl.enable(gl.BLEND);
+  gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);
+  const textures=[image,silk].map(source=>{
+    const tex=gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D,tex);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,source);
+    return tex;
+  });
+  function buffer(data,type=gl.ARRAY_BUFFER,hint=gl.STATIC_DRAW) {
+    const b=gl.createBuffer();
+    gl.bindBuffer(type,b);
+    gl.bufferData(type,data,hint);
+    return b;
   }
-  function eye(part,side,blink,gazeX,gazeY) {
-    if (!part) return; // Flybit is already winking.
-    const [x,y,w,h,roll]=part;
-    ctx.save();
-    ctx.translate(x,y);
-    ctx.rotate(roll*rad);
-    ctx.scale(side,1);
-    const r=w*.5;
-    // The iris stays under the painted lashes. Only move the interior.
-    ctx.save();
-    ctx.beginPath();
-    ctx.ellipse(0,0,w*.31,h*.34,0,0,Math.PI*2);
-    ctx.clip();
-    ctx.translate(side*gazeX*2.6,gazeY*1.35);
-    ctx.scale(side,1);
-    ctx.rotate(-roll*rad);
-    ctx.drawImage(image,x-w,y-w,2*w,2*w,-w,-w,2*w,2*w);
-    ctx.restore();
-    if (blink>.015) {
-      // Upper lid rolls down to meet the lower lash. Use a custom palette
-      // per face so a blink doesn't turn into a bright patch in shadow.
-      const lid=-h*.58+blink*(h*.96);
-      const wing=-h*.24+blink*h*.30;
-      const cover=new Path2D();
-      cover.moveTo(-r-2,0);
-      cover.quadraticCurveTo(-r*.35,-h*1.35-5,r+7,-h*.72-3);
-      cover.lineTo(r+5,wing+2);
-      cover.quadraticCurveTo(0,lid*2+2,-r-2,0);
-      ctx.globalAlpha=clamp(blink*4);
-      ctx.fillStyle=gradient(-h-5,h*.68,skin+'40',skin,skin);
-      ctx.fill(cover);
-      // At full closure cover the last sliver of the original sclera.
-      if (blink>.62) {
-        ctx.globalAlpha=clamp((blink-.62)/.29);
-        ctx.fillStyle=gradient(-h,h*.8,skin+'42',skin,skin+'22');
-        ctx.beginPath();
-        ctx.ellipse(0,0,r+1,h*.78,0,0,Math.PI*2);
-        ctx.fill();
+  const batches=meshes.ids.map((_,i)=>({
+    uv:buffer(meshes.uvs[i]),position:buffer(actor.drawableVertices[i],gl.ARRAY_BUFFER,gl.DYNAMIC_DRAW),
+    index:buffer(meshes.triangles[i],gl.ELEMENT_ARRAY_BUFFER),
+    version:actor.drawableVertexVersion[i],i
+  })).sort((a,b)=>actor.drawableRenderOrder[a.i]-actor.drawableRenderOrder[b.i]);
+  function paint(){
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    for(const batch of batches){
+      const i=batch.i;
+      if(!actor.drawableVisible[i] || actor.drawableOpacity[i]===0) continue;
+      gl.bindTexture(gl.TEXTURE_2D,textures[meshes.texture[i]]);
+      gl.bindBuffer(gl.ARRAY_BUFFER,batch.uv);
+      gl.vertexAttribPointer(uv,2,gl.FLOAT,false,0,0);
+      gl.bindBuffer(gl.ARRAY_BUFFER,batch.position);
+      if(batch.version!==actor.drawableVertexVersion[i]){
+        gl.bufferSubData(gl.ARRAY_BUFFER,0,actor.drawableVertices[i]);
+        batch.version=actor.drawableVertexVersion[i];
       }
-      ctx.globalAlpha=clamp(blink*5);
-      const lash=new Path2D();
-      lash.moveTo(-r,0);
-      lash.quadraticCurveTo(0,lid*2,r+6,wing-3);
-      lash.quadraticCurveTo(r*.57,wing+4,r*.48,lid+2);
-      lash.quadraticCurveTo(-r*.3,lid+3,-r,0);
-      ctx.fillStyle=ink;
-      ctx.fill(lash);
-      stroke(lash,1.2,ink);
-      for (let i=0;i<3;i++) {
-        const flick=new Path2D();
-        const start=r-3-i*4;
-        flick.moveTo(start,wing+i*1.5);
-        flick.lineTo(start+6-i,wing+i*1.5+(blink>.7?4:-5));
-        stroke(flick,1.4,ink);
+      gl.vertexAttribPointer(pos,2,gl.FLOAT,false,0,0);
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,batch.index);
+      gl.uniform1f(opacity,actor.drawableOpacity[i]);
+      gl.drawElements(gl.TRIANGLES,meshes.triangles[i].length,gl.UNSIGNED_SHORT,0);
+    }
+  }
+  function dispose(){
+    canvas.remove();
+    gl.getExtension('WEBGL_lose_context')?.loseContext();
+  }
+  // Linear segments in each character's authored tap.motion3.json.
+  function sample(curve,t){
+    const a=curve.Segments;
+    for(let i=2;i<a.length;i+=3){
+      if(t<=a[i+1]){
+        const f=(t-a[i-2])/(a[i+1]-a[i-2]);
+        return a[i-1]+f*(a[i+2]-a[i-1]);
       }
     }
-    ctx.restore();
+    return a.at(-1);
   }
-  function glint(x,y,size) {
-    ctx.save();
-    ctx.translate(x,y);
-    ctx.scale(size,size);
-    const glow=ctx.createRadialGradient(0,0,0,0,0,1);
-    glow.addColorStop(0,'#fff');
-    glow.addColorStop(.29,accent+'b0');
-    glow.addColorStop(1,accent+'00');
-    ctx.fillStyle=glow;
-    ctx.fillRect(-1,-1,2,2);
-    ctx.fillStyle='#fff9da';
-    ctx.fill(new Path2D('M0 -1Q.04 -.05 .72 0Q.04 .04 0 1Q-.04 .04 -.72 0Q-.04 -.05 0 -1'));
-    ctx.restore();
-  }
-  // Ease pointer and camera movement, including mid-reaction changes.
-  function spring(stiffness,damping) {
-    let pos=0,v=0;
+  // Damped oscillators with separate masses for the tips, silk and jewelry.
+  // Fixed substeps keep the motion stable on low-refresh displays.
+  function joint(stiffness,drag){
+    let x=0,v=0;
     return (target,dt)=>{
-      v+=(target-pos)*stiffness*dt;
-      v*=Math.exp(-damping*dt);
-      pos+=v*dt;
-      return pos;
+      const steps=Math.ceil(dt*120),h=dt/steps;
+      for(let i=0;i<steps;i++){
+        v+=((target-x)*stiffness-drag*v)*h;
+        x+=v*h;
+      }
+      return x;
     };
   }
-  const look=spring(215,22),raise=spring(215,22);
-  let last=0,blinkAt=1.2+ny%10/8,clock=0;
-  function draw(time,age,kind,tx,ty) {
-    const dt=Math.min(.05,(time-last)/1000);
+  const fore=joint(36,5),tips=joint(25,4.2),cape=joint(21,4.7),ribbon=joint(32,4.3);
+  const jewel=joint(93,3.4),glance=joint(128,20),lookUp=joint(128,20);
+  const seed=Number(character.num),rate=.94+seed%7*.047;
+  const values={};
+  let last=0,clock=0,blinkAt=1.2+seed*.13,previous=0;
+  function draw(time,age,kind,tx,ty){
+    const dt=Math.min(.064,(time-last)/1000);
     last=time;
     clock+=dt;
-    const t=clock;
-    const beat=age<1.35 ? Math.sin(Math.PI*age/1.35)**2 : 0;
-    const gx=look(tx,dt),gy=raise(ty,dt);
-    if(t>blinkAt+.32) blinkAt=t+2.5+Math.random()*3.2;
-    const close=u=>clamp(Math.min(u*10,(.28-u)*7));
-    const blink=Math.max(close(t-blinkAt),close(age),kind===1?close(age-.12):0);
-    ctx.drawImage(image,0,0);
-    ctx.save();
-    eyes.forEach((p,i)=>eye(p,i?1:-1,blink,gx,gy));
-    ctx.globalCompositeOperation='lighter';
-    const shine=Math.pow(.5+.5*Math.cos(2.7*t),5);
-    ctx.globalAlpha=.72;
-    glint(...gem,6+shine*16+(kind===2?beat*36:0));
-    if(beat>0) {
-      // Reflected light travels down the original hair or fabric on touch.
-      ctx.globalAlpha=beat*.52;
-      const u=age/1.35;
-      glint(ax+(bx-ax)*u,ay+(by-ay)*u,24);
+    const t=clock*rate;
+    const local=age*[1,.88,1.1,1.33][kind];
+    for(const curve of motion.Curves) values[curve.Id]=sample(curve,local);
+    const pose=values.ParamPose;
+    const impulse=Math.max(-1,Math.min(1,(pose-previous)/Math.max(dt,.001)*.24));
+    previous=pose;
+    const wind=.45*Math.sin(t*1.65)+.21*Math.sin(t*2.63+seed)+.11*Math.sin(t*.78);
+    const gust=wind+impulse*.69+tx*.15;
+    values.ParamBreath=.48-.41*Math.cos(t*1.63)+pose*.15;
+    values.ParamHairBack=wind+.24*pose;
+    values.ParamHairFront=fore(gust,dt);
+    values.ParamHairTip=tips(values.ParamHairFront+.16*Math.cos(t*3),dt);
+    values.ParamCloth=cape(.86*gust+.13*Math.sin(t*1.14),dt);
+    values.ParamRibbon=ribbon(values.ParamCloth+.22*Math.sin(t*2.96),dt);
+    values.ParamPendant=jewel(.21*Math.sin(t*2.4)+.1*Math.sin(t*3.6)+.56*impulse,dt);
+    values.ParamEyeBallX=glance(tx,dt);
+    values.ParamEyeBallY=lookUp(ty,dt);
+    if(clock>blinkAt+.24) blinkAt=clock+2.6+Math.random()*3.4;
+    const blink=Math.max(0,Math.min(1,(clock-blinkAt)*11,(blinkAt+.23-clock)*9));
+    for(const key of ['ParamEyeLOpen','ParamEyeROpen']){
+      if(kind===1 && pose>.05) values[key]=Math.min(values[key]??1,1-pose);
+      values[key]=(values[key]??1)*(1-blink);
     }
-    ctx.restore();
+    if(kind===1) values.ParamBlush=Math.max(values.ParamBlush,pose);
+    values.ParamFlash=Math.max(values.ParamFlash,.14+.54*(.5+.5*Math.cos(t*2.4))**6);
+    model.parameters.ids.forEach((name,i)=>actor.setParameter(i,values[name]??0));
+    actor.evaluate();
+    paint();
   }
-  return {canvas,draw};
+  return {canvas,draw,dispose};
 }
 
 // Only the frontmost, on-screen portrait runs. Releasing a hidden puppet
@@ -233,11 +266,13 @@ function attachCompanions() {
     const dialog=node.closest('dialog');
     const toggle=parent.querySelector('.motionSwitch');
     const balloon=parent.querySelector('.talk');
-    let c,rig,img,puppet,request,current=0,onscreen=false,timer;
+    let pending,c,rig,img,puppet,request,current=0,onscreen=false,timer;
     let tx=0,ty=0,lastTap=-Infinity,kind=0,reply=false,fx;
     function stop() {
       cancelAnimationFrame(request);
-      if(puppet) puppet.canvas.remove();
+      pending?.abort();
+      pending=null;
+      puppet?.dispose();
       puppet=null;
       current=0;
       request=0;
@@ -247,6 +282,13 @@ function attachCompanions() {
       if(now-current<1000/36) return;
       current=now;
       puppet.draw(now,(now-lastTap)/1000,kind,tx,ty);
+    }
+    function unavailable() {
+      stop();
+      toggle.setAttribute('aria-pressed','false');
+      toggle.querySelector('span').textContent='静止';
+      toggle.title=location.protocol==='file:'?'请在线打开动态立绘':'重新加载动态立绘';
+      toggle.setAttribute('aria-label',toggle.title);
     }
     function refresh() {
       toggle.setAttribute('aria-pressed',String(enabled));
@@ -260,11 +302,25 @@ function attachCompanions() {
         if(!active) clearReply();
         return;
       }
-      if(!request && rig && img.naturalWidth===920) {
-        puppet=portraitPuppet(img,rig,c.color);
-        if(!puppet) return;
-        node.append(puppet.canvas);
-        animate(performance.now());
+      if(location.protocol==='file:') return unavailable();
+      if(!pending && !request && rig && img.naturalWidth===920) {
+        const controller=pending=new AbortController();
+        const signal=controller.signal;
+        portraitPuppet(img,c,signal).then(actor=>{
+          if(signal.aborted || !actor) return;
+          puppet=actor;
+          puppet.canvas.addEventListener('webglcontextlost',()=>{
+            if(puppet===actor) unavailable();
+          },{once:true});
+          if(reply) lastTap=performance.now();
+          node.append(puppet.canvas);
+          animate(performance.now());
+        }).catch(error=>{
+          if(!signal.aborted) {
+            unavailable();
+            console.warn('静态立绘',error.message);
+          }
+        });
       }
     }
     function clearReply() {
@@ -288,7 +344,7 @@ function attachCompanions() {
       image.addEventListener('load',refresh,{once:true});
       refresh();
     }
-    toggle.onclick=()=>{enabled=!enabled; sync()};
+    toggle.onclick=()=>{enabled=toggle.getAttribute('aria-pressed')!=='true'; sync()};
     function effect(x,y) {
       fx?.remove();
       fx=document.createElement('div');

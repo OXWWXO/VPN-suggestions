@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0a1030">
 <meta name="description" content="按实际预算、用量和付款周期比较套餐。16 位原创角色，9 家可选服务，79 种历史付款方案。">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>套餐比价台 · 机场选购指南</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2223%22%20fill%3D%22%23111d45%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2234%22%20stroke%3D%22%23efbc66%22%20stroke-width%3D%224%22%20fill%3D%22none%22%2F%3E%3Cpath%20fill%3D%22%23ffe8a2%22%20d%3D%22M50%201%2058%2036%2075%2024%2064%2042%2099%2050%2064%2058%2075%2076%2058%2064%2050%2099%2042%2064%2025%2076%2036%2058%201%2050%2036%2042%2025%2024%2042%2036Z%22%2F%3E%3Cpath%20fill%3D%22%234c86f9%22%20d%3D%22M50%2030%2064%2050%2050%2070%2036%2050Z%22%2F%3E%3C%2Fsvg%3E">
 <style>
@@ -375,7 +375,7 @@ dialog::backdrop{background:#03051ace;backdrop-filter:blur(14px)}
 @media(prefers-reduced-motion:no-preference){
  .sparkles i{animation:drift 7s ease-in-out infinite;animation-delay:var(--delay)}
  .brand .icon{animation:glint 6s ease-in-out infinite}
- .stageArt img,.viewerArt img,.signature.in,.card{animation:reveal .4s ease-out both}
+ .signature.in,.card{animation:reveal .4s ease-out both}
  .card{animation-delay:var(--delay);animation-fill-mode:backwards}
  dialog[open]{animation:reveal .2s ease-out}
  @keyframes drift{0%,100%{opacity:0;transform:translateY(20px) scale(.45)}45%{opacity:1;transform:translateY(-16px) scale(1)}85%{opacity:0;transform:translateY(-60px) scale(.6)}}
@@ -634,7 +634,8 @@ dialog::backdrop{background:#03051ace;backdrop-filter:blur(14px)}
  <h3>怎样看其他档位？</h3>
  <p>每家先列排序最靠前的一档。展开报价后选「只看这家」，就能看符合条件的其他方案。左侧或上方的角色切换只换立绘，不改变筛选。</p>
  <h3>和领航员互动</h3>
- <p>点一下立绘、摸摸头、轻触发光的饰品，或快速点两下。按空格或回车也能对话。点「动态」暂停动作，左右滑动换人，点右上角放大图标查看全身。</p>
+ <p>点立绘看招牌动作。试试绫音的折扇、弥悠的兔耳，或凌彻的护目镜。摸头、轻触发光饰品、快速连点有不同的文字回应。也可聚焦立绘后按空格或回车。</p>
+ <p>点「动态」暂停动作，左右滑动换人，点右上角放大图标查看全身。动态立绘需要 WebGL，静态模式保留文字互动。</p>
  <h3>资料与角色</h3>
  <p>按 2026 年 12 月 12 日整理的历史记录估算，入口沿用 12 月 8 日核查结果。价格和可用性请在下单前核对。预算与用量仅在浏览器中计算。</p>
  <p>角色为本指南原创，形象与设定不代表服务评价。暂停推荐的七家仅在图鉴保留记录。</p>
@@ -716,6 +717,7 @@ dialog::backdrop{background:#03051ace;backdrop-filter:blur(14px)}
   }
 }
 </script>
+<script src="engine/mochi.js"></script>
 <script src="companion.js"></script>
 <script>
 'use strict';
