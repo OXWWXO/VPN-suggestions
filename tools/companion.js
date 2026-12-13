@@ -204,10 +204,12 @@ async function portraitPuppet(image,character,signal) {
     return binary?response.arrayBuffer():response.json();
   }
   const {FileReferences:files,Interactions:hits}=await get(id+'.model3.json');
+  const scenes=hits.Scenes;
+  const groups=scenes?.map(s=>s.group) || ['Tap','Pat','Magic','Encore'];
   const lighting=typeof featurePerformance==='function'?featurePerformance(id):null;
   const [binary,motions,art]=await Promise.all([
     get(files.Moc,true),
-    Promise.all(['Tap','Pat','Magic','Encore'].map(group=>get(files.Motions[group][0].File))),
+    Promise.all(groups.map(group=>get(files.Motions[group][0].File))),
     Promise.all(files.Textures.concat(lighting && id==="flybit"?["airmail.webp"]:[]).map(async path=>{
       const sprite=new Image();
       sprite.src=new URL(path,base).href;
@@ -220,8 +222,9 @@ async function portraitPuppet(image,character,signal) {
   const actor=new Mochi.ModelInstance(model,{kernels:'js'});
   const meshes=model.meshes;
   const canvas=document.createElement('canvas');
-  canvas.width=920;
-  canvas.height=1380;
+  const detail=scenes && window.devicePixelRatio>1 ? 1.5 : 1;
+  canvas.width=920*detail;
+  canvas.height=1380*detail;
   canvas.setAttribute('aria-hidden','true');
   canvas.dataset.model=id;
   const gl=canvas.getContext('webgl',{alpha:true,antialias:false,depth:false,stencil:false});
@@ -338,6 +341,7 @@ async function portraitPuppet(image,character,signal) {
   const lean=joint(54,13),incline=joint(88,15),nod=joint(105,16),ear=joint(175,7);
   const thread=joint(61,5.2),hem=joint(28,5.8),secondEar=joint(136,8);
   const hasFan=model.parameters.ids.includes('ParamFan');
+  const locks=hasFan?[joint(52,7),joint(42,6),joint(34,6),joint(25,5)]:null;
   const token={};
   let last=0,clock=0,blinkAt=1.45+seed*.126,previous=0,attention=0;
   function draw(time,age,kind,tx,ty){
@@ -345,12 +349,12 @@ async function portraitPuppet(image,character,signal) {
     last=time;
     clock+=dt;
     const t=clock*rate;
-    const sequence=motions[kind];
+    const sequence=motions[kind]||motions[0];
     const active=age<sequence.Meta.Duration;
     for(const curve of sequence.Curves){
       const k=curve.Id;
       const raw=sample(curve,Math.max(0,age));
-      const a=k.endsWith('Open')?42:k==='ParamPose'?15:23;
+      const a=k.endsWith('Open') ? 42 : k==='ParamPose' ? 15 : scenes ? 16 : 23;
       token[k]=k==='ParamMagic'?raw:(token[k]??raw)+(raw-(token[k]??raw))*(1-Math.exp(-a*dt));
       values[k]=token[k];
     }
@@ -358,7 +362,7 @@ async function portraitPuppet(image,character,signal) {
     const impulse=Math.max(-1,Math.min(1,(pose-previous)/dt*.32));
     previous=pose;
     const breeze=.44*Math.sin(t*1.42)+.26*Math.sin(t*2.29+seed)+.13*Math.sin(t*.58);
-    const gust=breeze+impulse*.7+tx*.12;
+    const gust=breeze+impulse*.7+tx*.12+(values.ParamWind||0)*.63;
     values.ParamBreath=.48-.4*Math.cos(t*1.69)+pose*.095;
     values.ParamBodyAngleZ=lean(.135*Math.sin(t*1.02)+tx*.20+values.ParamBodyAngleZ,dt);
     values.ParamAngleX=incline(.14*Math.sin(t*.93)+tx*.64+values.ParamAngleX,dt);
@@ -377,15 +381,29 @@ async function portraitPuppet(image,character,signal) {
       values.ParamBeat=(values.ParamBeat||0)+.12*Math.sin(t*5.5);
     }
     if(hasFan){
+      if(scenes){
+        locks.forEach((joint,i)=>{
+          const k='ParamWind'+i;
+          const follower=i ? values['ParamWind'+(i-1)] : gust-.4*values.ParamAngleZ;
+          values[k]=joint(.78*follower+.18*Math.sin(2.17*t-i*.9),dt);
+        });
+        for(let i=0;i<3;i++) values['ParamBreeze'+i]=(clock/(7.2+1.6*i)+.34*i)%1;
+        values.ParamPose+=.047*Math.sin(t*1.23-.8);
+        values.ParamReach+=.055*Math.sin(t*1.49);
+        values.ParamPinTurn+=.065*Math.sin(t*1.8);
+        values.ParamNarrow+=.18*(.5+.5*Math.cos(t*.86));
+        values.ParamPendant+=.24*values.ParamPinTurn;
+      }
       values.ParamEarR=secondEar(values.ParamEarR+.09*Math.sin(t*2.45+.7),dt);
       values.ParamFan+=.105*Math.sin(t*1.78)+.075*Math.cos(t*2.51);
-      values.ParamThread=thread(-.38*pose-.27*values.ParamProp+.49*impulse+.16*breeze,dt);
+      values.ParamThread=thread(-.38*pose-.27*values.ParamProp+.49*impulse+.67*(values.ParamShake||0)+.16*breeze,dt);
       values.ParamBelt=hem(.24*gust-.42*values.ParamBodyAngleZ,dt);
     }
     if(!active && clock>attention) attention=clock+2.4+Math.random()*3;
-    const dart=attention-clock<.62 ? .29*Math.sin(seed+Math.round(attention)) : 0;
-    values.ParamEyeBallX=glance(tx*.93+values.ParamEyeBallX+dart,dt);
-    values.ParamEyeBallY=lookUp(ty*.95+values.ParamEyeBallY,dt);
+    const dart=(!scenes||!active) && attention-clock<.62 ? .29*Math.sin(seed+Math.round(attention)) : 0;
+    const tracking=scenes && active ? .24 : 1;
+    values.ParamEyeBallX=glance(tx*.93*tracking+values.ParamEyeBallX+dart,dt);
+    values.ParamEyeBallY=lookUp(ty*.95*tracking+values.ParamEyeBallY,dt);
     if(active) blinkAt=clock+1.6+seed%4*.3;
     if(clock>blinkAt+.26) blinkAt=clock+2.2+Math.random()*3.2;
     const blink=Math.max(0,Math.min(1,(clock-blinkAt)*11,(blinkAt+.24-clock)*8));
@@ -434,7 +452,57 @@ function attachCompanions() {
     const balloon=parent.querySelector('.talk');
     let pending,c,rig,img,puppet,request,current=0,onscreen=false,timer;
     let tx=0,ty=0,lastTap=-Infinity,kind=0,reply=false,fx;
+    let picker;
+    function closePicker(focus=false){
+      if(!picker)return;
+      picker.panel.hidden=true;
+      picker.button.setAttribute('aria-expanded','false');
+      if(focus)picker.button.focus({preventScroll:true});
+    }
+    function addPicker(scenes){
+      if(!dialog || !scenes?.length)return;
+      const button=document.createElement('button'),panel=document.createElement('div');
+      picker={button,panel};
+      button.className='fanSelect';
+      button.type='button';
+      button.setAttribute('aria-controls','fanScenes');
+      button.textContent='✦  动作 · '+scenes.length;
+      panel.id='fanScenes';
+      panel.setAttribute('role','group');
+      panel.setAttribute('aria-label','绫音的互动动作');
+      const title=document.createElement('strong');
+      title.textContent='绯樱狐使 · 绫音';
+      const dismiss=document.createElement('button');
+      dismiss.setAttribute('aria-label','收起动作');
+      dismiss.textContent='×';
+      dismiss.onclick=()=>closePicker(true);
+      panel.append(title,dismiss);
+      for(const [i,scene] of scenes.entries()){
+        const option=document.createElement('button');
+        option.type='button';
+        option.textContent=scene.title;
+        option.dataset.scene=scene.group;
+        option.onclick=()=>{closePicker(true);play(i)};
+        panel.append(option);
+      }
+      closePicker();
+      button.onclick=()=>{
+        if(!panel.hidden)return closePicker();
+        clearReply();
+        panel.hidden=false;
+        button.setAttribute('aria-expanded','true');
+        panel.querySelector('[data-scene]').focus({preventScroll:true});
+      };
+      parent.querySelector('.bio .actions').append(button);
+      parent.append(panel);
+    }
+    if(dialog)dialog.addEventListener('cancel',e=>{
+      if(picker&&!picker.panel.hidden){e.preventDefault();closePicker(true)}
+    });
     function stop() {
+      picker?.button.remove();
+      picker?.panel.remove();
+      picker=null;
       cancelAnimationFrame(request);
       pending?.abort();
       pending=null;
@@ -464,6 +532,7 @@ function attachCompanions() {
       const active=onscreen && !document.hidden &&
         (dialog ? dialog.open : !document.querySelector('dialog[open]'));
       if(!enabled || !active || parent.classList.contains("original")) {
+        if(kind>3){clearReply();kind=0;lastTap=-Infinity}
         stop();
         if(!active || parent.classList.contains("original")) clearReply();
         return;
@@ -480,6 +549,7 @@ function attachCompanions() {
           },{once:true});
           if(reply) lastTap=performance.now();
           node.append(puppet.canvas);
+          addPicker(actor.hits.Scenes);
           animate(performance.now());
         }).catch(error=>{
           if(!signal.aborted) {
@@ -501,6 +571,7 @@ function attachCompanions() {
       stop();
       clearReply();
       tx=ty=0;
+      kind=0;
       lastTap=-Infinity;
       c=data;
       rig=companionRigs[c.id];
@@ -533,6 +604,7 @@ function attachCompanions() {
     }
     function react(event) {
       if(!rig || !img || parent.classList.contains("original")) return;
+      if(picker&&!picker.panel.hidden)return closePicker();
       const r=node.getBoundingClientRect();
       const center=!event.detail || event.currentTarget===balloon;
       const x=center?r.width*.75:event.clientX-r.left;
@@ -556,15 +628,25 @@ function attachCompanions() {
         Math.hypot((u-target.lips[0])/187,(v-target.lips[1]+126)/214)<1 ||
         (target.ears && v<target.ears+125 && Math.abs(u-460)<240);
       const now=performance.now();
-      kind=now-lastTap<780?3:center?0:nearGem?2:face?1:0;
+      const special=center ? -1 : (target.Scenes?.findIndex(s=>inside(s.hotspot)) ?? -1);
+      kind=now-lastTap<780?3:center?0:special>=0?special:nearGem?2:face?1:0;
       if(kind===3 && reply && balloon.querySelector('span').textContent===rig.lines[3]) kind=0;
-      lastTap=now;
+      play(kind,x,y);
+    }
+    function play(index,x,y){
+      kind=index;
+      lastTap=performance.now();
+      const scene=puppet?.hits.Scenes?.[kind];
+      if(picker && scene){
+        picker.panel.querySelector('[aria-current]')?.removeAttribute('aria-current');
+        picker.panel.querySelectorAll('[data-scene]')[kind].setAttribute('aria-current','true');
+      }
       clearTimeout(timer);
       reply=true;
-      balloon.querySelector('span').textContent=rig.lines[kind];
+      balloon.querySelector('span').textContent=scene?.line??rig.lines[kind];
       balloon.classList.add('speaking');
-      if(enabled && !puppet?.featured) effect(x,y);
-      timer=setTimeout(clearReply,4400);
+      if(enabled && !puppet?.featured && !scene) effect(x,y);
+      timer=setTimeout(clearReply,scene?Math.max(3300,scene.duration*1000):4400);
     }
     // A browser may suppress a synthetic click during the dialog entry
     // transition. Resolve a short, stationary touch on release instead.

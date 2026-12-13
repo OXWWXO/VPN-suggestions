@@ -91,15 +91,16 @@ def check_characters(source, allowed, held, catalog, errors):
     except (IndexError, ValueError) as exc:
         errors.append(f'companion.js: cannot read original-art poses: {exc}')
         poses = {}
+
+    def region(box, size):
+        return (isinstance(box, list) and len(box) == size
+                and all(type(n) in (int, float) and -1380 <= n <= 1380 for n in box)
+                and 0 <= box[0] < 920 and 0 <= box[1] < 1380
+                and (size == 2 or (box[2] > 0 and box[3] > 0)))
+
     if not isinstance(poses, dict) or set(poses) != set(rigs) - {'sufe'}:
         errors.append('companion.js: expected one original-art pose for each non-Sufe character')
     else:
-        def region(box, size):
-            return (isinstance(box, list) and len(box) == size
-                    and all(type(n) in (int, float) and -1380 <= n <= 1380 for n in box)
-                    and 0 <= box[0] < 920 and 0 <= box[1] < 1380
-                    and (size == 2 or (box[2] > 0 and box[3] > 0)))
-
         required = {'mouth': 5, 'head': 4, 'neck': 2, 'torso': 4, 'pelvis': 2,
                     'arm': 7, 'prop': 7, 'gem': 2}
         for slug, pose in poses.items():
@@ -137,8 +138,26 @@ def check_characters(source, allowed, held, catalog, errors):
             physics = json.loads((folder / refs['Physics']).read_text('utf-8'))
             if not physics['PhysicsSettings']:
                 errors.append(f'{slug}: empty physics')
-            for group in ('Idle', 'Tap', 'Pat', 'Magic', 'Encore'):
+            groups = ['Tap', 'Pat', 'Magic', 'Encore']
+            scenes = model['Interactions'].get('Scenes', [])
+            if slug == 'sufe' and len(scenes) != 12:
+                errors.append('sufe: expected 12 selectable reactions')
+            if scenes:
+                names = [scene['group'] for scene in scenes]
+                if names[:4] != groups or len(names) != len(set(names)):
+                    errors.append(f'{slug}: invalid reaction order or duplicate group')
+                groups = names
+                for scene in scenes:
+                    file = refs['Motions'][scene['group']][0]['File']
+                    if not scene['line'] or not scene['title'] or scene['file'] != file:
+                        errors.append(f'{slug}: invalid reaction metadata for {file}')
+                    if 'hotspot' in scene and not region(scene['hotspot'], 4):
+                        errors.append(f'{slug}: invalid reaction target for {file}')
+            durations = {scene['group']: scene['duration'] for scene in scenes}
+            for group in ['Idle', *groups]:
                 motion = json.loads((folder / refs['Motions'][group][0]['File']).read_text('utf-8'))
+                if group in durations and motion['Meta']['Duration'] != durations[group]:
+                    errors.append(f'{slug}: duration mismatch for {group}')
                 if not motion['Curves'] or motion['Meta']['CurveCount'] != len(motion['Curves']):
                     errors.append(f'{slug}: invalid motion {group}')
         except (OSError, ValueError, KeyError, IndexError, TypeError) as exc:

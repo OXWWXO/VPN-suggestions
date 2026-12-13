@@ -521,6 +521,47 @@ dialog::backdrop{background:#03051ace;backdrop-filter:blur(14px)}
  .stageArt[data-scene] :is(canvas,img){height:122%;max-width:81.34cqh}
  .stageArt[data-scene="sufe"] :is(canvas,img){height:144%;max-width:96cqh}
 }
+
+/* Ayane's gallery only. The full image remains interactive in clean view. */
+.frame[data-scene="sufe"] .viewerArt :is(img,canvas){object-fit:contain;object-position:center;filter:none}
+@media(max-width:565px) and (orientation:portrait){.frame[data-scene="sufe"]:not(.clean) .viewerArt :is(img,canvas){object-position:50% 0%}.frame[data-scene="sufe"]>:is(.next,.prev){top:39%}}
+.frame[data-scene="sufe"] .viewerArt{background:#090d22}
+.frame.clean[data-scene="sufe"] .viewerArt canvas{mask-image:none}
+.fanSelect,#fanScenes{position:absolute;z-index:3;color:#fff0ce;background:linear-gradient(120deg,#42182cf5,#120f2bfa);border:1px solid #efbb7ec7;box-shadow:0 5px 18px #13031577}
+.fanSelect{position:relative;flex:none;min-height:42px;margin-left:auto;padding:0 14px;border-radius:17px 17px 3px 17px;font-weight:700;font-size:14px}
+.clean .fanSelect,.clean #fanScenes,#fanScenes[hidden]{display:none}
+#fanScenes{left:5%;right:5%;bottom:5%;display:grid;grid-template-columns:repeat(3,1fr);align-items:center;gap:7px;padding:12px 14px 16px;border-radius:18px 5px;backdrop-filter:blur(15px)}
+#fanScenes strong{grid-column:1/3;text-align:left;letter-spacing:.08em}
+#fanScenes button{min-height:42px;border-radius:9px;color:inherit;border:1px solid #ffdfad61;background:#feb6ac12;font-size:14px}
+#fanScenes button:first-of-type{justify-self:end;width:38px;min-height:34px;font-size:19px}
+#fanScenes button:hover,.fanSelect:hover,#fanScenes :focus-visible{background:#77324e;color:#fff;border-color:#ffdfab}
+@media(max-width:565px){.fanSelect{font-size:13px;padding:0 9px}#fanScenes{padding:9px;gap:5px}#fanScenes button{font-size:13px;padding:2px}}
+@media(max-height:550px) and (orientation:landscape){.fanSelect{min-height:33px}#fanScenes{right:3%;left:37%;max-height:90%;overflow:auto}}
+
+.frame .fanSelect{color:#ffe2aa;pointer-events:auto;box-shadow:inset 0 0 0 3px #280f2b,inset 0 0 0 4px #e2a35755;letter-spacing:.04em}
+.frame:has(#fanScenes:not([hidden])) :is(.talk,.bio){visibility:hidden}
+.frame[data-scene="sufe"]:not(.clean) .talk{bottom:31%;left:7%;right:auto;max-width:86%;z-index:2}
+.frame[data-scene="sufe"] .bio .actions{gap:12px}
+.frame .fanSelect:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+#fanScenes{bottom:3%;box-shadow:inset 0 0 0 3px #281129,inset 0 0 0 4px #efb68461,0 5px 18px #13031577;background:radial-gradient(ellipse at 0 0,#772342ee,transparent 72%),linear-gradient(145deg,#301127f7,#0c102dfc)}
+#fanScenes strong{padding-left:8px;color:var(--gold);font-family:var(--display)}
+#fanScenes button[aria-current]{border-color:#ffd89e;background:#9c4260a3}
+@media(max-width:565px){
+ .frame[data-scene="sufe"]:not(.clean) .talk{bottom:32%;left:6%;max-width:88%;font-size:13px}
+ .frame[data-scene="sufe"] .bio .actions{gap:8px}
+ .frame[data-scene="sufe"] .bio .primary{font-size:13px;padding:0 10px}
+ .frame[data-scene="sufe"] .bio a{font-size:13px}
+}
+@media(max-height:550px) and (orientation:landscape){
+ .frame[data-scene="sufe"]:not(.clean) .talk{bottom:6%;left:3%;max-width:34%}
+}
+@media(max-width:565px) and (max-aspect-ratio:3/5){
+ .frame[data-scene="sufe"]:not(.clean) .viewerArt{top:56px}
+ .frame[data-scene="sufe"]:not(.clean) .motionSwitch{top:11px}
+ .frame[data-scene="sufe"]:not(.clean) :is(#originalArt,.close,.focusArt){top:10px}
+ .frame[data-scene="sufe"]:not(.clean) .talk{bottom:30%}
+ .frame[data-scene="sufe"]:not(.clean)>:is(.next,.prev){top:42%}
+}
 </style>
 </head>
 <body>
@@ -681,7 +722,7 @@ dialog::backdrop{background:#03051ace;backdrop-filter:blur(14px)}
  <p>每家先列排序最靠前的一档。展开报价后选「只看这家」，就能看符合条件的其他方案。左侧或上方的角色切换只换立绘，不改变筛选。</p>
  <h3>和领航员互动</h3>
  <p>放大立绘后，左上角可收起资料，单独欣赏动态角色。「看原画」可切换到原来的全身插画。</p>
- <p>点立绘看招牌动作。试试绫音的折扇、弥悠的兔耳，或凌彻的护目镜。摸头、轻触发光饰品、快速连点有不同的文字回应。也可聚焦立绘后按空格或回车。</p>
+ <p>点立绘看招牌动作。放大绫音的动态立绘后，可从「动作」里选一段表演。试试绫音的折扇、弥悠的兔耳，或凌彻的护目镜。摸头、轻触发光饰品、快速连点有不同的文字回应。也可聚焦立绘后按空格或回车。</p>
  <p>点「动态」暂停动作，左右滑动换人，点右上角放大图标查看全身。动态立绘需要 WebGL，静态模式保留文字互动。</p>
  <h3>资料与角色</h3>
  <p>按 2026 年 12 月 12 日整理的历史记录估算，入口沿用 12 月 8 日核查结果。价格和可用性请在下单前核对。预算与用量仅在浏览器中计算。</p>
@@ -833,7 +874,7 @@ const bindCompanion = typeof attachCompanions==='function' ? attachCompanions() 
 if(!bindCompanion) document.querySelectorAll('.motionSwitch,.talk').forEach(b=>b.hidden=true);
 function loadPortrait(node,c) {
   node.dataset.scene=c.id;
-  if(node.id==='stageArt') node.parentElement.dataset.scene=c.id;
+  node.parentElement.dataset.scene=c.id;
   node.style.setProperty('--preview','url('+art(c,true)+')');
   const img = new Image();
   img.alt=c.provider+' · '+c.role+' '+c.name;
