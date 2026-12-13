@@ -16,7 +16,7 @@ const companionRigs = {
   "sufe": {
     "eyes":[[418,247,42,17,-23],[502,211,51,18,-17]], "lips":[482,282,53,9,-22],
     "neck":[501,365], "lock":[596,256,801,407], "gem":[575,310], "skin":"#ffc0af", "ink":"#56101c",
-    "lines":["烟火快开场了，来，站我这边。","耳朵会动？那是风呀。","这对流苏是我在庙会上赢的。","再闹，我可要用扇子挡住你啦。"]
+    "lines":["手给我。人这么多，走散了可不好找。","耳朵动了？……你靠得太近啦。","扇上的花好看，还是我好看？","还想看？那我偏要藏起来。"]
   },
   "sntp": {
     "eyes":[[418,220,48,20,-25],[506,182,53,21,-17]], "lips":[490,253,46,10,-21],
@@ -85,8 +85,8 @@ const companionRigs = {
   }
 };
 
-// The four character sprites and the transparent expression atlas are drawn
-// with skeletal deformers. Scenery stays in a separate CSS plane.
+// Atlas textures are shared by independently rigged character parts.
+// Some models include a stationary scene behind the moving layers.
 async function portraitPuppet(image,character,signal) {
   const id=character.id;
   const base=new URL('models/'+id+'/',document.baseURI);
@@ -221,8 +221,11 @@ async function portraitPuppet(image,character,signal) {
   const seed=Number(character.num),rate=.94+seed%7*.047;
   const values={};
   const relic=meshes.ids.indexOf('Relic0');
+  const fan=meshes.ids.indexOf('Fan');
   // Critically damped follow-through for gaze, eyelids and the neck.
   const lean=joint(54,13),incline=joint(88,15),nod=joint(105,16),ear=joint(175,7);
+  const thread=joint(61,5.2),hem=joint(28,5.8),secondEar=joint(136,8);
+  const hasFan=model.parameters.ids.includes('ParamFan');
   const token={};
   let last=0,clock=0,blinkAt=1.45+seed*.126,previous=0,attention=0;
   function draw(time,age,kind,tx,ty){
@@ -257,6 +260,12 @@ async function portraitPuppet(image,character,signal) {
     values.ParamRibbon=ribbon(values.ParamCloth+.28*Math.sin(t*2.96),dt);
     values.ParamPendant=jewel(.25*Math.sin(t*2.51)+.13*Math.sin(t*3.64)+.49*impulse,dt);
     values.ParamHover=.57*Math.sin(t*1.89)+.13*Math.sin(t*3.04);
+    if(hasFan){
+      values.ParamEarR=secondEar(values.ParamEarR+.09*Math.sin(t*2.45+.7),dt);
+      values.ParamFan+=.105*Math.sin(t*1.78)+.075*Math.cos(t*2.51);
+      values.ParamThread=thread(-.38*pose-.27*values.ParamProp+.49*impulse+.16*breeze,dt);
+      values.ParamBelt=hem(.24*gust-.42*values.ParamBodyAngleZ,dt);
+    }
     if(!active && clock>attention) attention=clock+2.4+Math.random()*3;
     const dart=attention-clock<.62 ? .29*Math.sin(seed+Math.round(attention)) : 0;
     values.ParamEyeBallX=glance(tx*.93+values.ParamEyeBallX+dart,dt);
@@ -269,7 +278,19 @@ async function portraitPuppet(image,character,signal) {
     values.ParamFlash=Math.max(values.ParamFlash,.12+.48*(.5+.5*Math.cos(t*2.4))**6);
     model.parameters.ids.forEach((name,i)=>actor.setParameter(i,values[name]??0));
     actor.evaluate();
-    if(relic>=0){
+    if(fan>=0 && hits.prop){
+      // Map the moving fan mesh back to the 920 × 1380 portrait.
+      const v=actor.drawableVertices[fan];
+      let left=Infinity,right=-Infinity,bottom=Infinity,top=-Infinity;
+      for(let i=0;i<v.length;i+=2){
+        left=Math.min(left,v[i]);
+        right=Math.max(right,v[i]);
+        bottom=Math.min(bottom,v[i+1]);
+        top=Math.max(top,v[i+1]);
+      }
+      hits.prop[0]=460+230*(left+right);
+      hits.prop[1]=690-230*(bottom+top);
+    }else if(relic>=0){
       const v=actor.drawableVertices[relic];
       hits.prop[0]=460+230*(v[0]+v.at(-2));
       hits.prop[1]=690-230*(v[1]+v.at(-1));
@@ -399,7 +420,7 @@ function attachCompanions() {
       const y=center?r.height*.51:event.clientY-r.top;
       // Undo CSS object-fit / object-position for accurate hit testing in
       // cropped, landscape and full-portrait modes.
-      const bounds=puppet?.canvas.getBoundingClientRect()||r;
+      const bounds=(puppet?.canvas||img).getBoundingClientRect();
       const css=getComputedStyle(puppet?.canvas||img);
       const scale=(css.objectFit==='contain'?Math.min:Math.max)(bounds.width/920,bounds.height/1380);
       const pan=parseFloat(css.objectPosition.split(' ')[1])/100;
