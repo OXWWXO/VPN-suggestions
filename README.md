@@ -979,7 +979,7 @@
 <details>
 <summary>更新记录</summary>
 
-- **2026-12-13** · [比价台](https://oxwwxo.github.io/VPN-suggestions/)和[角色图鉴](https://oxwwxo.github.io/VPN-suggestions/#gallery)加入 16 位领航员的中文配音和同步口型。点立绘、摸头、轻点发光饰品或连点两下，听不同回应。左上角可静音。7 家暂停推荐服务仅在图鉴保留资料。
+- **2026-12-13** · [比价台](https://oxwwxo.github.io/VPN-suggestions/)和[角色图鉴](https://oxwwxo.github.io/VPN-suggestions/#gallery)收录 16 位领航员。点立绘、摸头、轻点发光饰品或连点两下，查看不同的表情和文字回应。7 家暂停推荐服务仅在图鉴保留资料。
 
 - **2026-12-13** · 换上星空航线主题的双版封面、四张角色导航卡和章节插画，更新在线比价入口。套餐记录与核查日期未变。
 

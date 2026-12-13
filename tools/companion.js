@@ -165,52 +165,6 @@ function portraitPuppet(image, rig, accent) {
     }
     ctx.restore();
   }
-  function speak(open,round,blend) {
-    const [x,y,w,h,angle]=lips;
-    ctx.save();
-    ctx.translate(x,y);
-    ctx.rotate(angle*rad);
-    const r=w*.5;
-    if(h>=15) {
-      // Keep the smile, teeth and tongue from the drawing, closing the jaw
-      // between syllables around the two fixed corners.
-      const gap=h*(1-blend*(.88-open*.88));
-      ctx.save();
-      ctx.scale(r*1.44,h*1.02);
-      const fill=ctx.createRadialGradient(0,0,.65,0,0,1);
-      fill.addColorStop(0,skin);
-      fill.addColorStop(1,skin+'00');
-      ctx.fillStyle=fill;
-      ctx.fillRect(-1,-1,2,2);
-      ctx.restore();
-      ctx.scale(1-.14*round*blend,gap/h);
-      ctx.beginPath();
-      ctx.ellipse(0,0,r+3,h*.66,0,0,2*Math.PI);
-      ctx.clip();
-      ctx.rotate(-angle*rad);
-      ctx.drawImage(image,x-w,y-w,2*w,2*w,-w,-w,2*w,2*w);
-    } else {
-      if(open<.06) {ctx.restore();return;}
-      ctx.scale(1-.23*round,1);
-      const gap=open*Math.min(w*.28,14);
-      const mouth=new Path2D();
-      mouth.moveTo(-r*.85,0);
-      mouth.quadraticCurveTo(0,-gap*.49,r*.85,0);
-      mouth.quadraticCurveTo(1,gap*1.55,-r*.85,0);
-      ctx.fillStyle=gradient(-gap*.33,gap*.74,ink,'#933843','#ff9797');
-      ctx.fill(mouth);
-      stroke(mouth,.9,ink);
-      if(open>.34) {
-        ctx.clip(mouth);
-        ctx.fillStyle='#ffefe5';
-        ctx.globalAlpha=clamp((open-.34)*2);
-        ctx.beginPath();
-        ctx.ellipse(0,-gap*.21,r*.63,gap*.2,0,0,2*Math.PI);
-        ctx.fill();
-      }
-    }
-    ctx.restore();
-  }
   function glint(x,y,size) {
     ctx.save();
     ctx.translate(x,y);
@@ -235,31 +189,21 @@ function portraitPuppet(image, rig, accent) {
       return pos;
     };
   }
-  // Animate the entire painting as one surface. Never paste a second
-  // head over a stationary portrait. The expression uses the same coordinates.
   const look=spring(215,22),raise=spring(215,22);
-  const approach=spring(110,18),sway=spring(85,17);
-  const tempo=1.28+(nx%17)*.029;
   let last=0,blinkAt=1.2+ny%10/8,clock=0;
-  function draw(time,age,kind,tx,ty,viseme) {
+  function draw(time,age,kind,tx,ty) {
     const dt=Math.min(.05,(time-last)/1000);
     last=time;
     clock+=dt;
     const t=clock;
-    const breath=Math.sin(tempo*t);
     const beat=age<1.35 ? Math.sin(Math.PI*age/1.35)**2 : 0;
     const gx=look(tx,dt),gy=raise(ty,dt);
-    const lean=approach(beat*[.021,.027,.017,.013][kind],dt);
-    const dx=sway(.27*gx+.14*Math.sin(t*.84)+beat*(kind===2 ? .37 : -.28),dt);
-    const dy=breath*.27+gy*.18+lean*(kind===1?23:-13);
-    canvas.style.transform='translate('+dx+'%,'+dy+'%) scale('+(1.014+lean+.003*breath)+')';
     if(t>blinkAt+.32) blinkAt=t+2.5+Math.random()*3.2;
     const close=u=>clamp(Math.min(u*10,(.28-u)*7));
     const blink=Math.max(close(t-blinkAt),close(age),kind===1?close(age-.12):0);
     ctx.drawImage(image,0,0);
     ctx.save();
     eyes.forEach((p,i)=>eye(p,i?1:-1,blink,gx,gy));
-    if(viseme) speak(viseme.open,viseme.round,viseme.blend);
     ctx.globalCompositeOperation='lighter';
     const shine=Math.pow(.5+.5*Math.cos(2.7*t),5);
     ctx.globalAlpha=.72;
@@ -280,78 +224,6 @@ function portraitPuppet(image, rig, accent) {
 function attachCompanions() {
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
   let enabled=!reduce.matches;
-  // One player across the stage and gallery. The clock belongs to the media,
-  // so waiting for the network or interrupting a line also stops the lips.
-  const player=new Audio();
-  player.preload='none';
-  let voiced=true,session=null;
-  try {voiced=localStorage.getItem('guide-voice')!=='off'} catch {}
-  const soundButtons=document.querySelectorAll('.voiceSwitch');
-  function updateSound() {
-    for(const b of soundButtons) {
-      b.setAttribute('aria-pressed',String(voiced));
-      b.title=voiced?'关闭角色语音':'开启角色语音';
-      b.setAttribute('aria-label',b.title);
-    }
-  }
-  function remaining() {
-    return Number.isFinite(player.duration) ? Math.max(0,player.duration-player.currentTime) : 5;
-  }
-  function silence() {
-    if(!session) return;
-    session.node.parentElement.classList.remove('voicing');
-    session=null;
-    player.onplaying=player.onerror=player.onended=player.onwaiting=null;
-    player.pause();
-  }
-  function playLine(node,key,expire) {
-    silence();
-    if(!voiced) return;
-    const take={node,track:typeof speechCues==='undefined'?'':speechCues[key],playing:false};
-    session=take;
-    const fail=()=>{
-      if(session!==take) return;
-      silence();
-      node.parentElement.querySelector('.voiceSwitch').title='音频未能播放，点角色重试';
-      expire(4400);
-    };
-    player.onerror=fail;
-    player.onwaiting=()=>{
-      take.playing=false;
-      node.parentElement.classList.remove('voicing');
-    };
-    player.onplaying=()=>{
-      take.playing=true;
-      node.parentElement.classList.add('voicing');
-      expire(Math.max(4200,1000*remaining()+1400));
-    };
-    player.onended=()=>{
-      silence();
-      expire(1450);
-    };
-    player.src='voices/'+key+'.mp3';
-    player.play().catch(fail);
-  }
-  function mouthAt(node) {
-    if(!session?.playing || session.node!==node || !session.track || player.paused) return null;
-    const alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
-    const phase=player.currentTime*25;
-    const frame=Math.floor(phase), t=phase-frame;
-    const a=alphabet.indexOf(session.track[frame]||'A');
-    const b=alphabet.indexOf(session.track[frame+1]||'A');
-    return {
-      blend:Math.min(1,player.currentTime*10,remaining()*7),
-      open:((a&15)*(1-t)+(b&15)*t)/15,
-      round:((a>>4)*(1-t)+(b>>4)*t)/3
-    };
-  }
-  for(const b of soundButtons) b.onclick=()=>{
-    voiced=!voiced;
-    try {localStorage.setItem('guide-voice',voiced?'on':'off')} catch {}
-    if(!voiced) silence();
-    updateSound();
-  };
-  updateSound();
   const views=[];
   function sync() {
     for(const view of views) view.refresh();
@@ -374,7 +246,7 @@ function attachCompanions() {
       request=requestAnimationFrame(animate);
       if(now-current<1000/36) return;
       current=now;
-      puppet.draw(now,(now-lastTap)/1000,kind,tx,ty,mouthAt(node));
+      puppet.draw(now,(now-lastTap)/1000,kind,tx,ty);
     }
     function refresh() {
       toggle.setAttribute('aria-pressed',String(enabled));
@@ -396,7 +268,6 @@ function attachCompanions() {
       }
     }
     function clearReply() {
-      if(session?.node===node) silence();
       clearTimeout(timer);
       fx?.remove();
       if(!reply) return;
@@ -461,12 +332,7 @@ function attachCompanions() {
       balloon.querySelector('span').textContent=rig.lines[kind];
       balloon.classList.add('speaking');
       if(enabled) effect(x,y);
-      const expire=ms=>{
-        clearTimeout(timer);
-        timer=setTimeout(clearReply,ms);
-      };
-      expire(voiced?8500:4400);
-      playLine(node,c.id+'-'+kind,expire);
+      timer=setTimeout(clearReply,4400);
     }
     // A browser may suppress a synthetic click during the dialog entry
     // transition. Resolve a short, stationary touch on release instead.
