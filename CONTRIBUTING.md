@@ -46,9 +46,9 @@
 
 ### 无声互动立绘
 
-`tools/models/<id>/` 中每位领航员有独立的 Cubism 模型、配置、透明贴图、待机与点击动作、物理配置。网页使用 [Mochi2D](https://mochi2d.com/) 0.24.1 的模型解析和参数计算模块。授权说明在 [LICENSE.txt](tools/engine/LICENSE.txt) 和 [第三方声明](tools/engine/THIRD_PARTY_NOTICES.txt)。
+比价台和图鉴共用 [companion.js](tools/companion.js)。绫音沿用 Cubism 分件模型，网页通过 [Mochi2D](https://mochi2d.com/) 0.24.1 解析并驱动；授权见 [LICENSE.txt](tools/engine/LICENSE.txt) 和 [第三方声明](tools/engine/THIRD_PARTY_NOTICES.txt)。其余角色直接使用各自的原画做连续网格形变，暂停、等待加载和开启动态时保留相同构图。此前的分件模型保存在 `tools/models/<id>/`，但网页不再加载其贴图或 MOC3。
 
-模型使用独立的后发或披风（`back.webp`）、身体（`body.webp`）、头部（`head.webp`）、道具（`prop.webp`）和表情特效贴图（`silk.png`）。`still.webp` 提供加载时和静态模式的预览，图鉴另有「看原画」入口。更换分件时需同步更新网格、预览和模型配置中的 `Interactions` 坐标，坐标基于 920 × 1380 画布。
+`illustrationRigs` 中以 920 × 1380 原画为基准标注肩颈、手臂支点、饰品、眼唇和织物动区。动区以椭圆包围，宽高填写半径；面部角度以画面顺时针为正。手臂支点要落在肘、肩或腕上，避免移动手时与袖口互相滑动。修改动区后同时检查点按位置和静、动切换。绫音仍使用模型配置中的 `Interactions` 和模型专属预览。
 
 网页使用 [companion.js](tools/companion.js) 中的弹簧模拟驱动发梢、披风和挂坠。四个动作组按 `Tap`、`Pat`、`Magic`、`Encore` 排列，分别对应轻点、摸头、触碰道具或饰品、连点。每组对应一段角色动作和一句文字，使用线性关键帧。独立播放器还可使用 `Idle` 动作与物理配置。
 

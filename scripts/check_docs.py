@@ -86,6 +86,36 @@ def check_characters(source, allowed, held, catalog, errors):
     if not isinstance(rigs, dict) or set(rigs) != set(allowed + held):
         errors.append('companion.js: expected one rig per character')
         return
+    try:
+        poses, _ = json.JSONDecoder().raw_decode(script.split('const illustrationRigs = ', 1)[1])
+    except (IndexError, ValueError) as exc:
+        errors.append(f'companion.js: cannot read original-art poses: {exc}')
+        poses = {}
+    if not isinstance(poses, dict) or set(poses) != set(rigs) - {'sufe'}:
+        errors.append('companion.js: expected one original-art pose for each non-Sufe character')
+    else:
+        def region(box, size):
+            return (isinstance(box, list) and len(box) == size
+                    and all(type(n) in (int, float) and -1380 <= n <= 1380 for n in box)
+                    and 0 <= box[0] < 920 and 0 <= box[1] < 1380
+                    and (size == 2 or (box[2] > 0 and box[3] > 0)))
+
+        required = {'mouth': 5, 'head': 4, 'neck': 2, 'torso': 4, 'pelvis': 2,
+                    'arm': 7, 'prop': 7, 'gem': 2}
+        for slug, pose in poses.items():
+            for key, size in required.items():
+                if not region(pose.get(key), size):
+                    errors.append(f'{slug}: invalid original-art {key} coordinates')
+            eyes = pose.get('eyes', [])
+            if not isinstance(eyes, list) or len(eyes) != 2 or not any(eyes) or any(
+                    eye is not None and not region(eye, 5) for eye in eyes):
+                errors.append(f'{slug}: invalid original-art eye coordinates')
+            for key in ('hair', 'fabric', 'ears'):
+                regions = pose.get(key)
+                if not isinstance(regions, list) or any(not region(box, 6) for box in regions):
+                    errors.append(f'{slug}: invalid original-art {key} zone')
+            if not isinstance(pose.get('pose'), str) or not pose['pose'].strip():
+                errors.append(f'{slug}: missing original-art pose description')
     for slug, rig in rigs.items():
         folder = ROOT / 'tools/models' / slug
         try:
