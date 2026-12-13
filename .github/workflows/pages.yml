@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - tools/compare.html
+      - assets/sky/backup.webp
       - .github/workflows/pages.yml
   workflow_dispatch:
 
@@ -24,7 +25,16 @@ jobs:
       - run: python3 scripts/check_docs.py
       - run: |
           mkdir public
-          cp tools/compare.html public/index.html
+          python3 - <<'PY'
+          from base64 import b64encode
+          from pathlib import Path
+          page = Path('tools/compare.html').read_text(encoding='utf-8')
+          banner = Path('assets/sky/backup.webp')
+          data = b64encode(banner.read_bytes()).decode('ascii')
+          assert '../' + banner.as_posix() in page
+          Path('public/index.html').write_text(
+              page.replace('../' + banner.as_posix(), 'data:image/webp;base64,' + data), encoding='utf-8')
+          PY
       - uses: actions/upload-pages-artifact@v4
         with:
           path: public

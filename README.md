@@ -1,12 +1,12 @@
 <a id="2026-机场选购指南"></a>
 
 <picture>
-  <source media="(max-width: 640px)" srcset="assets/pass-mobile.webp">
-  <img src="assets/pass-cover.webp" width="1440" alt="2026 机场选购指南 · 纸飞机飞过雪山与海湾">
+  <source media="(max-width: 640px)" srcset="assets/sky/mobile.webp">
+  <img src="assets/sky/cover.webp" width="1440" alt="2026 机场选购指南 · 银发领航员托起发光的纸飞机，身后是极光与云端浮城">
 </picture>
 
 <p align="center">
-  <a href="https://oxwwxo.github.io/VPN-suggestions/"><img src="assets/compare-banner.svg" width="100%" alt="按预算选套餐 · 9 家服务商，79 种方案 · 立即比价"></a>
+  <a href="https://oxwwxo.github.io/VPN-suggestions/"><img src="assets/sky/compare-banner.svg" width="100%" alt="按预算选套餐 · 9 家服务商，79 种方案 · 立即比价"></a>
 </p>
 
 <p align="center">
@@ -21,10 +21,10 @@
 # 按用途选机场
 
 <p align="center">
-  <a href="#flybit"><img src="assets/ticket-flybit.webp" width="49%" alt="ChatGPT 首选 · FlyBit"></a>
-  <a href="#sntp"><img src="assets/ticket-sntp.webp" width="49%" alt="日常主力 · 守候网络"></a><br>
-  <a href="#sufe"><img src="assets/ticket-sufe.webp" width="49%" alt="美国静态家宽 · 苏菲家宽"></a>
-  <a href="#niva"><img src="assets/ticket-niva.webp" width="49%" alt="多地区家宽 · NIVA Network"></a>
+  <a href="#flybit"><img src="assets/sky/ticket-flybit.webp" width="400" alt="ChatGPT 首选 · FlyBit"></a>
+  <a href="#sntp"><img src="assets/sky/ticket-sntp.webp" width="400" alt="日常主力 · 守候网络"></a><br>
+  <a href="#sufe"><img src="assets/sky/ticket-sufe.webp" width="400" alt="美国静态家宽 · 苏菲家宽"></a>
+  <a href="#niva"><img src="assets/sky/ticket-niva.webp" width="400" alt="多地区家宽 · NIVA Network"></a>
 </p>
 
 > [!WARNING]
@@ -168,9 +168,9 @@
 
 ---
 
-<a id="日常主力"></a>
+## 日常主力
 
-## ![日常主力 · 夕阳下的塔楼和海港](assets/flight-daily.webp)
+![晨光下的浮岛、白塔与瀑布](assets/sky/daily.webp)
 
 **先用小额月付试常用时段。** 主要用 AI 时，跑一遍登录、对话和文件上传，再决定是否续费。
 
@@ -475,9 +475,9 @@
 
 ---
 
-<a id="备用与大流量"></a>
+## 备用与大流量
 
-## ![备用与大流量 · 灯塔照亮夜航的帆船](assets/flight-backup.webp)
+![极光下的星鲸与灯塔](assets/sky/backup.webp)
 
 **偶尔应急，先看最低实付和流量有效期。** 经常下载或看视频，再比较额度重置方式和晚高峰表现。
 
@@ -614,9 +614,9 @@
 
 ---
 
-<a id="多地区与家宽"></a>
+## 多地区与家宽
 
-## ![多地区与家宽 · 海边小屋与松林](assets/flight-regions.webp)
+![落日中的楼阁、樱花与天灯](assets/sky/regions.webp)
 
 **看流媒体先查目标地区。** 需要长期使用同一个住宅 IP 时，先核对套餐的出口类型和 IP 是否固定。
 
@@ -807,9 +807,9 @@
 
 ---
 
-<a id="高预算"></a>
+## 高预算
 
-## ![高预算 · 热气球飞越群峰](assets/flight-premium.webp)
+![星环与云端天文台](assets/sky/premium.webp)
 
 **先看结账时要付多少。** 有季付或年付门槛时，再对照近期服务状态和常用时段的测试记录。
 
@@ -978,6 +978,8 @@
 
 <details>
 <summary>更新记录</summary>
+
+- **2026-12-13** · 换上星空航线主题的双版封面、四张角色导航卡和章节插画，更新在线比价入口。套餐记录与核查日期未变。
 
 - **2026-12-12** · 比价台可直接在线使用。首页保留常用入口和参考价，购买提示可按需展开。
 

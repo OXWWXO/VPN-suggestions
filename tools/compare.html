@@ -2,21 +2,28 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>套餐比价台 · 机场选购指南</title>
 <style>
 *{box-sizing:border-box}
-:root{--ink:#102f40;--paper:#fffef9;--line:#dedcd1;--red:#a83618;--sea:#116557;--muted:#536562}
-body{margin:0;background:#f3f0e8;color:var(--ink);font:16px/1.55 "Microsoft YaHei","PingFang SC",sans-serif}
+:root{--ink:#152455;--paper:#fff;--line:#dbe1f3;--red:#ac3a26;--sea:#284da3;--muted:#516083}
+body{margin:0;background:linear-gradient(150deg,#e8efff,#f7f7ff 44%,#f0ecff);min-height:100vh;color:var(--ink);font:16px/1.55 "Microsoft YaHei","PingFang SC",sans-serif}
 main{width:min(1100px,95%);margin:32px auto}
-header{position:relative;isolation:isolate;overflow:hidden;background:#ffedc7;padding:26px 4%;border-bottom:4px solid var(--ink)}
-header svg{position:absolute;right:0;bottom:0;height:100%;z-index:-1}
-.eyebrow{font:700 13px Consolas,monospace;letter-spacing:2px;color:var(--red)}
+header{
+  --shade:linear-gradient(90deg,#0a134b 0%,#101d59ed 19%,#11194e73 40%,transparent 65%);
+  background:var(--shade),
+    url('../assets/sky/backup.webp') center 9% / cover no-repeat #0a134b;
+  color:white;padding:30px 4%;border-bottom:3px solid #ecc474;
+  text-shadow:0 2px 6px #071849;
+}
+.eyebrow{font:700 13px Georgia,serif;letter-spacing:2px;color:#ffe19b}
+header p{color:#f1edff}
+header h1{letter-spacing:.06em}
 h1,h2,p{margin:0}
 h1{font:900 clamp(36px,4vw,54px)/1.45 "Noto Serif SC","Songti SC",serif;letter-spacing:.03em}
 h2{font-size:21px}
 .layout{display:grid;grid-template-columns:320px minmax(0,1fr);background:var(--paper)}
-aside{background:#f9f7ee;padding:30px;border-right:1px dashed #bbbcad}
+aside{background:#f5f7ff;padding:30px;border-right:1px dashed #a3b1d4}
 .head,footer,.fields label{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 a,button{color:var(--sea);text-underline-offset:4px}
 input,select,button{font:inherit;cursor:pointer}
@@ -25,7 +32,7 @@ button:hover,a:hover,summary:hover{color:var(--red)}
 :focus-visible{outline:3px solid #da7748;outline-offset:2px}
 label,.hint,footer,small,button,.meta{font-size:14px}
 label{font-weight:600}
-input,select{color:var(--ink);border:1px solid #acb8b1;background:white;border-radius:6px;min-height:44px;padding:8px;font-size:16px;max-width:100%;min-width:0}
+input,select{color:var(--ink);border:1px solid #a4b4dc;background:white;border-radius:6px;min-height:44px;padding:8px;font-size:16px;max-width:100%;min-width:0}
 input{cursor:text;width:44%;font-variant-numeric:tabular-nums}
 input:invalid{border-color:var(--red)}
 .fields{display:grid;gap:17px;margin:24px 0}
@@ -35,13 +42,13 @@ summary{cursor:pointer;color:var(--sea);font-weight:600;padding:10px 0;font-size
 #advanced .fields{margin:8px 0 18px}
 #filters{display:block;font-size:14px;font-weight:400;color:var(--muted)}
 .presets{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
-.presets button{border:1px solid #a4b7ab;padding:9px 3px;border-radius:6px}
+.presets button{border:1px solid #a4b4dc;padding:9px 3px;border-radius:6px}
 .presets button[aria-pressed=true],.presets button:hover{background:var(--sea);color:white;border-color:var(--sea)}
 .results{padding:30px 36px}
 .sort select{font-size:14px;min-height:38px;font-weight:400}
 .summary,.hint,.meta,footer{color:var(--muted)}
 .summary{font-size:14px;margin:7px 0 18px}
-#list{border-top:2px solid var(--ink);margin-bottom:14px}
+#list{border-top:2px solid #486abf;margin-bottom:14px}
 article{border-bottom:1px solid var(--line)}
 article summary{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-weight:400;gap:4px 12px;color:var(--ink);padding:20px 30px 20px 0;list-style:none}
 article summary::-webkit-details-marker{display:none}
@@ -64,8 +71,7 @@ footer{margin:20px 0}
 }
 @media(max-width:760px){
  main{margin:0 auto;width:100%}
- header{padding:18px 5%}
- header svg{width:62%;height:auto;max-height:100%;right:-4%}
+ header{padding:22px 5%;background-position:center 29%}
  header p{display:none}
  .layout{display:block}
  aside{border:none;padding:18px 5% 16px}
@@ -81,7 +87,10 @@ footer{margin:20px 0}
  footer{padding:0 5%}
 }
 @media(max-width:520px){
- header svg{width:60%;right:-7%}
+ header{
+   padding:23px 5%;
+   --shade:linear-gradient(90deg,#080f40ed,#0c174877 47%,transparent 76%);
+ }
  .eyebrow{font-size:11px;letter-spacing:1px}
  h1{font-size:31px}
  .name{font-size:17px}
@@ -100,25 +109,7 @@ footer{margin:20px 0}
 </style>
 <main>
 <header>
-<svg aria-hidden="true" viewBox="0 0 510 216">
-  <circle cx="338" cy="129" r="113" fill="#e7512c"/>
-  <path fill="#fff8dd" d="M101 66l98-7q22-22 44-7q29-32 61 5l86 6zM390 110l60-5q22-24 46-5l45 2v8z"/>
-  <path fill="#61a29e" d="M33 216l129-48 55 12 93-52 62 33 79-50 97 54v51"/>
-  <path fill="#205b67" d="M120 216l195-53 52 24 86-76 79 52v53"/>
-  <path fill="#fff7de" d="M405 154l48-43 43 29-37-14 6 15-14-12-30 19 13-16z"/>
-  <path fill="#102f40" d="M248 216l127-26 66 6 78-38v58z"/>
-  <path fill="none" d="M3 202Q118 214 183 149C212 122 161 103 165 135S235 145 268 110" stroke="#ad3b20" stroke-width="2" stroke-dasharray="6 5"/>
-  <g transform="translate(192 63) rotate(-9) scale(.56)">
-    <path fill="#102f40" d="M0 91L405 0 154 154 108 232 84 134Z"/>
-    <path fill="#fff8df" d="M0 91L405 0 85 139Z"/>
-    <path fill="#177181" d="M85 139L405 0 108 232Z"/>
-    <path fill="#102f40" d="M108 232L136 155 405 0Z"/>
-    <path fill="#fff9e1" d="M126 146L405 0 252 211Z"/>
-    <path fill="#f3d6a8" d="M126 146L405 0 210 134L252 211Z"/>
-    <path fill="#dd4528" d="M205 187L405 0 218 194ZM53 121L405 0 66 129Z"/>
-  </g>
-</svg>
-<div class="eyebrow">VPN / FIELD GUIDE　2026</div>
+<div class="eyebrow">✦　VPN　/　2026</div>
 <h1>套餐比价台</h1>
 <p>9 家服务商 · 79 种付款方案</p>
 </header>
