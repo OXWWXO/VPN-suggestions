@@ -38,8 +38,10 @@
 
 ## 更新在线比价台
 
-[比价台](https://oxwwxo.github.io/VPN-suggestions/)由 GitHub Pages 托管。合入 main 的比价工具变更通过检查后，发布流程会把 assets/sky/backup.webp 内嵌到 tools/compare.html，生成单文件首页。更新方案数量时一并修改首页按钮 assets/sky/compare-banner.svg 和网页标题下的数字。
+[比价台](https://oxwwxo.github.io/VPN-suggestions/)由 GitHub Pages 托管。合入 main 的比价工具变更通过检查后，发布流程会把 assets/sky/backup.webp 内嵌到 tools/compare.html，生成首页，并将 tools/art 复制到发布目录。更新方案数量时一并修改首页按钮 assets/sky/compare-banner.svg 和网页标题下的数字。
 
 [比价台源码](tools/compare.html)中的 `catalog` 存放历史样本。每行是套餐名、额度、按月/季/半年/年排列的价格，以及可选的类型。缺失周期用 `null` 或省略末尾空位。`pack` 为不限时总量，`annual` 为年度总量，`home` 为住宅候选，`static` 为美国静态住宅。未指定单位时按 GB。
+
+每个条目在 `characters` 中对应一位领航员，使用相同的服务商 ID。原画存放在 `tools/art/<id>.webp`，预览图存放在 `tools/art/thumb/<id>.webp`。暂停推荐时从 `catalog` 移除，并在角色资料中写明 `reason`。恢复时同步修改目录并移除该字段。
 
 修改套餐或暂停状态时，同步核对 README、[算例](docs/comparison.md)和工具。调整报价后保留依据和日期。运行 `python scripts/check_docs.py` 检查目录与工具是否一致。用浏览器打开工具，试算 30 GB × 3 个月、2 倍率和单次预算不足的情况。

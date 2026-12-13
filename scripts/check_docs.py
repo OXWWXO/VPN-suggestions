@@ -43,6 +43,37 @@ def references(text):
             yield value
 
 
+def check_characters(source, allowed, held, catalog, errors):
+    """Each review has an original portrait. Only active reviews can be priced."""
+    try:
+        data = source.split('<script type="application/json" id="characters">', 1)[1]
+        crew = json.loads(data.split('</script>', 1)[0])
+    except (IndexError, ValueError) as exc:
+        errors.append(f'compare.html: cannot read character list: {exc}')
+        return
+    if not isinstance(crew, list) or not all(isinstance(c, dict) for c in crew):
+        errors.append('compare.html: invalid character list')
+        return
+    if Counter(c.get('id') for c in crew) != Counter(allowed + held):
+        errors.append('compare.html: expected one character for each review')
+        return
+    if len(set(c.get('name') for c in crew)) != len(crew):
+        errors.append('compare.html: duplicate character names')
+    for c in crew:
+        slug = c['id']
+        if not all(c.get(k) for k in ('name', 'role', 'provider', 'num', 'color', 'quote')):
+            errors.append(f'{slug}: missing character information')
+        if bool(c.get('reason')) != (slug in held):
+            errors.append(f'{slug}: only paused services must have a reason')
+        if slug in catalog and c.get('provider') != catalog[slug].get('name'):
+            errors.append(f'{slug}: character and catalog provider names differ')
+        for folder in (ROOT / 'tools/art', ROOT / 'tools/art/thumb'):
+            path = folder / f'{slug}.webp'
+            if not path.is_file() or path.read_bytes()[8:12] != b'WEBP':
+                errors.append(f'{path.relative_to(ROOT)}: missing or invalid portrait')
+    print(f'Gallery: {len(crew)} characters with full-size art and thumbnails.')
+
+
 def check_catalog(contents, errors):
     """Keep offers in the calculator consistent with the public directory."""
     readme = contents.get(ROOT / 'README.md', '')
@@ -97,6 +128,7 @@ def check_catalog(contents, errors):
                 errors.append(f'compare.html: invalid offer for {slug}: {row}')
                 continue
             count += sum(p is not None for p in prices)
+    check_characters(source, allowed, held, catalog, errors)
     site = 'https://oxwwxo.github.io/VPN-suggestions/'
     for path in ('README.md', 'docs/comparison.md', 'docs/getting-started.md', 'docs/references.md'):
         doc = contents.get(ROOT / path, '')
