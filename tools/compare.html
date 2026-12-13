@@ -1,158 +1,593 @@
 <!doctype html>
 <html lang="zh-CN">
+<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a1030">
+<meta name="description" content="按实际预算、用量和付款周期比较套餐。16 位原创角色，9 家可选服务，79 种历史付款方案。">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>套餐比价台 · 机场选购指南</title>
 <style>
 *{box-sizing:border-box}
-:root{--ink:#152455;--paper:#fff;--line:#dbe1f3;--red:#ac3a26;--sea:#284da3;--muted:#516083}
-body{margin:0;background:linear-gradient(150deg,#e8efff,#f7f7ff 44%,#f0ecff);min-height:100vh;color:var(--ink);font:16px/1.55 "Microsoft YaHei","PingFang SC",sans-serif}
-main{width:min(1100px,95%);margin:32px auto}
-header{
-  --shade:linear-gradient(90deg,#0a134b 0%,#101d59ed 19%,#11194e73 40%,transparent 65%);
-  background:var(--shade),
-    url('../assets/sky/backup.webp') center 9% / cover no-repeat #0a134b;
-  color:white;padding:30px 4%;border-bottom:3px solid #ecc474;
-  text-shadow:0 2px 6px #071849;
-}
-.eyebrow{font:700 13px Georgia,serif;letter-spacing:2px;color:#ffe19b}
-header p{color:#f1edff}
-header h1{letter-spacing:.06em}
-h1,h2,p{margin:0}
-h1{font:900 clamp(36px,4vw,54px)/1.45 "Noto Serif SC","Songti SC",serif;letter-spacing:.03em}
-h2{font-size:21px}
-.layout{display:grid;grid-template-columns:320px minmax(0,1fr);background:var(--paper)}
-aside{background:#f5f7ff;padding:30px;border-right:1px dashed #a3b1d4}
-.head,footer,.fields label{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-a,button{color:var(--sea);text-underline-offset:4px}
-input,select,button{font:inherit;cursor:pointer}
-button{background:transparent;border:0;padding:6px 0}
-button:hover,a:hover,summary:hover{color:var(--red)}
-:focus-visible{outline:3px solid #da7748;outline-offset:2px}
-label,.hint,footer,small,button,.meta{font-size:14px}
-label{font-weight:600}
-input,select{color:var(--ink);border:1px solid #a4b4dc;background:white;border-radius:6px;min-height:44px;padding:8px;font-size:16px;max-width:100%;min-width:0}
-input{cursor:text;width:44%;font-variant-numeric:tabular-nums}
-input:invalid{border-color:var(--red)}
-.fields{display:grid;gap:17px;margin:24px 0}
-#advanced select{width:100%;font-weight:400}
-summary{cursor:pointer;color:var(--sea);font-weight:600;padding:10px 0;font-size:15px}
-#advanced{border-block:1px solid var(--line)}
-#advanced .fields{margin:8px 0 18px}
-#filters{display:block;font-size:14px;font-weight:400;color:var(--muted)}
-.presets{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
-.presets button{border:1px solid #a4b4dc;padding:9px 3px;border-radius:6px}
-.presets button[aria-pressed=true],.presets button:hover{background:var(--sea);color:white;border-color:var(--sea)}
-.results{padding:30px 36px}
-.sort select{font-size:14px;min-height:38px;font-weight:400}
-.summary,.hint,.meta,footer{color:var(--muted)}
-.summary{font-size:14px;margin:7px 0 18px}
-#list{border-top:2px solid #486abf;margin-bottom:14px}
-article{border-bottom:1px solid var(--line)}
-article summary{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-weight:400;gap:4px 12px;color:var(--ink);padding:20px 30px 20px 0;list-style:none}
-article summary::-webkit-details-marker{display:none}
-article summary::after{content:"";position:absolute;right:5px;top:calc(50% - 6px);border:solid currentColor;border-width:0 2px 2px 0;width:8px;height:8px;transform:rotate(45deg)}
-article details[open] summary::after{transform:rotate(225deg);top:calc(50% - 1px)}
-.name{font-weight:700;font-size:19px;overflow-wrap:anywhere}
-.total{font:700 23px/1.25 Consolas,monospace;text-align:right;color:var(--red)}
-.plan,.price{font-size:14px;color:var(--muted)}
-.price{text-align:right;font-variant-numeric:tabular-nums}
-.meta{padding:0 0 20px}
-.meta p{margin-bottom:8px}
-.meta button{text-decoration:underline;margin-left:16px}
-.method{margin-top:16px}
-.method p{margin:8px 0;color:var(--muted);font-size:15px}
-.empty{padding:24px 0;color:var(--red)}
-footer{margin:20px 0}
-@media(max-width:930px){
- .layout{grid-template-columns:260px minmax(0,1fr)}
- aside,.results{padding:22px}
-}
-@media(max-width:760px){
- main{margin:0 auto;width:100%}
- header{padding:22px 5%;background-position:center 29%}
- header p{display:none}
- .layout{display:block}
- aside{border:none;padding:18px 5% 16px}
- .head h2{font-size:19px}
- .fields{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
- .fields label{display:block;font-size:14px}
- input,.fields select{display:block;margin-top:5px;width:100%}
- #advanced .fields{grid-template-columns:1fr 1fr}
- #advanced .fields label:last-child{grid-column:1/-1}
- .presets{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px}
- .presets button{flex:1 1 auto;min-height:40px}
- .results{padding:20px 5%}
- footer{padding:0 5%}
-}
-@media(max-width:520px){
- header{
-   padding:23px 5%;
-   --shade:linear-gradient(90deg,#080f40ed,#0c174877 47%,transparent 76%);
- }
- .eyebrow{font-size:11px;letter-spacing:1px}
- h1{font-size:31px}
- .name{font-size:17px}
- .total{font-size:20px}
- .plan,.price{font-size:13px}
- article summary{padding:17px 24px 17px 0;gap:6px}
- .fields label{font-size:13px}
+:root{color-scheme:dark;--night:#080e26;--ink:#fff7e6;--gold:#ffda8d;--pale:#fff2c5;--rim:#cba762;--muted:#b4c4df;--line:rgba(161,187,247,.23);--serif:"Noto Serif SC","Songti SC","STSong",SimSun,serif;--display:"Palatino Linotype",Georgia,var(--serif);--accent:#beafff;--bar:80px}
+html{background:#070a20;scroll-padding-top:20px}
+body{margin:0;min-height:100vh;font:16px/1.5 "PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+body:has(dialog[open]){overflow:hidden}
+.library{position:absolute;width:0;height:0;overflow:hidden}
+.icon{width:1.18em;height:1.18em;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+.i-logo,.i-gem,.i-wing{stroke:none}
+.i-wing{width:2.9em}
+.i-wing:last-child{transform:scaleX(-1)}
+.i-jump{width:1em}
+h1,h2,h3,p{margin:0}
+button,input,select{font:inherit;color:inherit;min-width:0}
+button,a,summary,select{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button,a{display:inline-flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;color:inherit;transition:color .18s,background-color .18s,border-color .18s,box-shadow .18s,transform .18s}
+button{background:none;border:0;padding:0}
+a:hover,button:hover{color:var(--gold)}
+:is(a,button,summary,input,select):focus-visible{outline:2px solid #9eedff;outline-offset:4px}
+::selection{background:#6550b1;color:white}
+summary{list-style:none}
+summary::-webkit-details-marker{display:none}
+.sky,.stardust{position:fixed;inset:0;z-index:-1;pointer-events:none}
+body{isolation:isolate}
+.sky{background:radial-gradient(ellipse at 76% 8%,#392f8666,transparent 60%),linear-gradient(180deg,#050d29a3,#0d14387d 52%,#06091dd9),url('../assets/sky/backup.webp') center/cover no-repeat}
+.stardust,.sparkles{background:radial-gradient(1.3px 1.3px at 10% 6%,#fff9cd,transparent),radial-gradient(1px 1px at 42% 76%,#fff,transparent),radial-gradient(1.5px 1.5px at 80% 48%,#aaceff,transparent);background-size:147px 131px,71px 103px,183px 161px}
+.top{border-bottom:1px solid #f3c8798a;background:linear-gradient(105deg,#080f2bf7 10%,#15244be6 60%,#090f28f7);position:relative;z-index:2;box-shadow:0 8px 35px #04061d66}
+.bar,.lobby,footer,#collection{width:min(96%,1480px);margin-inline:auto}
+.bar,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.bar{height:var(--bar);display:grid;grid-template-columns:1fr auto 1fr;padding:0 12px}
+.brand{gap:12px;justify-self:start;text-shadow:0 0 18px #fdb95033}
+.brand .i-logo{width:60px;height:60px;filter:drop-shadow(0 0 8px #75a6ff66)}
+.brand span{font:900 28px/1.25 var(--serif);color:var(--pale);letter-spacing:.12em}
+.brand small{font:600 10px/1.6 Georgia,serif;color:var(--gold);display:block;letter-spacing:.22em}
+nav{height:100%;display:flex;gap:24px}
+nav a{position:relative;min-width:145px;padding:0 19px;color:#c3cae6;font-size:17px;letter-spacing:.07em;font-weight:600}
+nav a[aria-current]{color:var(--pale);background:linear-gradient(transparent 6%,#ffca681f);text-shadow:0 0 12px #ffcd6377}
+nav a[aria-current]::before{content:"";position:absolute;bottom:-1px;height:3px;inset-inline:0;background:linear-gradient(90deg,transparent,#ffd784 25%,#fff2b3 50%,#ffd784 75%,transparent);box-shadow:0 -3px 14px #ecb55255}
+nav a[aria-current]::after{content:"";width:10px;height:10px;position:absolute;bottom:-5px;left:calc(50% - 5px);transform:rotate(45deg);background:#fff8d9;border:2px solid #edbd6c;box-shadow:0 0 15px #fac575}
+.tools{justify-self:end;display:flex;gap:24px;align-items:center;color:#f4e5c3;font-size:15px}
+.round{width:39px;height:39px;border-radius:50%;background:#091231a3;box-shadow:inset 0 0 0 3px #0a102a,inset 0 0 0 4px #ffda8d4d,0 3px 14px #02051866;border:1px solid #e9cb82b8;color:var(--pale);backdrop-filter:blur(9px)}
+.round:hover{border-color:#fff6c3;box-shadow:0 0 18px #ffdd8e77;transform:scale(1.06)}
+#help{font:700 21px Georgia,serif}
+.lobby{display:grid;grid-template-columns: minmax(0,1.04fr) minmax(510px,1fr);align-items:start}
+.stage{position:sticky;top:0;isolation:isolate;height:clamp(604px,calc(100svh - var(--bar)),1020px);min-width:0;--accent:#ba9aff}
+.stageArt,.stageArt::after,.stageArt::before,.sparkles{position:absolute;inset:0;pointer-events:none}
+.stageArt{z-index:-2;inset:0 -8% 0 -10%;overflow:hidden;mask-image:linear-gradient(to right,transparent,#000 16%,#000 83%,transparent),linear-gradient(to top,transparent,#000 21%);mask-composite:intersect}
+.stageArt img{width:100%;height:100%;object-fit:cover;object-position:50% var(--pan,13%);position:absolute;inset:0;display:block}
+.stageArt::before{content:"";background:var(--preview) 50% var(--pan,13%)/cover;filter:blur(7px)}
+.stageArt::after{content:"";background:linear-gradient(180deg,#09163424,transparent 15%,transparent 46%,#080c25bb 76%,#080d23 99%),linear-gradient(90deg,#060a2438,transparent 42%)}
+.sparkles{z-index:-1;opacity:.55;mask-image:linear-gradient(transparent 35%,black 78%,transparent)}
+.sparkles i{position:absolute;width:var(--size);height:var(--size);background:#ffefb6;clip-path:polygon(50% 0,60% 38%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 38%);filter:drop-shadow(0 0 4px var(--gold))}
+.serial,.kicker,.railLabel,.collectionTitle small,.micro{text-transform:uppercase;font:600 12px/1.5 var(--display);letter-spacing:.16em}
+.serial{position:absolute;top:32px;left:4%;padding:7px 23px 7px 12px;background:linear-gradient(90deg,#070e2cd9,#080c27a6 77%,transparent);border-left:2px solid var(--gold);color:#fff1ca;display:flex;align-items:center;gap:8px}
+.serial .i-gem{width:10px}
+.expand{position:absolute;right:6%;top:30px}
+.signature{position:absolute;inset:auto 4% 150px;text-shadow:0 2px 5px #060924,0 0 24px #070b29}
+.signature .kicker,.bio .kicker,.collectionTop .kicker{color:var(--gold);display:flex;align-items:center;gap:8px;font-size:16px;font-weight:700}
+.signature h2,.bio h2{font:900 clamp(48px,4.2vw,76px)/1.35 var(--serif);letter-spacing:.05em;margin:3px 0 5px;color:#fff9eb}
+.signature h2 button{display:inline-flex;align-items:center;text-shadow:inherit}
+.signature h2 .i-arrow{width:.38em;height:.38em;color:var(--pale)}
+.association{display:flex;align-items:center;gap:11px;font-size:17px;letter-spacing:.035em;font-weight:600}
+.association b{font-size:19px;color:var(--pale)}
+.association::before{content:"";width:26px;height:1px;background:var(--gold)}
+.association span{font-size:14px;color:#e3e8ff;font-weight:400}
+.rail{position:absolute;bottom:22px;left:0;width:97%;text-shadow:0 2px 5px #050927}
+.railTrack,.cast,.railLabel{display:flex;align-items:center;justify-content:center}
+.railLabel{margin:0 5% 12px;gap:10px;color:var(--gold);font-size:13px}
+.railLabel i{height:1px;flex:1;background:linear-gradient(90deg,transparent,#f7d79499)}
+.railLabel i:last-child{transform:scaleX(-1)}
+.railTrack>button{width:34px;height:60px;color:var(--gold);flex:none}
+.prev .icon{transform:scaleX(-1)}
+.cast{gap:clamp(5px,.6vw,10px);flex:1;min-width:0}
+.portrait{position:relative;isolation:isolate;overflow:visible;display:block;background:linear-gradient(160deg,#fff0c7,var(--accent) 52%,#665b90);padding:1.5px;transition:filter .18s,transform .2s}
+.portrait,.portrait i{border-radius:9px 2px 9px 2px}
+.portrait i{position:relative;overflow:hidden;display:block;width:100%;height:100%}
+.portrait img{position:absolute;display:block;background:#25315c;left:50%;top:47%;width:270%;height:auto;transform:translate(var(--fx),var(--fy))}
+#solo{padding:5px 12px;border-radius:6px 2px;border:1px solid #ffd98b9c;font-size:14px;letter-spacing:.05em;background:#0c143a99;color:#ffe3a6;text-shadow:0 1px 2px #101732}
+#solo:hover{border-color:#ffda82;background:#203065d9}
+.stageArt{pointer-events:auto;cursor:zoom-in;touch-action:pan-y}
+.serial{pointer-events:none}
+.cast button{position:relative}
+.cast button{flex:1;min-width:0;max-width:64px;aspect-ratio:.82}
+.cast .portrait{width:100%;height:100%;filter:saturate(.82) brightness(.85)}
+.cast button:hover,.cast button[aria-pressed=true]{transform:translateY(-5px);filter:drop-shadow(0 1px 8px var(--accent))}
+.cast button:hover .portrait,.cast button[aria-pressed=true] .portrait{filter:none;background:linear-gradient(#fff1c6,#ffbe55);padding:2px}
+.cast button[aria-pressed=true]::after{content:"";position:absolute;bottom:-4px;left:calc(50% - 4px);width:8px;height:8px;background:#ffdb8d;transform:rotate(45deg);border:1px solid #fffce0}
+
+.deck{position:relative;margin:28px 12px 24px 8px;min-width:0}
+.panel,.helpBox{position:relative;padding:24px clamp(18px,2.1vw,34px) 20px;background:radial-gradient(ellipse 110% 36% at 50% -12%,#32529ba6,transparent),linear-gradient(145deg,#131f45ee,#0a102af5 60%,#15183be8);backdrop-filter:blur(24px);border:1px solid #f4d092a6;border-radius:18px 4px;box-shadow:0 16px 45px #030a2680,inset 0 0 0 5px #0c1736,inset 0 0 0 6px #bfa57444,inset 0 0 42px #304b8d52}
+.panel::before,.panel::after{content:"";pointer-events:none;position:absolute;inset:-1px -1px auto auto;width:80px;height:80px;background:linear-gradient(225deg,#ffebbc,#c9954e 45%,transparent 50%);clip-path:polygon(0 0,100% 0,100% 100%,96% 100%,96% 23%,87% 14%,83% 18%,79% 14%,83% 10%,77% 4%,0 4%)}
+.panel::after{transform:rotate(180deg);inset:auto auto -1px -1px}
+.titlebar h1,.helpBox h2{font:800 clamp(23px,2vw,30px)/1.25 var(--serif);letter-spacing:.055em;display:flex;align-items:center;gap:10px;color:var(--pale)}
+.titlebar .icon,.helpBox h2 .icon{width:1.36em;height:1.36em}
+#reset,.footnote button,.meta a{color:var(--gold);font-size:14px}
+#reset{padding:8px}
+#reset:hover .icon{transform:rotate(-55deg)}
+.presets{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:19px 0 16px}
+.presets button{border:1px solid #7890cb64;background:linear-gradient(180deg,#31447788,#1b2b5788);border-radius:8px 2px;min-height:39px;font-size:14px;white-space:nowrap;color:#e9f0ff;gap:5px}
+.presets .icon{color:#a3c9ff}
+.presets button:nth-child(2) .icon{color:#ff9c9e}
+.presets button:nth-child(3) .icon{color:#93e8ce}
+.presets button:nth-child(4) .icon{color:#ffd078}
+.presets button:hover,.presets button[aria-pressed=true]{color:var(--pale);background:linear-gradient(#a8813c69,#614d484d);border-color:#edc27a;box-shadow:inset 0 0 8px #fcaf411f}
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+label{color:#d6e3ff;font-size:14px}
+label small{font-size:12px;letter-spacing:.04em;color:var(--muted)}
+.stepper,select,.extra input{background:#090f29c9;border-radius:6px;color:#fff6d7;border:1px solid #8098d16e}
+.stepper{display:grid;grid-template-columns:34px 1fr 34px;margin-top:5px;min-height:42px}
+.stepper button{color:#afc7f3}
+.stepper button:hover{background:#6e95f334;color:white}
+input{appearance:textfield;-moz-appearance:textfield;background:transparent;border:0;text-align:center;font-size:18px;font-weight:600;width:100%;padding:0;color:#fffafd}
+input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{appearance:none;margin:0}
+.stepper:focus-within,select:focus,.extra input:focus{outline:1px solid var(--gold)}
+.stepper input:focus-visible{outline:0}
+input:invalid{color:#ff9d91}
+#advanced summary{display:flex;align-items:center;color:#b8ccf6;font-size:14px;min-height:43px;padding-top:6px;gap:7px}
+#advanced summary:hover{color:var(--gold)}
+#filters{flex:1;text-align:right;min-width:0;color:var(--gold)}
+#advanced summary .i-arrow,.chevron{transform:rotate(90deg);transition:transform .2s}
+#advanced[open] summary .i-arrow,article details[open] .chevron{transform:rotate(-90deg)}
+select{padding:6px 7px;font-size:14px;max-width:100%;background-color:#101935}
+.extra{margin:2px 0 12px;grid-template-columns:.75fr 1fr 1.3fr}
+.extra select,.extra input{width:100%;margin-top:6px;height:40px;font-size:15px}
+.ornament{display:flex;align-items:center;color:var(--gold);gap:10px;line-height:1}
+.ornament::before,.ornament::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,#eaaf62bd)}
+.ornament::after{transform:rotate(180deg)}
+.ornament .icon{width:14px;height:14px;filter:drop-shadow(0 0 6px #ffc873)}
+.listHead{margin-top:7px}
+.listHead h2{font-size:20px;letter-spacing:.04em}
+#sort{min-height:34px;border-color:#aec5f04a;color:#d9e6ff}
+.summary,.footnote,.meta,.method{font-size:13px;color:var(--muted)}
+.summary{margin:3px 0 12px}
+#list{display:grid;gap:8px}
+article{position:relative;border:1px solid #89a0cc42;border-radius:10px 3px;background:linear-gradient(105deg,#2c417066,#1b244668);transition:background .2s,border-color .2s}
+article[data-chosen]{border-color:#e8ba71c4;background:linear-gradient(102deg,#ad814329,#7069a533);box-shadow:inset 0 0 20px #efb5510e}
+article:hover{border-color:#c0d5ffbb}
+article[data-chosen]::before{content:"";position:absolute;width:3px;height:32px;background:var(--gold);left:-1.5px;top:19px;box-shadow:0 0 12px #ffb852}
+article summary{display:grid;grid-template-columns:50px minmax(0,1fr) auto 16px;gap:12px;align-items:center;padding:10px 13px;min-height:72px}
+article summary .portrait{width:50px;height:50px}
+.names,.cost{display:grid;gap:3px}
+.name{font-size:18px;color:#fbfbff;font-weight:650;line-height:1.25;overflow-wrap:anywhere}
+.cost{text-align:right;white-space:nowrap}
+.total{color:var(--gold);font:700 22px/1.1 Georgia,"Times New Roman",serif}
+.plan,.price{color:#c1cee8;font-size:13px}
+.chevron{color:#c5d4f0}
+.meta{padding:2px 16px 15px 75px;line-height:1.7}
+.meta p{margin:0 0 7px}
+.actions{display:flex;align-items:center;gap:15px;flex-wrap:wrap;margin-top:10px}
+.meta button{color:#c4e1ff;font-size:14px}
+.meta .primary,.primary{display:inline-flex;justify-content:center;align-items:center;min-height:36px;border:1px solid #ffe9af;background:linear-gradient(#fff1bd,#efbd65);color:#241642;border-radius:9px 2px;padding:6px 16px;font-size:14px;font-weight:700;box-shadow:0 2px 10px #ca9f441f,inset 0 0 0 3px #ae743833}
+.primary:hover,.meta .primary:hover{color:#0f1434;filter:brightness(1.08);transform:translateY(-1px)}
+.footnote{margin-top:14px}
+.footnote button{white-space:nowrap}
+.empty{padding:24px 8px;color:#ecdac6;font-size:15px}
+.empty button{display:flex;margin-top:12px}
+footer{padding:18px 10px 22px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+footer a{color:#e7dbbd}
+
+#collection{max-width:1350px;padding:42px 20px}
+.collectionTop{text-align:center;margin-bottom:36px}
+.collectionTop .kicker{font:600 12px Georgia,serif;letter-spacing:.24em;justify-content:center}
+.collectionTop h2{font:900 42px/1.5 var(--serif);letter-spacing:.12em;color:var(--pale);margin:7px auto}
+.collectionTop p{font-size:14px;color:#dce5ff}
+.collectionTitle{font:700 22px/1.5 var(--serif);display:flex;align-items:center;gap:10px;margin:30px 0 16px;color:var(--pale)}
+.collectionTitle::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#f9dfb280,transparent)}
+.collectionTitle small{font-size:16px;color:var(--gold)}
+.album{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:20px}
+.card{position:relative;overflow:hidden;isolation:isolate;aspect-ratio:2/3;align-items:end;justify-content:start;text-align:left;border-radius:20px 4px;border:1px solid #e9d198bb;background:linear-gradient(#243760,#050c22);box-shadow:0 8px 28px #02071e80}
+.card img,.card::before,.card::after{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.card img{object-fit:cover;z-index:-2;transition:transform .45s ease}
+.card::after{content:"";z-index:-1;background:linear-gradient(transparent 43%,#070c24af 75%,#070c24fa)}
+.card::before{content:"";width:auto;height:auto;inset:5px;border:1px solid #f0d39870;border-radius:15px 2px}
+.card:hover{transform:translateY(-4px);box-shadow:0 0 24px color-mix(in srgb,var(--accent) 55%,transparent);border-color:#ffe3af}
+.card:hover img{transform:scale(1.045)}
+.card span{padding:10px 15px 15px;color:var(--pale);width:100%;text-shadow:0 1px 6px #000}
+.card b,.card small,.card em{display:block}
+.card b{font:800 25px/1.4 var(--serif);color:#fff9eb}
+.card small{font-size:14px;color:#dce5ff}
+.card em{position:absolute;top:11px;right:10px;font-style:normal;font-size:12px;color:#ffdbcc;border:1px solid #ffb7a8a6;background:#421128e8;padding:2px 7px;border-radius:5px}
+.heldTitle{color:#ffcbb5}
+dialog{margin:auto;padding:0;border:none;color:var(--ink);background:transparent}
+dialog::backdrop{background:#03051ace;backdrop-filter:blur(14px)}
+.artViewer{max-width:100%;max-height:100dvh;overflow:visible}
+.frame{position:relative;height:min(94dvh,1160px);max-width:100vw;width:min(62.67dvh,774px);isolation:isolate;overflow:hidden;border:1px solid #cba96a;border-radius:18px 4px;background:#090f25}
+.viewerArt{position:absolute;inset:0;z-index:-1;background:var(--preview) center 15%/cover no-repeat}
+.viewerArt img{width:100%;height:100%;object-fit:cover;object-position:center 15%;display:block}
+.close,.focusArt,.frame>.prev,.frame>.next{position:absolute;z-index:2}
+.close{top:14px;right:14px}
+.focusArt{top:14px;left:14px}
+.frame>.prev,.frame>.next{top:47%}
+.frame>.prev{left:14px}
+.frame>.next{right:14px}
+.bio{position:absolute;inset:auto 0 0;padding:14% 7% 6%;background:linear-gradient(transparent,#070e2ae0 35%,#050924);text-shadow:0 2px 5px #07071b}
+.bio h2{display:flex;align-items:baseline;gap:12px;font-size:clamp(32px,5vh,52px);flex-wrap:wrap}
+.bio h2 small{font:600 17px var(--display);color:var(--gold)}
+.bio .quote{font-size:clamp(14px,1.9vh,18px);line-height:1.7}
+.bio .flag{color:#ffccbb;font-size:14px;margin-top:12px}
+.bio .actions{margin-top:18px}
+.bio .primary{min-height:43px;text-shadow:none}
+.bio a{font-size:14px;color:#fff1ca}
+.frame.clean{max-height:150vw;background:#06081b}
+.clean .viewerArt{background:none}
+.clean .viewerArt img{object-fit:contain;object-position:center}
+.clean .bio,.clean>.prev,.clean>.next{display:none}
+.clean .focusArt,.clean .close{opacity:.62}
+.clean .focusArt:hover,.clean .close:hover{opacity:1}
+.helpBox{width:min(525px,92vw);max-height:89dvh;padding:30px}
+.helpBox h3{margin:18px 0 6px;font-size:16px;color:#ffdc92}
+.helpBox p{font-size:15px;color:#dfe6ff;line-height:1.7;margin:5px 0}
+@media(min-width:1350px){.album{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:1140px){
+ .lobby{grid-template-columns: minmax(0,1fr) minmax(480px,1.1fr)}
+ .deck{margin-right:0}
+ .panel{padding:22px 19px}
+ .brand span{font-size:24px}
+ .brand .i-logo{width:52px;height:52px}
+ nav{gap:8px}
+ nav a{min-width:132px}
+ .cast{gap:5px}
+ .fields{gap:8px}
  .presets button{font-size:13px}
- .summary{margin-bottom:12px}
+ .railTrack>button{width:28px}
+ .signature{bottom:125px}
+ .stageArt{inset-inline:-11% -10%}
 }
-@media(max-width:359px){
- .presets{display:grid}
+@media(max-width:960px){
+ :root{--bar:68px}
+ .bar{grid-template-columns:1fr auto auto;padding:0 4px;gap:20px}
+ nav a{min-width:110px;padding:0 10px;font-size:16px}
+ .tools{gap:15px;font-size:14px}
+ .tools .i-jump{display:none}
+ .lobby{grid-template-columns: minmax(0,1fr) minmax(436px,1.25fr)}
+ .stepper{grid-template-columns:28px 1fr 28px}
+ .presets .icon{display:none}
+ .signature h2{font-size:41px}
+ .stageArt{inset-inline:-18% -15%}
+ .cast{overflow-x:auto;scrollbar-width:none;justify-content:start;min-height:80px;padding:12px 5px}
+ .cast button{flex:0 0 43px}
+ .railLabel{margin-bottom:0}
+ .signature{bottom:132px}
+ .railTrack>button{width:24px}
+ .association{gap:6px}
+ .association::before{display:none}
+ .association b{font-size:16px}
+ .association span{font-size:13px}
+ .serial{font-size:11px}
+ .serial,.expand{top:20px}
+ .panel{padding-inline:16px}
+ .deck{margin-top:18px}
+ article summary{gap:9px}
+}
+@media(max-width:800px){
+ :root{--bar:60px}
+ .bar{padding:0 10px;gap:6px;width:100%}
+ .tools>a,.brand small{display:none}
+ .brand{gap:5px}
+ .brand span{font-size:19px}
+ .brand .i-logo{width:37px;height:37px}
+ .bar .round{width:32px;height:32px}
+ nav{gap:8px}
+ nav a{min-width:auto;padding:0 9px;font-size:15px}
+ .lobby{display:block;width:100%;max-width:700px}
+ .stage{position:relative;height:clamp(286px,67vw,416px);width:100%}
+ .stageArt{inset:0;mask-image:linear-gradient(black 68%,transparent 100%)}
+ .stageArt img,.stageArt::before{object-position:50% 13%;background-position:50% 13%}
+ .stageArt::after{background:linear-gradient(to right,#05091d90,transparent 58%),linear-gradient(transparent 38%,#080c2599 76%,#080d23 100%)}
+ .serial{font-size:10px;left:4%;top:14px}
+ .expand{right:4%;top:14px}
+ .signature{bottom:90px;left:5%}
+ .signature .kicker{font-size:13px}
+ .signature h2{font-size:40px;line-height:1.2}
+ .association span{font-size:13px}
+ .association b{font-size:16px}
+ .rail{width:96%;left:2%;bottom:4px}
+ .railLabel{display:none}
+ .railTrack{margin:auto;max-width:570px}
+ .railTrack>button{width:30px}
+ .cast{gap:8px;min-height:65px;justify-content:center}
+ .cast button{flex:1;max-width:50px;aspect-ratio:1}
+ .deck{margin:0 10px 16px}
+ .panel{padding:18px 20px}
+ .presets{margin:12px 0}
+ .presets .icon{display:inline-block}
+ .stepper{grid-template-columns:34px 1fr 34px}
+ footer{padding:15px 10px 26px;flex-wrap:wrap;justify-content:center;gap:12px 20px}
+ #collection{padding:24px 6px}
+ .album{gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .collectionTop h2{font-size:33px}
+}
+@media(max-width:565px){
+ .brand span{display:none}
+ .brand .icon{width:41px;height:41px}
+ .bar{grid-template-columns:42px auto 34px;gap:4px}
+ nav{justify-content:center;gap:6px}
+ nav a{font-size:14px;padding:0 7px;letter-spacing:0;gap:5px}
+ .stage{height:clamp(285px,77vw,370px)}
+ .stageArt img,.stageArt::before{object-position:50% 5%;background-position:50% 5%}
+ .signature{left:5%}
+ .signature h2{margin:2px 0}
+ .signature .kicker{font-size:12px}
+ .association{gap:8px}
+ .rail{width:100%;left:0;bottom:0}
+ #solo{font-size:12px;padding:3px 9px}
+ .signature .i-wing{width:2em}
+ .signature{bottom:66px}
+ .signature h2{font-size:32px}
+ .collectionTop p{max-width:100%}
+ .railTrack>button{width:21px}
+ .railTrack .icon{width:15px}
+ .cast{gap:4px;padding-inline:2px}
+ .cast button{aspect-ratio:.86}
+ .cast button[aria-pressed=true]{transform:translateY(-3px)}
+ .deck{margin:0 6px 12px}
+ .panel{padding:12px 14px 16px}
+ .titlebar h1{font-size:21px;gap:6px}
+ .presets{gap:4px;margin:8px 0}
+ .presets .icon{display:none}
+ .presets button{font-size:13px;min-height:36px}
  .fields{gap:6px}
- .fields label{font-size:12px}
+ .fields label,.fields small{font-size:12px}
+ .stepper{grid-template-columns:24px 1fr 24px;min-height:38px;margin-top:3px}
+ .stepper .icon{width:14px}
+ input{font-size:16px}
+ .extra{grid-template-columns:1fr 1fr}
+ .extra label:last-child{grid-column:1/-1}
+ .extra select,.extra input{font-size:16px}
+ #advanced summary{min-height:37px;font-size:13px}
+ #filters{font-size:12px}
+ .listHead{margin-top:4px}
+ .listHead h2{font-size:18px}
+ #sort{font-size:13px}
+ .summary{font-size:12px;margin:4px 0 9px}
+ article summary{padding:9px;gap:8px;grid-template-columns:43px minmax(0,1fr) auto 13px;min-height:66px}
+ article summary .portrait{width:43px;height:43px}
+ .name{font-size:16px}
+ .plan,.price{font-size:12px}
+ .total{font-size:19px}
+ .chevron{width:14px}
+ .meta{padding:7px 12px 12px}
+ .footnote,.footnote button{font-size:12px}
+ .collectionTop p{font-size:13px;max-width:23em;margin:auto}
+ .album{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .card b{font-size:21px}
+ .card small{font-size:13px}
+ .frame{height:min(96dvh,174vw);border-radius:0}
+ .bio{padding:20% 6% 5%}
+ .bio h2{font-size:32px}
+ .bio .kicker{font-size:14px}
+ .bio .actions{margin-top:10px}
+ .expand,.round{width:36px;height:36px}
 }
+@media(max-width:365px){
+ nav a{font-size:13px}
+ .presets button{font-size:12px}
+ .panel{padding-inline:11px}
+ .name{font-size:15px}
+ .stepper{grid-template-columns:21px 1fr 21px}
+ article summary{padding-inline:7px;gap:6px;grid-template-columns:36px minmax(0,1fr) auto 12px}
+ article summary .portrait{width:36px;height:36px}
+ .signature{bottom:60px}
+ .footnote{font-size:11px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .sparkles i{animation:drift 7s ease-in-out infinite;animation-delay:var(--delay)}
+ .brand .icon{animation:glint 6s ease-in-out infinite}
+ .stageArt img,.viewerArt img,.signature.in,.card{animation:reveal .4s ease-out both}
+ .card{animation-delay:var(--delay);animation-fill-mode:backwards}
+ dialog[open]{animation:reveal .2s ease-out}
+ @keyframes drift{0%,100%{opacity:0;transform:translateY(20px) scale(.45)}45%{opacity:1;transform:translateY(-16px) scale(1)}85%{opacity:0;transform:translateY(-60px) scale(.6)}}
+ @keyframes glint{50%{filter:drop-shadow(0 0 9px #72ddffb0)}}
+ @keyframes reveal{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+
+@media(min-width:801px) and (max-height:820px) {
+  :root{--bar:64px}
+  .brand .i-logo{width:48px;height:48px}
+  .deck{margin-block:14px}
+  .panel{padding-block:14px}
+  .presets{margin:10px 0}
+  .presets button{min-height:34px}
+  .signature{bottom:115px}
+  .signature h2{font-size:44px}
+  .rail{bottom:12px}
+  .railLabel{margin-bottom:8px}
+  .cast button{max-width:50px}
+  article summary{padding-block:7px;min-height:60px}
+  article summary .portrait{width:45px;height:45px}
+  #advanced summary{min-height:34px}
+  .listHead{margin-top:3px}
+  .summary{margin-bottom:8px}
+  #list{gap:5px}
+}
+@media(max-height:550px) and (orientation:landscape){
+ .frame{height:96dvh;width:min(85vw,820px);display:grid;grid-template-columns:40% 60%;align-items:center}
+ .viewerArt{inset:0 60% 0 0}
+ .bio{position:relative;grid-column:2;max-height:95dvh;overflow:auto;padding:42px 46px 18px 18px;background:none}
+ .bio h2{font-size:28px}
+ .bio .actions{margin-top:10px}
+ .clean .viewerArt{inset:0}
+}
+
 </style>
-<main>
-<header>
-<div class="eyebrow">✦　VPN　/　2026</div>
-<h1>套餐比价台</h1>
-<p>9 家服务商 · 79 种付款方案</p>
+</head>
+<body>
+<svg class="library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+ <linearGradient id="metal" x2=".12" y2="1"><stop stop-color="#fffbca"/><stop offset=".5" stop-color="#f3c374"/><stop offset=".74" stop-color="#fff6c0"/><stop offset="1" stop-color="#d89549"/></linearGradient>
+ <linearGradient id="ice" x2=".4" y2="1"><stop stop-color="#edfcff"/><stop offset=".55" stop-color="#70d8ff"/><stop offset="1" stop-color="#8256f5"/></linearGradient>
+ <symbol id="ico-logo" viewBox="0 0 100 100">
+   <g fill="none" stroke="url(#metal)" stroke-width="2"><circle cx="50" cy="50" r="34"/><circle cx="50" cy="50" r="40" stroke-dasharray="1 6"/><ellipse cx="50" cy="50" rx="51" ry="13" transform="rotate(-29 50 50)"/></g>
+   <path fill="url(#metal)" stroke="#fff5c5" d="M50 1 58 36 75 24 64 42 99 50 64 58 75 76 58 64 50 99 42 64 25 76 36 58 1 50 36 42 25 24 42 36Z"/>
+   <path fill="#a05e37" d="M50 1V50L58 36ZM99 50H50L64 58ZM50 99V50L42 64ZM1 50H50L36 42Z"/>
+   <path fill="url(#ice)" stroke="#142251" stroke-width="2" d="M50 30 64 50 50 70 36 50Z"/>
+   <path fill="#fff" d="M50 37Q50 49 60 50Q50 51 50 63Q50 51 40 50Q50 49 50 37"/>
+ </symbol>
+ <symbol id="ico-gem" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 0Q13 10 23 12Q13 13 12 24Q11 13 1 12Q11 10 12 0"/></symbol>
+ <symbol id="ico-wing" viewBox="0 0 65 24"><path fill="currentColor" stroke="none" d="M0 0 59 8 65 14 16 9ZM22 13 58 16 62 20 34 19ZM40 22 60 22 63 24 48 24Z"/></symbol>
+ <symbol id="ico-prism" viewBox="0 0 24 24"><path d="M2 9L7 3H17L22 9 12 21ZM2 9H22M12 21L8 9 12 3 16 9Z"/></symbol>
+ <symbol id="ico-book" viewBox="0 0 24 24"><path d="M12 6Q8 2 2 4V19Q8 17 12 21Q16 17 22 19V4Q16 2 12 6V21"/></symbol>
+ <symbol id="ico-crew" viewBox="0 0 24 24"><path d="M9 4H5L2 6V19L5 21H19L22 19V7H14"/><path d="M18 1V9M14 5H22M6 17Q12 11 18 17"/><circle cx="11" cy="10" r="3"/></symbol>
+ <symbol id="ico-reset" viewBox="0 0 24 24"><path d="M5 6A9 9 0 1 1 4 17M4 2V8H10"/></symbol>
+ <symbol id="ico-adjust" viewBox="0 0 24 24"><path d="M2 7H6M11 7H22M2 17H12M17 17H22"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></symbol>
+ <symbol id="ico-plus" viewBox="0 0 24 24"><path d="M4 12H20M12 4V20"/></symbol>
+ <symbol id="ico-minus" viewBox="0 0 24 24"><path d="M4 12H20"/></symbol>
+ <symbol id="ico-expand" viewBox="0 0 24 24"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></symbol>
+ <symbol id="ico-arrow" viewBox="0 0 24 24"><path d="M8 4 16 12 8 20"/></symbol>
+ <symbol id="ico-jump" viewBox="0 0 24 24"><path d="M5 19 19 5M7 5H19V17"/></symbol>
+ <symbol id="ico-close" viewBox="0 0 24 24"><path d="M5 5 19 19M5 19 19 5"/></symbol>
+ <symbol id="ico-moon" viewBox="0 0 24 24"><path d="M10 3A9 9 0 1 0 21 14 8 8 0 0 1 10 3Z"/><path d="M18 2V10M14 6H22"/></symbol>
+ <symbol id="ico-home" viewBox="0 0 24 24"><path d="M2 11 12 3 22 11M5 10V21H19V10M10 21V15H14V21"/></symbol>
+ <symbol id="ico-orbit" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><ellipse cx="12" cy="12" rx="12" ry="3" transform="rotate(-32 12 12)"/></symbol>
+ <symbol id="ico-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14H11L10 22 20 9H13Z"/></symbol>
+</defs>
+</svg>
+<div class="sky" aria-hidden="true"></div>
+<div class="stardust" aria-hidden="true"></div>
+<header class="top">
+ <div class="bar">
+   <a class="brand" href="#compare" aria-label="星空航线比价台">
+     <svg class="icon i-logo" aria-hidden="true"><use href="#ico-logo"/></svg><span>星空航线<small>CELESTIAL ROUTES</small></span>
+   </a>
+   <nav aria-label="主导航">
+    <a href="#compare" id="compareTab" aria-current="page"><svg class="icon i-prism" aria-hidden="true"><use href="#ico-prism"/></svg>套餐比价</a>
+    <a href="#gallery" id="galleryTab"><svg class="icon i-crew" aria-hidden="true"><use href="#ico-crew"/></svg>角色图鉴</a>
+   </nav>
+   <div class="tools">
+     <a href="https://github.com/OXWWXO/VPN-suggestions#providers" target="_blank" rel="noreferrer"><svg class="icon i-book" aria-hidden="true"><use href="#ico-book"/></svg>选购指南 <svg class="icon i-jump" aria-hidden="true"><use href="#ico-jump"/></svg></a>
+     <button class="round" id="help" aria-label="比价说明" title="比价说明">?</button>
+   </div>
+ </div>
 </header>
-<div class="layout">
-<aside>
-<div class="head"><h2>我的预算</h2><button id="reset">重置</button></div>
-<div class="fields">
-<label>每月用量 (GB)<input id="usage" type="number" inputmode="decimal" min="0.01" max="100000" step="0.01" required value="80"></label>
-<label>单次上限 (元)<input id="limit" type="number" inputmode="decimal" min="0" max="100000" step="0.01" required value="50"></label>
-<label>用几个月<input id="months" type="number" inputmode="numeric" min="1" max="12" step="1" required value="3"></label>
-</div>
-<details id="advanced">
-<summary>更多筛选<span id="filters"></span></summary>
-<div class="fields">
-<label>节点倍率<input id="rate" type="number" inputmode="decimal" min="0.01" max="100" step="0.01" required value="1"></label>
-<label>套餐类型<select id="kind">
-<option value="all">全部类型</option><option value="monthly">只看月付</option>
-<option value="pool">总量包</option><option value="home">住宅出口</option>
-<option value="static">美国静态家宽</option></select></label>
-<label>服务商<select id="provider"><option value="all">全部服务商</option></select></label>
-</div>
-</details>
-<div class="presets" role="group" aria-label="快捷场景">
-<button data-preset="0">三个月轻用</button><button data-preset="1">固定住宅</button>
-<button data-preset="2">全年备用</button><button data-preset="3">双倍率视频</button>
-</div>
-</aside>
-<section class="results">
-<div class="head"><h2 id="title">比价结果</h2>
-<label class="sort"><select id="sort" aria-label="排序"><option value="total">总价最低</option><option value="amount">单次付款最低</option></select></label></div>
-<div role="status" id="stats" class="summary"></div>
-<div id="list"></div>
-<noscript>请启用 JavaScript，或查看<a href="https://github.com/OXWWXO/VPN-suggestions/blob/main/docs/comparison.md">选购算例</a>。</noscript>
-<p class="hint">历史参考价，未计手续费和优惠。点开方案可看来源。</p>
-<details class="method"><summary>怎么算？</summary>
-<p>每月用量 × 节点倍率 = 每月扣量。1 GiB 约等于 1.074 GB，计算采用精确字节数。</p>
-<p>月度额度逐月核对。每 30 天重置按一个月估算。全年共用和不限时包都需一次覆盖全部用量。</p>
-<p>按相同周期续费，整单计价。例如用四个月的季付档，要付两次季费。不混搭，不计重置或独享 IP 等附加费用。</p>
-<p>按 2026 年 12 月 12 日整理的资料估算，入口沿用 12 月 8 日的核查结果。比价不代表在售或可用。输入只在浏览器中计算。</p>
-</details>
-</section></div>
-<footer><a href="https://github.com/OXWWXO/VPN-suggestions#providers">返回选购指南 ↗</a><a href="https://github.com/OXWWXO/VPN-suggestions/blob/main/docs/comparison.md">看五个算例 ↗</a></footer>
+<main>
+ <div id="compareView" class="lobby">
+   <section class="stage" aria-label="角色展示">
+     <div class="stageArt" id="stageArt"></div>
+     <div class="sparkles" aria-hidden="true"></div>
+     <div class="serial" id="serial"></div>
+     <button class="round expand" id="openArt" aria-label="查看角色立绘" title="查看角色立绘"><svg class="icon i-expand" aria-hidden="true"><use href="#ico-expand"/></svg></button>
+     <div class="signature" id="signature"></div>
+     <div class="rail">
+       <div class="railLabel"><i></i><span>领航员</span><span id="position"></span><i></i></div>
+       <div class="railTrack">
+         <button id="prev" class="prev" aria-label="上一位领航员"><svg class="icon i-arrow" aria-hidden="true"><use href="#ico-arrow"/></svg></button>
+         <div id="cast" aria-label="切换领航员" class="cast"></div>
+         <button id="next" aria-label="下一位领航员"><svg class="icon i-arrow" aria-hidden="true"><use href="#ico-arrow"/></svg></button>
+       </div>
+     </div>
+   </section>
+   <section class="deck" aria-label="比价工具">
+     <div class="panel">
+       <div class="row titlebar">
+         <h1><svg class="icon i-logo" aria-hidden="true"><use href="#ico-logo"/></svg>套餐比价台</h1>
+         <button id="reset"><svg class="icon i-reset" aria-hidden="true"><use href="#ico-reset"/></svg>重置</button>
+       </div>
+       <div class="presets" role="group" aria-label="快捷场景">
+         <button data-preset="0"><svg class="icon i-moon" aria-hidden="true"><use href="#ico-moon"/></svg>三个月轻用</button>
+         <button data-preset="1"><svg class="icon i-home" aria-hidden="true"><use href="#ico-home"/></svg>固定住宅</button>
+         <button data-preset="2"><svg class="icon i-orbit" aria-hidden="true"><use href="#ico-orbit"/></svg>全年备用</button>
+         <button data-preset="3"><svg class="icon i-bolt" aria-hidden="true"><use href="#ico-bolt"/></svg>双倍率视频</button>
+       </div>
+       <div class="fields">
+         <div><label for="usage">每月用量 <small>GB</small></label>
+          <div class="stepper"><button data-input="usage" data-delta="-10" aria-label="减少每月用量"><svg class="icon i-minus" aria-hidden="true"><use href="#ico-minus"/></svg></button>
+           <input id="usage" type="number" inputmode="decimal" min="0.01" max="100000" step="0.01" required value="80">
+           <button data-input="usage" data-delta="10" aria-label="增加每月用量"><svg class="icon i-plus" aria-hidden="true"><use href="#ico-plus"/></svg></button>
+          </div></div>
+         <div><label for="limit">单次预算 <small>元</small></label>
+          <div class="stepper"><button data-input="limit" data-delta="-10" aria-label="减少单次预算"><svg class="icon i-minus" aria-hidden="true"><use href="#ico-minus"/></svg></button>
+           <input id="limit" type="number" inputmode="decimal" min="0" max="100000" step="0.01" required value="50">
+           <button data-input="limit" data-delta="10" aria-label="增加单次预算"><svg class="icon i-plus" aria-hidden="true"><use href="#ico-plus"/></svg></button>
+          </div></div>
+         <div><label for="months">使用时长 <small>月</small></label>
+          <div class="stepper"><button data-input="months" data-delta="-1" aria-label="减少使用月数"><svg class="icon i-minus" aria-hidden="true"><use href="#ico-minus"/></svg></button>
+           <input id="months" type="number" inputmode="numeric" min="1" max="12" step="1" required value="3">
+           <button data-input="months" data-delta="1" aria-label="增加使用月数"><svg class="icon i-plus" aria-hidden="true"><use href="#ico-plus"/></svg></button>
+          </div></div>
+       </div>
+       <details id="advanced">
+         <summary><svg class="icon i-adjust" aria-hidden="true"><use href="#ico-adjust"/></svg>更多筛选<span id="filters"></span><svg class="icon i-arrow" aria-hidden="true"><use href="#ico-arrow"/></svg></summary>
+         <div class="fields extra">
+           <label>节点倍率<input id="rate" type="number" inputmode="decimal" min="0.01" max="100" step="0.01" required value="1"></label>
+           <label>套餐类型<select id="kind">
+             <option value="all">全部类型</option><option value="monthly">只看月付</option>
+             <option value="pool">总量包</option><option value="home">住宅出口</option>
+             <option value="static">美国静态家宽</option>
+           </select></label>
+           <label>服务商<select id="provider"><option value="all">全部服务商</option></select></label>
+         </div>
+       </details>
+       <div class="ornament"><svg class="icon i-gem" aria-hidden="true"><use href="#ico-gem"/></svg></div>
+       <div class="row listHead">
+         <h2 id="title">匹配方案</h2>
+         <select id="sort" aria-label="排序"><option value="total">总价最低</option><option value="amount">单次付款最低</option></select>
+       </div>
+       <div id="stats" role="status" class="summary"></div>
+       <div id="list"></div>
+       <noscript>请启用 JavaScript 或查看<a href="https://github.com/OXWWXO/VPN-suggestions/blob/main/docs/comparison.md">静态算例</a>。</noscript>
+       <div class="row footnote"><span>历史参考价，未计手续费和优惠。</span><button id="explain">如何计算？</button></div>
+     </div>
+   </section>
+ </div>
+ <section id="collection" aria-labelledby="galleryTitle" hidden>
+   <div class="collectionTop">
+     <span class="kicker"><svg class="icon i-wing" aria-hidden="true"><use href="#ico-wing"/></svg> CHARACTER ARCHIVE <svg class="icon i-wing" aria-hidden="true"><use href="#ico-wing"/></svg></span>
+     <h2 id="galleryTitle">领航员图鉴</h2>
+     <p>选择一位领航员，查看立绘与对应服务。</p>
+   </div>
+   <div id="albums"></div>
+ </section>
 </main>
+<footer>
+ <a href="https://github.com/OXWWXO/VPN-suggestions" target="_blank" rel="noreferrer">返回选购指南 <svg class="icon i-jump" aria-hidden="true"><use href="#ico-jump"/></svg></a>
+ <span>9 家服务商 · 79 种付款方案</span>
+ <a href="https://github.com/OXWWXO/VPN-suggestions/blob/main/docs/comparison.md" target="_blank" rel="noreferrer">选购算例 <svg class="icon i-jump" aria-hidden="true"><use href="#ico-jump"/></svg></a>
+</footer>
+<dialog class="artViewer" id="viewer" aria-labelledby="viewerName">
+ <div class="frame" id="frame">
+   <div class="viewerArt" id="viewerArt"></div>
+   <button class="round close" data-close aria-label="关闭立绘"><svg class="icon i-close" aria-hidden="true"><use href="#ico-close"/></svg></button>
+   <button class="round prev" id="pBack" aria-label="上一位角色"><svg class="icon i-arrow" aria-hidden="true"><use href="#ico-arrow"/></svg></button>
+   <button class="round next" id="pNext" aria-label="下一位角色"><svg class="icon i-arrow" aria-hidden="true"><use href="#ico-arrow"/></svg></button>
+   <button class="round focusArt" id="focusArt" aria-label="切换纯立绘" title="切换纯立绘" aria-pressed="false"><svg class="icon i-expand" aria-hidden="true"><use href="#ico-expand"/></svg></button>
+   <div class="bio" id="bio"></div>
+ </div>
+</dialog>
+<dialog class="helpBox" id="how" aria-labelledby="helpTitle">
+ <button class="round close" data-close aria-label="关闭说明"><svg class="icon i-close" aria-hidden="true"><use href="#ico-close"/></svg></button>
+ <h2 id="helpTitle"><svg class="icon i-logo" aria-hidden="true"><use href="#ico-logo"/></svg> 比价说明</h2>
+ <h3>先看每次要付的钱</h3>
+ <p>单次上限指每笔付款。按同一周期续费，整单计价。比如季付套餐用四个月就要付两次。总价未计优惠、手续费、额外 IP 与重置费用。</p>
+ <h3>额度和倍率</h3>
+ <p>每月用量 × 节点倍率 = 每月扣量。1 GiB 约为 1.074 GB，按字节计算。每 30 天重置近似一个月。全年共用和不限时包需要一次覆盖全部用量。</p>
+ <h3>怎样看其他档位？</h3>
+ <p>每家先列排序最靠前的一档。展开报价后选「只看这家」，就能看符合条件的其他方案。左侧或上方的角色切换只换立绘，不改变筛选。</p>
+ <h3>资料与角色</h3>
+ <p>按 2026 年 12 月 12 日整理的历史记录估算，入口沿用 12 月 8 日核查结果。价格和可用性请在下单前核对。预算与用量仅在浏览器中计算。</p>
+ <p>角色为本指南原创，形象与设定不代表服务评价。暂停推荐的七家仅在图鉴保留记录。</p>
+</dialog>
+<script type="application/json" id="characters">
+[
+  {"id":"niva","provider":"NIVA Network","num":"16","color":"#b797ff","name":"莉薇娅","role":"星轨占星师","quote":"星盘转过一格，远方的灯塔就近了一点。","focus":[45,16]},
+  {"id":"flybit","provider":"FlyBit","num":"02","color":"#63c8ff","name":"飞羽","role":"蓝翼信使","quote":"这封信，交给我和顺风吧！","focus":[51,18]},
+  {"id":"sufe","provider":"苏菲家宽","num":"12","color":"#ff8680","name":"绫音","role":"绯樱狐使","quote":"无论走了多远，归途总有一盏灯。","focus":[51,17]},
+  {"id":"sntp","provider":"守候网络","num":"01","color":"#69efc9","name":"青翎","role":"风庭守护者","quote":"听，白鸟在给风指路。","focus":[50,15]},
+  {"id":"ikuuu","provider":"iKuuu","num":"09","color":"#ffb861","name":"琥珀","role":"流光乐手","quote":"跟着鼓点，下一站是云端舞台。","focus":[52,16]},
+  {"id":"youtu","provider":"悠兔","num":"05","color":"#ffa8cf","name":"弥悠","role":"月桂旅人","quote":"不用赶时间，月亮会等我们一起出发。","focus":[54,20]},
+  {"id":"boostnet","provider":"BoostNet","num":"06","color":"#ffce68","name":"凌彻","role":"雷霆领航官","quote":"雷声还没到，我们已经穿过了云层。","focus":[52,19]},
+  {"id":"byg","provider":"白月光","num":"11","color":"#c0e7ff","name":"皎月","role":"月海歌姬","quote":"等湖面静下来，你会听见月光的回声。","focus":[52,18]},
+  {"id":"wgetcloud","provider":"WgetCloud","num":"15","color":"#c3acff","name":"维斯珀","role":"云端典藏官","quote":"每一条航线，都有值得收藏的故事。","focus":[51,18]},
+  {"id":"u1s1","provider":"U1S1","num":"03","color":"#ffbad1","name":"弈星","role":"双镜魔术师","quote":"镜子的两边，藏着两片不同的天空。","reason":"有注册验证码未送达反馈。","focus":[49,16]},
+  {"id":"yuzhou","provider":"宇宙云","num":"04","color":"#9f99ff","name":"遥光","role":"星海巡游者","quote":"那片星云的背面，还没有人画过地图。","reason":"有订阅交付和退款投诉。","focus":[48,18]},
+  {"id":"chuixue","provider":"吹雪云","num":"07","color":"#99eafa","name":"雪凛","role":"霜原使者","quote":"雪再大，也盖不住极光。","reason":"会员入口停在验证页。","focus":[50,16]},
+  {"id":"liangxin","provider":"良心云","num":"08","color":"#fdcd64","name":"暖晴","role":"晨曦医师","quote":"我把清晨的阳光装进了这只瓶子。","reason":"官网和注册入口跳转到空白页。","focus":[49,16]},
+  {"id":"tag","provider":"TAG","num":"10","color":"#91deca","name":"罗盘","role":"千境绘图师","quote":"地图的边缘，就是下一段航程的起点。","reason":"入口未核实，部分旧域名已失效。","focus":[48,16]},
+  {"id":"flowercloud","provider":"花云","num":"13","color":"#ff95cd","name":"芙蕾","role":"幻花织梦师","quote":"风停下之前，先许一个花开的愿望。","reason":"会员入口未核实，另有账号异常反馈。","focus":[50,17]},
+  {"id":"nexitally","provider":"奶昔","num":"14","color":"#9ce6e5","name":"蜜露","role":"甜梦调饮师","quote":"今天的云朵是草莓味的。","reason":"登录和注册入口未通过复核。","focus":[52,17]}
+]
+</script>
 <script id="catalog" type="application/json">
 {
   "sntp": {
@@ -255,7 +690,193 @@ const presets = [
   [15,1,12,200,'all','all'], [160,2,1,60,'monthly','all']
 ];
 const keys = ['usage','rate','months','limit','kind','provider'];
-function render() {
+
+const crew = JSON.parse(el('characters').textContent);
+const byId = Object.fromEntries(crew.map(c=>[c.id,c]));
+const active = crew.filter(c=>catalog[c.id]);
+const held = crew.filter(c=>!catalog[c.id]);
+const linkTo = id => 'https://github.com/OXWWXO/VPN-suggestions#'+id;
+const art = (c,small=false) => 'art/'+(small?'thumb/':'')+c.id+'.webp';
+const icon = name => '<svg class="icon i-'+name+'" aria-hidden="true"><use href="#ico-'+name+'"/></svg>';
+const portrait = c => `<span class="portrait" style="--accent:${c.color};--fx:-${c.focus[0]}%;--fy:-${c.focus[1]}%"><i><img src="${art(c,true)}" alt=""></i></span>`;
+const stage = document.querySelector('.stage');
+let featured, inspecting;
+const viewer = el('viewer');
+const steps = ['light','home','backup','video'];
+function stepIn(items,current,direction) {
+  return items[(items.indexOf(current)+direction+items.length)%items.length];
+}
+function loadPortrait(node,c) {
+  node.style.setProperty('--preview','url('+art(c,true)+')');
+  const img = new Image();
+  img.alt=c.provider+' · '+c.role+' '+c.name;
+  img.fetchPriority='high';
+  img.onerror=()=>{ img.onerror=null; img.src=art(c,true); };
+  img.src=art(c);
+  node.replaceChildren(img);
+}
+function setHero(c,resetRows=false) {
+  if (!c || !catalog[c.id]) return;
+  const changed=featured!==c;
+  featured=c;
+  stage.style.setProperty('--accent',c.color);
+  const idx = active.indexOf(c);
+  el('position').textContent = String(idx+1).padStart(2,'0')+' / '+String(active.length).padStart(2,'0');
+  el('serial').innerHTML = icon('gem')+' NO. '+c.num;
+  if(changed) {
+    if(location.hash!=='#gallery') loadPortrait(el('stageArt'),c);
+    const sig=el('signature');
+    sig.classList.remove('in');
+    sig.innerHTML=`
+      <p class="kicker">${icon('wing')}${c.role}${icon('wing')}</p>
+      <h2><button aria-label="查看${c.name}的立绘">${c.name}${icon('arrow')}</button></h2>
+      <div class="association"><b>${c.provider}</b><button id="solo">查看方案 ${icon('prism')}</button></div>`;
+    sig.querySelector('h2 button').onclick=()=>openViewer(c);
+    el('solo').onclick=()=>chooseProvider(c.id);
+    void sig.offsetWidth;
+    sig.classList.add('in');
+    el('openArt').setAttribute('aria-label','放大查看'+c.name+'的立绘');
+  }
+  const rail=el('cast');
+  for(const b of rail.children){
+    const on=b.dataset.character===c.id;
+    b.setAttribute('aria-pressed',String(on));
+    if(on && rail.scrollWidth>rail.clientWidth){
+      const item=b.getBoundingClientRect();
+      rail.scrollLeft+=item.x-rail.getBoundingClientRect().x+(item.width-rail.clientWidth)/2;
+    }
+  }
+  document.querySelectorAll('article').forEach(node=>{
+    node.toggleAttribute('data-chosen',node.dataset.slug===c.id);
+    if (resetRows) node.querySelector('details').open=false;
+  });
+}
+function initStage() {
+  const sparkles = document.querySelector('.sparkles');
+  sparkles.innerHTML=Array.from({length:24},(_,i)=>
+    `<i style="left:${(i*37+5)%97}%;top:${(i*69+13)%88}%;--size:${5+i%5*2}px;--delay:-${i*.59}s"></i>`).join('');
+  el('cast').innerHTML=active.map(c=>`
+    <button data-character="${c.id}" style="--accent:${c.color}" title="${c.provider} · ${c.name}" aria-label="展示${c.provider}的${c.name}">${portrait(c)}</button>`).join('');
+  el('cast').onclick=e=>{
+    const b=e.target.closest('[data-character]');
+    if(b) setHero(byId[b.dataset.character],true);
+  };
+  el('cast').onkeydown=e=>{
+    if(!['ArrowRight','ArrowLeft'].includes(e.key)) return;
+    e.preventDefault();
+    const c=stepIn(active,byId[e.target.dataset.character],e.key==='ArrowRight'?1:-1);
+    setHero(c,true);
+    el('cast').children[active.indexOf(c)].focus({preventScroll:true});
+  };
+  el('prev').onclick=()=>setHero(stepIn(active,featured,-1),true);
+  el('next').onclick=()=>setHero(stepIn(active,featured,1),true);
+  el('openArt').onclick=()=>openViewer(featured);
+  el('stageArt').onclick=()=>openViewer(featured);
+}
+function chooseProvider(id) {
+  if(id!=='all' && !catalog[id]) return;
+  if(viewer.open) viewer.close();
+  if(location.hash==='#gallery') {
+    history.replaceState(null,'','#compare');
+    switchPage();
+  }
+  el('provider').value=id;
+  if(id!=='all') setHero(byId[id]);
+  render();
+  document.querySelector('.deck').scrollIntoView({block:'start'});
+  el('sort').focus({preventScroll:true});
+}
+function showCard(c){
+  inspecting=c;
+  const archive=!catalog[c.id];
+  loadPortrait(el('viewerArt'),c);
+  el('bio').innerHTML=`
+    <p class="kicker">${icon('wing')}${c.role}${icon('wing')}</p>
+    <h2 id="viewerName">${c.name}<small>${c.provider}</small></h2>
+    <p class="quote">「${c.quote}」</p>
+    ${archive?'<p class="flag">暂停推荐 · '+c.reason+'</p>':''}
+    <div class="actions">
+      ${archive?'':'<button class="primary" id="priceFromArt">带入比价 '+icon('prism')+'</button>'}
+      <a href="${linkTo(c.id)}" target="_blank" rel="noreferrer">${archive?'查看暂停原因':'查看评测'} ${icon('jump')}</a>
+    </div>`;
+  if(!archive) el('priceFromArt').onclick=()=>chooseProvider(c.id);
+  viewer.setAttribute('aria-label',c.provider+' · '+c.name);
+}
+function plain(on) {
+  el('frame').classList.toggle('clean',on);
+  el('focusArt').setAttribute('aria-pressed',String(on));
+  el('focusArt').title=on?'显示角色资料':'隐藏角色资料';
+}
+function openViewer(c){
+  plain(false);
+  showCard(c);
+  viewer.showModal();
+  viewer.querySelector('.close').focus({preventScroll:true});
+}
+function stepCard(dir) {
+  const group=location.hash==='#gallery'?crew:active;
+  showCard(stepIn(group,inspecting,dir));
+}
+el('pBack').onclick=()=>stepCard(-1);
+el('pNext').onclick=()=>stepCard(1);
+el('focusArt').onclick=()=>plain(!el('frame').classList.contains('clean'));
+viewer.addEventListener('keydown',e=>{
+  if(e.key==='ArrowLeft' || e.key==='ArrowRight'){
+    e.preventDefault();
+    stepCard(e.key==='ArrowLeft'?-1:1);
+  }
+});
+function swipe(node,fn){
+  let start=null;
+  node.addEventListener('touchstart',e=>{
+    start=e.target.closest('a,button,input,select')?null:e.touches[0];
+  },{passive:true});
+  node.addEventListener('touchend',e=>{
+    if(!start) return;
+    const end=e.changedTouches[0];
+    const dx=end.clientX-start.clientX,dy=end.clientY-start.clientY;
+    if(Math.abs(dx)>52 && Math.abs(dx)>2*Math.abs(dy)) fn(dx<0?1:-1);
+    start=null;
+  },{passive:true});
+}
+swipe(el('frame'),stepCard);
+swipe(stage,dir=>setHero(stepIn(active,featured,dir),true));
+for(const box of document.querySelectorAll('dialog')){
+  box.querySelector('.close').onclick=()=>box.close();
+  box.addEventListener('click',e=>{
+    if(e.target!==box) return;
+    const r=box.getBoundingClientRect();
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) box.close();
+  });
+}
+el('help').onclick=el('explain').onclick=()=>el('how').showModal();
+function album(cards,title,paused) {
+  return `<h3 class="collectionTitle ${paused?'heldTitle':''}">${icon('gem')}${title}<small>${String(cards.length).padStart(2,'0')}</small></h3>
+    <div class="album">${cards.map((c,i)=>`
+      <button class="card" data-character="${c.id}" style="--accent:${c.color};--delay:${i*.045}s">
+        <img loading="lazy" alt="" src="${art(c,true)}">
+        <span>${paused?'<em>暂停推荐</em>':''}<b>${c.name}</b><small>${c.provider}</small></span>
+      </button>`).join('')}</div>`;
+}
+function switchPage(){
+  const gallery=location.hash==='#gallery';
+  el('collection').hidden=!gallery;
+  el('compareView').hidden=gallery;
+  el(gallery?'compareTab':'galleryTab').removeAttribute('aria-current');
+  el(gallery?'galleryTab':'compareTab').setAttribute('aria-current','page');
+  if(viewer.open) viewer.close();
+  if(!gallery && featured && !el('stageArt').childElementCount) loadPortrait(el('stageArt'),featured);
+  if(gallery && !el('albums').childElementCount){
+    el('albums').innerHTML=album(active,'可比价',false)+album(held,'暂停推荐 · 仅供查阅',true);
+    el('albums').onclick=e=>{
+      const b=e.target.closest('button[data-character]');
+      if(b) openViewer(byId[b.dataset.character]);
+    };
+  }
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',switchPage);
+function render(){
   const inputs = [...document.querySelectorAll('input')];
   const invalid = inputs.find(i => !i.validity.valid);
   const filters = [];
@@ -265,68 +886,79 @@ function render() {
   if (el('rate').valueAsNumber!==1) filters.push(el('rate').value+' 倍');
   el('filters').textContent=filters.join(' · ');
   for (const b of document.querySelectorAll('[data-preset]')) {
-    const active = presets[b.dataset.preset].every((v,i)=>String(v)===el(keys[i]).value);
-    b.setAttribute('aria-pressed',String(active));
+    const activePreset=presets[b.dataset.preset].every((v,i)=>String(v)===el(keys[i]).value);
+    b.setAttribute('aria-pressed',String(activePreset));
   }
-  if (invalid) {
-    el('stats').textContent = '请检查「'+invalid.parentElement.firstChild.textContent+'」';
-    el('title').textContent = '等待输入';
-    el('list').textContent = '范围为 '+invalid.min+' 至 '+invalid.max+'，'+(invalid.step==='1'?'请填写整数。':'最多两位小数。');
+  if(invalid) {
+    const label=document.querySelector('label[for="'+invalid.id+'"]')||invalid.parentElement;
+    el('title').textContent='请检查'+label.firstChild.textContent;
+    el('stats').textContent='范围为 '+invalid.min+' 至 '+invalid.max+'，'+(invalid.step==='1'?'请填写整数。':'最多两位小数。');
+    el('list').replaceChildren();
     return;
   }
-  const opts = Object.fromEntries(inputs.map(i => [i.id,i.valueAsNumber]));
-  for (const field of ['sort','kind','provider']) opts[field]=el(field).value;
-  const all = compare(opts);
-  const grouped = new Set();
-  const rows = all.filter(p => {
-    if (opts.provider !== 'all') return true;
-    if (grouped.has(p.id)) return false;
-    grouped.add(p.id);
-    return true;
-  });
-  const monthly = opts.usage*opts.rate;
-  const overview = opts.provider === 'all';
-  el('title').textContent = overview ? rows.length+' 家符合预算' : catalog[opts.provider].name;
-  el('stats').textContent = opts.months+' 个月总价 · 预计扣量 '+format(monthly*opts.months)+' GB · '+
+  const opts=Object.fromEntries(inputs.map(i=>[i.id,i.valueAsNumber]));
+  for(const field of ['sort','kind','provider']) opts[field]=el(field).value;
+  const all=compare(opts);
+  const overview=opts.provider==='all';
+  const rows=overview ? all.filter((p,i)=>all.findIndex(x=>p.id===x.id)===i) : all;
+  el('title').textContent=overview ? rows.length+' 家符合预算' : catalog[opts.provider].name;
+  el('stats').textContent=opts.months+' 个月总价 · 预计扣量 '+format(opts.usage*opts.rate*opts.months)+' GB · '+
     (overview ? '每家显示一档' : rows.length+' 种方案');
-  el('list').innerHTML = rows.length ? rows.map(p => `
-    <article>
+  el('list').innerHTML=rows.length ? rows.map(p=>{
+    const c=byId[p.id];
+    return `<article data-slug="${p.id}">
       <details>
         <summary>
-          <span class="name">${overview ? p.info.name : p.label}</span>
-          <span class="total">${money(p.total)}</span>
-          <span class="plan">${overview && ['sufe','wgetcloud'].includes(p.id) ? p.label : p.period} · ${p.renewal} ${p.quota} ${p.unit}</span>
-          <span class="price">${money(p.amount)} × ${p.count} 笔</span>
+          ${portrait(c)}
+          <span class="names">
+            <span class="name">${overview ? p.info.name : p.label}</span>
+            <span class="plan">${overview && ['sufe','wgetcloud'].includes(p.id)?p.label:p.period} · ${p.renewal} ${p.quota} ${p.unit}</span>
+          </span>
+          <span class="cost"><span class="total">${money(p.total)}</span><span class="price">${money(p.amount)} × ${p.count} 笔</span></span>
+          <span class="chevron">${icon('arrow')}</span>
         </summary>
         <div class="meta">
           <p>${p.label} · ${p.period} · ${p.info.date}</p>
           <p>${p.info.note}</p>
-          <a href="https://github.com/OXWWXO/VPN-suggestions#${p.id}" target="_blank" rel="noreferrer">查看评测 ↗</a>
-          <button data-provider="${overview ? p.id : 'all'}">${overview ? '只看这家' : '返回全部服务商'}</button>
+          <div class="actions">
+            <button class="primary" data-provider="${overview?p.id:'all'}">${overview?'只看这家':'返回全部'}</button>
+            <button data-art="${p.id}">查看立绘</button>
+            <a href="${linkTo(p.id)}" target="_blank" rel="noreferrer">评测 ${icon('jump')}</a>
+          </div>
         </div>
-      </details>
-    </article>`).join('') : '<p class="empty">暂无匹配方案。试试提高单次上限，或清除筛选。</p>';
+      </details></article>`;
+  }).join('') : `<div class="empty">暂无匹配方案。试试调整单次预算或用量。
+       <button class="primary" id="recover">重置条件</button></div>`;
+  if(!rows.length)el('recover').onclick=reset;
+  setHero(overview ? byId[rows[0]?.id]||featured||active[0] : byId[opts.provider]);
 }
-function apply(values) {
+function apply(values){
   keys.forEach((key,i)=>{el(key).value=values[i]});
   el('sort').value='total';
   el('advanced').open=false;
   render();
 }
-el('reset').onclick = () => apply([80,1,3,50,'all','all']);
-for (const b of document.querySelectorAll('[data-preset]')) b.onclick=()=>apply(presets[b.dataset.preset]);
-for (const field of document.querySelectorAll('input,select')) field.addEventListener('input',render);
-el('list').addEventListener('click',event=>{
-  const button = event.target.closest('button[data-provider]');
-  if (!button) return;
-  el('provider').value=button.dataset.provider;
+function reset(){apply([80,1,3,50,'all','all'])}
+el('reset').onclick=reset;
+for(const b of document.querySelectorAll('[data-preset]')) b.onclick=()=>apply(presets[b.dataset.preset]);
+for(const b of document.querySelectorAll('[data-input]')) b.onclick=()=>{
+  const field=el(b.dataset.input);
+  const value=(Number(field.value)||0)+Number(b.dataset.delta);
+  field.value=Math.max(Number(field.min),Math.min(Number(field.max),Number(value.toFixed(2))));
   render();
-  el('title').scrollIntoView({block:'nearest'});
-  el('sort').focus({preventScroll:true});
-});
-const example = new URLSearchParams(location.search).get('preset');
-const index = ['light','home','backup','video'].indexOf(example);
-if (index>=0) apply(presets[index]);
+};
+for(const field of document.querySelectorAll('input,select')) field.addEventListener('input',render);
+el('list').onclick=e=>{
+  const button=e.target.closest('[data-provider],[data-art]');
+  if(button?.dataset.provider) chooseProvider(button.dataset.provider);
+  else if(button?.dataset.art) openViewer(byId[button.dataset.art]);
+  else if(e.target.closest('summary')) setHero(byId[e.target.closest('article').dataset.slug]);
+};
+initStage();
+const example=new URLSearchParams(location.search).get('preset');
+const index=steps.indexOf(example);
+if(index>=0) apply(presets[index]);
 else render();
+switchPage();
 </script>
-</html>
+</body></html>

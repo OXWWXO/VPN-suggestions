@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="docs/getting-started.md"><strong>新手入门</strong></a>&nbsp; ·
-  <a href="#entry-check"><strong>入口核查</strong></a>&nbsp; ·
+  <a href="https://oxwwxo.github.io/VPN-suggestions/#gallery"><strong>角色图鉴</strong></a>&nbsp; ·
   <a href="#providers"><strong>全部目录</strong></a>&nbsp; ·
   <a href="#risk"><strong>风险</strong></a>
 </p>
@@ -54,7 +54,7 @@
 
 ## 16 家服务商目录
 
-参考价未含手续费，部分链接带邀请码。[说明](docs/faq.md#官网入口为什么带-code)
+[参考价](docs/comparison.md#conflicts)未含手续费，部分链接带邀请码。[说明](docs/faq.md#官网入口为什么带-code)
 
 | 服务商与入口 | 参考价 · 月流量 |
 | --- | --- |
@@ -70,7 +70,7 @@
 
 ¹ iKuuu 和 WgetCloud 每 30 天重置。
 
-[设备限制](docs/comparison.md#matrix) · [三网评测](docs/comparison.md#network) · [报价差异](docs/comparison.md#conflicts) · [来源](#evidence)
+[设备限制](docs/comparison.md#matrix) · [三网评测](docs/comparison.md#network) · [入口核查](#entry-check) · [来源](#evidence)
 
 <a id="on-hold"></a>
 
@@ -978,6 +978,8 @@
 
 <details>
 <summary>更新记录</summary>
+
+- **2026-12-13** · [比价台](https://oxwwxo.github.io/VPN-suggestions/)加入 16 位原创领航员。点报价可切换角色，打开[图鉴](https://oxwwxo.github.io/VPN-suggestions/#gallery)可查看完整立绘。7 家暂停推荐服务只保留资料。
 
 - **2026-12-13** · 换上星空航线主题的双版封面、四张角色导航卡和章节插画，更新在线比价入口。套餐记录与核查日期未变。
 

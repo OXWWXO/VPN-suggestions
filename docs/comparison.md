@@ -2,7 +2,7 @@
 
 [返回首页](../README.md) · [九家限制对照](#matrix) · [价格分歧](#conflicts) · [三网样本](#network) · [故障判断](#triage)
 
-**[打开在线比价台](https://oxwwxo.github.io/VPN-suggestions/)**　选个场景，直接看结果。
+**[打开在线比价台](https://oxwwxo.github.io/VPN-suggestions/)**　[角色图鉴](https://oxwwxo.github.io/VPN-suggestions/#gallery)
 
 [三个月轻用](https://oxwwxo.github.io/VPN-suggestions/?preset=light) · [固定住宅](https://oxwwxo.github.io/VPN-suggestions/?preset=home) · [全年备用](https://oxwwxo.github.io/VPN-suggestions/?preset=backup) · [双倍率视频](https://oxwwxo.github.io/VPN-suggestions/?preset=video)
 
@@ -10,6 +10,8 @@
 <summary>9 家服务商、79 种方案，费用怎么算？</summary>
 
 填写用量、预算和使用月数。每家先显示一档，点开报价选「只看这家」可比较其他周期。倍率、服务商和套餐类型在「更多筛选」中。
+
+点头像可切换领航员，点「查看方案」再按这家筛选。图鉴中的「带入比价」会保留已有的预算和用量。暂停推荐的服务单独展示，不参与比价。角色为原创形象，不代表服务评级。
 
 同一档的月付和季付分别计算。不含优惠、手续费、重置费用和额外 IP 费用。价格来自历史记录，库存与售价请以结算页为准。用量和预算仅在浏览器中计算。
 
