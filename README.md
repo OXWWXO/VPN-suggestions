@@ -22,10 +22,10 @@
 # 按用途选机场
 
 <p align="center">
-  <a href="#flybit"><img src="assets/coast/ticket-flybit.webp" width="400" alt="ChatGPT 首选 · FlyBit"></a>
-  <a href="#sntp"><img src="assets/coast/ticket-sntp.webp" width="400" alt="日常主力 · 守候网络"></a><br>
-  <a href="#sufe"><img src="assets/coast/ticket-sufe.webp" width="400" alt="美国静态家宽 · 苏菲家宽"></a>
-  <a href="#niva"><img src="assets/coast/ticket-niva.webp" width="400" alt="多地区家宽 · NIVA Network"></a>
+  <a href="#flybit"><picture><source media="(max-width: 767px)" srcset="assets/coast/ticket-flybit.webp" width="100%"><img src="assets/coast/ticket-flybit.webp" width="49%" alt="ChatGPT 首选 · FlyBit"></picture></a>
+  <a href="#sntp"><picture><source media="(max-width: 767px)" srcset="assets/coast/ticket-sntp.webp" width="100%"><img src="assets/coast/ticket-sntp.webp" width="49%" alt="日常主力 · 守候网络"></picture></a><br>
+  <a href="#sufe"><picture><source media="(max-width: 767px)" srcset="assets/coast/ticket-sufe.webp" width="100%"><img src="assets/coast/ticket-sufe.webp" width="49%" alt="美国静态家宽 · 苏菲家宽"></picture></a>
+  <a href="#niva"><picture><source media="(max-width: 767px)" srcset="assets/coast/ticket-niva.webp" width="100%"><img src="assets/coast/ticket-niva.webp" width="49%" alt="多地区家宽 · NIVA Network"></picture></a>
 </p>
 
 > [!WARNING]
