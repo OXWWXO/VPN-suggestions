@@ -149,10 +149,19 @@ async function main(){
   const css=read('art/ink/theme.css').toString()
     .replaceAll('url(mountains.webp)','var(--ink-bg,url(fast/ink.webp))')
     .replace('url("brush.woff")','url("art/ink/brush.woff")');
+  // Embed only the two small default posters. They paint with the quotes
+  // even when the CDN stalls on all subsequent requests.
+  const firstPosters={niva:{}};
+  for(const theme of ['sky','ink']){
+    const file=theme==='sky'?'models/niva/still.webp':'art/ink/niva.webp';
+    const poster=await image(file,theme==='sky'?160:144,60);
+    firstPosters.niva[theme]='data:image/webp;base64,'+poster.toString('base64');
+  }
   const page=html.replace('<html lang="zh-CN">','<html lang="zh-CN" data-fast>')
+    .replace('const firstPosters={};',()=>'const firstPosters='+JSON.stringify(firstPosters)+';')
     .replace('<link rel="stylesheet" href="art/ink/theme.css">',()=>'<style>'+css+'</style>')
     .replace("url('../assets/sky/backup.webp')","var(--sky-bg,url(fast/sky.webp))");
-  assert.ok(page.includes('data-fast>') && page.includes('fast/ink.webp') && page.includes('fast/sky.webp'));
+  assert.ok(page.includes('data:image/webp;base64,') && page.includes('data-fast>') && page.includes('fast/ink.webp') && page.includes('fast/sky.webp'));
   fs.writeFileSync(path.join(output,'index.html'),page);
   fs.writeFileSync(path.join(output,'companion.js'),read('portrait-codec.js')+'\n'+
     read('companion.js').toString().replaceAll('../assets/sky/','scenes/'));

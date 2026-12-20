@@ -1023,7 +1023,9 @@ const art = (c,small=false) => (ink()?'art/ink/':'art/')+(small?'thumb/':'')+c.i
 // Load a small, sharp poster immediately. Static views upgrade it once
 // decoded, while animated views go straight to the full texture layers.
 const fast=document.documentElement.hasAttribute('data-fast');
+const firstPosters={};
 const quickArt=(c,suffix='')=>'fast/'+(ink()?'ink':'sky')+'-'+c.id+suffix+'.webp';
+const poster=c=>firstPosters[c.id]?.[ink()?'ink':'sky'] || quickArt(c);
 const avatar=c=>fast?quickArt(c,'-icon'):art(c,true);
 const albumPreview=c=>fast?quickArt(c,'-card'):art(c,true);
 // Keep preview failures independent of the model and the original artwork.
@@ -1129,7 +1131,7 @@ let firstPack;
 function loadPortrait(node,c) {
   node.dataset.scene=c.id;
   node.parentElement.dataset.scene=c.id;
-  node.style.setProperty('--preview','url('+(fast?quickArt(c):art(c,true))+')');
+  node.style.setProperty('--preview','url('+(fast?poster(c):art(c,true))+')');
   const img = new Image();
   img.loading=node.closest('[hidden]')?'lazy':'eager';
   img.alt=c.provider+' · '+c.role+' '+c.name;
@@ -1142,7 +1144,7 @@ function loadPortrait(node,c) {
     img.src=img.dataset.hd||art(c,true);
     delete img.dataset.hd;
   };
-  img.src=img.dataset.hd?quickArt(c):hd;
+  img.src=img.dataset.hd?poster(c):hd;
   // Start the selected model without waiting for the deferred interaction script.
   if(preloadMotion && document.readyState==='loading' && typeof DecompressionStream==='function' &&
       typeof createImageBitmap==='function' && !new URLSearchParams(location.search).has('character')){
