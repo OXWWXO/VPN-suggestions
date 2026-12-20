@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#0a1030">
 <meta name="description" content="按实际预算、用量和付款周期比较套餐。16 位原创角色，9 家可选服务，79 种历史付款方案。">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<link rel="preload" as="script" href="companion.js">
 <title>套餐比价台 · 机场选购指南</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2223%22%20fill%3D%22%23111d45%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2234%22%20stroke%3D%22%23efbc66%22%20stroke-width%3D%224%22%20fill%3D%22none%22%2F%3E%3Cpath%20fill%3D%22%23ffe8a2%22%20d%3D%22M50%201%2058%2036%2075%2024%2064%2042%2099%2050%2064%2058%2075%2076%2058%2064%2050%2099%2042%2064%2025%2076%2036%2058%201%2050%2036%2042%2025%2024%2042%2036Z%22%2F%3E%3Cpath%20fill%3D%22%234c86f9%22%20d%3D%22M50%2030%2064%2050%2050%2070%2036%2050Z%22%2F%3E%3C%2Fsvg%3E">
 <style>
@@ -85,6 +86,7 @@ nav a[aria-current]::after{content:"";width:10px;height:10px;position:absolute;b
 .portrait{position:relative;isolation:isolate;overflow:visible;display:block;background:linear-gradient(160deg,#fff0c7,var(--accent) 52%,#665b90);padding:1.5px;transition:filter .18s,transform .2s}
 .portrait,.portrait i{border-radius:9px 2px 9px 2px}
 .portrait i{position:relative;overflow:hidden;display:block;width:100%;height:100%}
+[data-fast] .portrait img[src*='-icon.webp']{width:100%;height:100%;inset:0;object-fit:cover;transform:none}
 .portrait img{position:absolute;display:block;background:#25315c;left:50%;top:47%;width:270%;height:auto;transform:translate(var(--fx),var(--fy))}
 #solo{padding:5px 12px;border-radius:6px 2px;border:1px solid #ffd98b9c;font-size:14px;letter-spacing:.05em;background:#0c143a99;color:#ffe3a6;text-shadow:0 1px 2px #101732}
 #solo:hover{border-color:#ffda82;background:#203065d9}
@@ -665,6 +667,24 @@ dialog::backdrop{background:#03051ace;backdrop-filter:blur(14px)}
   }
   document.documentElement.dataset.theme=theme==='ink'?'ink':'sky';
 })();
+function autoMotion(){
+  const connection=navigator.connection;
+  return !matchMedia('(prefers-reduced-motion: reduce)').matches && !connection?.saveData &&
+    !['slow-2g','2g','3g'].includes(connection?.effectiveType);
+}
+function preloadScript(url) {
+  const link=document.createElement('link');
+  link.rel='preload';
+  link.href=url;
+  link.as='script';
+  document.head.append(link);
+}
+const preloadMotion=document.documentElement.hasAttribute('data-fast') &&
+  document.documentElement.dataset.theme==='sky' && location.hash!=='#gallery' && autoMotion();
+if(preloadMotion){
+  preloadScript('engine/mochi.js');
+  preloadScript('gestures.js');
+}
 </script>
 </head>
 <body>
@@ -1000,9 +1020,45 @@ const held = crew.filter(c=>!catalog[c.id]);
 const linkTo = id => 'https://github.com/OXWWXO/VPN-suggestions#'+id;
 const ink = () => document.documentElement.dataset.theme==='ink';
 const art = (c,small=false) => (ink()?'art/ink/':'art/')+(small?'thumb/':'')+c.id+'.webp';
+// Load a small, sharp poster immediately. Static views upgrade it once
+// decoded, while animated views go straight to the full texture layers.
+const fast=document.documentElement.hasAttribute('data-fast');
+const quickArt=(c,suffix='')=>'fast/'+(ink()?'ink':'sky')+'-'+c.id+suffix+'.webp';
+const avatar=c=>fast?quickArt(c,'-icon'):art(c,true);
+const albumPreview=c=>fast?quickArt(c,'-card'):art(c,true);
+// Keep preview failures independent of the model and the original artwork.
+document.addEventListener('error',event=>{
+  const img=event.target;
+  if(img instanceof HTMLImageElement && img.dataset.thumbnail && img.src.includes('/fast/')){
+    img.src=art(byId[img.dataset.thumbnail],true);
+  }
+},true);
+function upgradePoster(img) {
+  if(!img?.dataset.hd || img.dataset.upgrading) return;
+  img.dataset.upgrading='true';
+  const full=new Image();
+  full.fetchPriority='low';
+  full.src=img.dataset.hd;
+  full.decode().then(()=>{
+    if(img.isConnected && img.dataset.hd===full.getAttribute('src') && !img.parentNode.querySelector('canvas')){
+      img.src=full.src;
+      delete img.dataset.hd;
+    }
+  }).catch(()=>{}).finally(()=>delete img.dataset.upgrading);
+}
+function upgradeBackground(){
+  if(!fast) return;
+  const key=ink()?'--ink-bg':'--sky-bg';
+  if(document.documentElement.style.getPropertyValue(key)) return;
+  const img=new Image();
+  img.fetchPriority='low';
+  img.src=ink()?'art/ink/mountains.webp':'scenes/backup.webp';
+  img.onload=()=>document.documentElement.style.setProperty(key,'url("'+img.src+'")');
+}
+
 const staticPortrait = c => ink()?art(c):'models/'+c.id+'/still.webp';
 const icon = name => '<svg class="icon i-'+name+'" aria-hidden="true"><use href="#ico-'+name+'"/></svg>';
-const portrait = c => `<span class="portrait" style="--accent:${c.color};--fx:-${c.focus[0]}%;--fy:-${c.focus[1]}%"><i><img loading="lazy" fetchpriority="low" data-thumbnail="${c.id}" src="${art(c,true)}" alt=""></i></span>`;
+const portrait = c => `<span class="portrait" style="--accent:${c.color};--fx:-${c.focus[0]}%;--fy:-${c.focus[1]}%"><i><img loading="lazy" fetchpriority="low" data-thumbnail="${c.id}" src="${avatar(c)}" alt=""></i></span>`;
 const stage = el('portraitPanel');
 const stacked=matchMedia('(max-width:800px)');
 function foldArt(folded) {
@@ -1026,7 +1082,13 @@ let bindCompanion;
 const artControls=document.querySelectorAll('.motionSwitch,.talk');
 for(const button of artControls) button.hidden=true;
 document.addEventListener('DOMContentLoaded',()=>{
-  if(typeof attachCompanions!=='function') return;
+  if(typeof attachCompanions!=='function'){
+    firstPack?.controller.abort();
+    firstPack=null;
+    document.querySelectorAll('img[data-hd]').forEach(upgradePoster);
+    upgradeBackground();
+    return;
+  }
   bindCompanion=attachCompanions();
   for(const node of [el('stageArt'),el('viewerArt')]){
     const image=node.querySelector('img');
@@ -1053,27 +1115,45 @@ function selectEdition(theme){
   }
   paintSwitches();
   for(const img of document.querySelectorAll('[data-thumbnail]')){
-    img.src=art(byId[img.dataset.thumbnail],true);
+    const c=byId[img.dataset.thumbnail];
+    img.src=img.closest('.portrait')?avatar(c):albumPreview(c);
   }
   // Only change the art. Preserve the open quote, filters and focused control.
   for(const node of [el('stageArt'),el('viewerArt')]){
-    if(node.dataset.scene) loadPortrait(node,byId[node.dataset.scene]);
+    if(node.dataset.scene && (node.id==='stageArt'||viewer.open)) loadPortrait(node,byId[node.dataset.scene]);
   }
 }
 paintSwitches();
 for(const b of document.querySelectorAll('[data-edition]')) b.onclick=()=>selectEdition(b.dataset.edition);
+let firstPack;
 function loadPortrait(node,c) {
   node.dataset.scene=c.id;
   node.parentElement.dataset.scene=c.id;
-  node.style.setProperty('--preview','url('+art(c,true)+')');
+  node.style.setProperty('--preview','url('+(fast?quickArt(c):art(c,true))+')');
   const img = new Image();
-  img.loading='lazy';
+  img.loading=node.closest('[hidden]')?'lazy':'eager';
   img.alt=c.provider+' · '+c.role+' '+c.name;
-  img.fetchPriority=node.id==='viewerArt'?'high':'low';
-  img.onerror=()=>{ img.onerror=null; img.src=art(c,true); };
-  img.src=node.id==='viewerArt' && el('frame').classList.contains('original') ? art(c) : staticPortrait(c);
+  const original=node.id==='viewerArt' && el('frame').classList.contains('original');
+  const hd=original?art(c):staticPortrait(c);
+  img.fetchPriority='high';
+  if(fast && !original) img.dataset.hd=hd;
+  img.onerror=()=>{
+    img.onerror=null;
+    img.src=img.dataset.hd||art(c,true);
+    delete img.dataset.hd;
+  };
+  img.src=img.dataset.hd?quickArt(c):hd;
+  // Start the selected model without waiting for the deferred interaction script.
+  if(preloadMotion && document.readyState==='loading' && typeof DecompressionStream==='function' &&
+      typeof createImageBitmap==='function' && !new URLSearchParams(location.search).has('character')){
+    const controller=new AbortController();
+    const request=fetch('fast/'+c.id+'.pack',{signal:controller.signal,priority:'high'})
+      .then(response=>response.ok?response.blob():null).catch(()=>null);
+    firstPack={id:c.id,controller,request};
+  }
   node.replaceChildren(img);
   bindCompanion?.(node,c,img);
+  if(!bindCompanion && document.readyState==='complete') upgradePoster(img);
 }
 function setHero(c,resetRows=false) {
   if (!c || !catalog[c.id]) return;
@@ -1171,7 +1251,10 @@ function plain(on,original=false) {
   el('originalArt').textContent=original?'返回':'看原画';
   el('viewerArt').tabIndex=original?-1:0;
   const img=el('viewerArt').querySelector('img');
-  if(img && viewer.open) img.src=original?art(inspecting):staticPortrait(inspecting);
+  if(img && viewer.open){
+    delete img.dataset.hd;
+    img.src=original?art(inspecting):staticPortrait(inspecting);
+  }
   el('frame').classList.toggle('clean',on);
   el('focusArt').setAttribute('aria-pressed',String(on));
   el('focusArt').title=on?'显示角色资料':'隐藏角色资料';
@@ -1228,7 +1311,7 @@ function album(cards,title,paused) {
   return `<h3 class="collectionTitle ${paused?'heldTitle':''}">${icon('gem')}${title}<small>${String(cards.length).padStart(2,'0')}</small></h3>
     <div class="album">${cards.map((c,i)=>`
       <button class="card" data-character="${c.id}" style="--accent:${c.color};--delay:${i*.045}s">
-        <img loading="lazy" alt="" data-thumbnail="${c.id}" src="${art(c,true)}">
+        <img loading="lazy" alt="" data-thumbnail="${c.id}" fetchpriority="low" src="${albumPreview(c)}">
         <span>${paused?'<em>暂停推荐</em>':''}<b>${c.name}</b><small>${c.provider}</small></span>
       </button>`).join('')}</div>`;
 }
@@ -1357,11 +1440,12 @@ el('list').onclick=e=>{
   else if(button?.dataset.art) openViewer(byId[button.dataset.art]);
   else if(e.target.closest('summary')) setHero(byId[e.target.closest('article').dataset.slug]);
 };
-initStage();
 const example=new URLSearchParams(location.search).get('preset');
 const index=steps.indexOf(example);
 if(index>=0) apply(presets[index]);
 else render();
+initStage();
+setHero(featured);
 switchPage();
 const portraitId=new URLSearchParams(location.search).get('character');
 const initialPortrait=crew.find(c=>c.id===portraitId);

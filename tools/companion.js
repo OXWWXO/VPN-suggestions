@@ -214,34 +214,105 @@ function loadAnimationScript(path) {
   return animationScripts.get(path);
 }
 
-// Atlas textures are shared by independently rigged character parts.
-// Some models include a stationary scene behind the moving layers.
-async function portraitPuppet(image,character,signal) {
-  await Promise.all(['engine/mochi.js','gestures.js'].map(loadAnimationScript));
-  if(signal.aborted) return;
-  const id=character.id;
-  const wash=document.documentElement.dataset.theme==='ink';
-  const base=new URL('models/'+id+'/',document.baseURI);
+// A startup pack contains the original motions, compact mesh and smaller
+// versions of each texture. The high-resolution layers replace them in place.
+// Keep the most recently visited rigs ready when moving between stage and
+// viewer. Store compressed bytes, never GPU objects or mutable hit regions.
+const recentPacks=new Map();
+async function readPack(id,signal) {
+  if(firstPack){
+    const {id:initial,controller,request}=firstPack;
+    firstPack=null;
+    if(id===initial){
+      signal.addEventListener('abort',()=>controller.abort(),{once:true});
+      const blob=await request;
+      if(blob) recentPacks.set(id,blob);
+    }else controller.abort();
+  }
+  const cached=recentPacks.get(id);
+  if(cached){
+    recentPacks.delete(id);
+    recentPacks.set(id,cached);
+    return cached;
+  }
+  const response=await fetch('fast/'+id+'.pack',{signal,priority:'high'});
+  if(!response.ok) throw Error('Startup pack '+response.status);
+  const blob=await response.blob();
+  if(signal.aborted) throw signal.reason;
+  recentPacks.set(id,blob);
+  if(recentPacks.size>3) recentPacks.delete(recentPacks.keys().next().value);
+  return blob;
+}
+
+async function startupAssets(id,signal) {
+  const blob=await readPack(id,signal);
+  const stream=blob.stream().pipeThrough(new DecompressionStream('gzip'),{signal});
+  const buffer=await new Response(stream).arrayBuffer();
+  const bytes=new Uint8Array(buffer);
+  const end=bytes.indexOf(0);
+  const {layout,hits,motions,clocks,names,sizes,length}=JSON.parse(new TextDecoder().decode(bytes.subarray(0,end)));
+  restoreMotions(motions,clocks);
+  let offset=end+1;
+  const binary=restoreGeometry(bytes.subarray(offset,offset+length),layout);
+  offset+=length;
+  const art=await Promise.all(sizes.map(size=>{
+    const blob=new Blob([bytes.subarray(offset,offset+size)],{type:'image/webp'});
+    offset+=size;
+    return createImageBitmap(blob,{premultiplyAlpha:'premultiply'});
+  }));
+  return {binary,hits,motions,art,names};
+}
+
+async function originalAssets(id,base,signal) {
   async function get(file,binary=false) {
     const response=await fetch(new URL(file,base),{signal});
     if(!response.ok) throw Error(file+' '+response.status);
     return binary?response.arrayBuffer():response.json();
   }
   const {FileReferences:files,Interactions:hits}=await get(id+'.model3.json');
-  const scenes=hits.Scenes;
-  const groups=scenes?.map(s=>s.group) || ['Tap','Pat','Magic','Encore'];
-  const lighting=typeof featurePerformance==='function'?featurePerformance(id):null;
+  const groups=hits.Scenes?.map(s=>s.group) || ['Tap','Pat','Magic','Encore'];
   const [binary,motions,art]=await Promise.all([
     get(files.Moc,true),
     Promise.all(groups.map(group=>get(files.Motions[group][0].File))),
-    Promise.all(files.Textures.concat(lighting && id==="flybit"?["airmail.webp"]:[]).map(async path=>{
+    Promise.all(files.Textures.concat(id==="flybit"?["airmail.webp"]:[]).map(async path=>{
       const sprite=new Image();
       sprite.src=new URL(path,base).href;
       await sprite.decode();
       return sprite;
     }))
   ]);
-  if(signal.aborted) return;
+  return {binary,hits,motions,art};
+}
+
+async function portraitAssets(id,base,signal) {
+  if(document.documentElement.hasAttribute('data-fast') && typeof DecompressionStream==='function' &&
+     typeof createImageBitmap==='function' && typeof restoreGeometry==='function'){
+    try {return await startupAssets(id,signal)}
+    catch(error){
+      if(signal.aborted) throw error;
+      recentPacks.delete(id);
+      console.warn('启动包不可用，改用原模型',error.message);
+    }
+  }
+  return originalAssets(id,base,signal);
+}
+
+async function portraitPuppet(character,signal) {
+  const id=character.id;
+  const wash=document.documentElement.dataset.theme==='ink';
+  const base=new URL('models/'+id+'/',document.baseURI);
+  const [{binary,hits,motions,art,names}]=await Promise.all([
+    portraitAssets(id,base,signal),
+    loadAnimationScript('engine/mochi.js'),
+    loadAnimationScript('gestures.js')
+  ]);
+  if(signal.aborted){
+    art.forEach(bitmap=>bitmap.close?.());
+    return;
+  }
+  const scenes=hits.Scenes;
+  const lighting=typeof featurePerformance==='function'?featurePerformance(id):null;
+
   const model=Mochi.loadMoc(binary);
   const actor=new Mochi.ModelInstance(model,{kernels:'js'});
   const meshes=model.meshes;
@@ -306,6 +377,28 @@ async function portraitPuppet(image,character,signal) {
     return tex;
   };
   const textures=art.map(upload);
+  art.forEach(bitmap=>bitmap.close?.());
+  canvas.dataset.quality=names?'preview':'full';
+  async function refine(){
+    if(!names || signal.aborted) return;
+    // Keep the first frame and running physics intact even if HD downloads fail.
+    try{
+      await Promise.all(names.map(async(name,i)=>{
+        const response=await fetch(new URL(name,base),{signal,priority:'low'});
+        if(!response.ok) throw Error(name+' '+response.status);
+        const bitmap=await createImageBitmap(await response.blob(),{premultiplyAlpha:'premultiply'});
+        try{
+          if(signal.aborted) return;
+          gl.bindTexture(gl.TEXTURE_2D,textures[i]);
+          gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,bitmap);
+        }finally{bitmap.close()}
+      }));
+      if(!signal.aborted) canvas.dataset.quality='full';
+    }catch(error){
+      if(!signal.aborted) console.warn('保留轻量贴图',error.message);
+    }
+  }
+
   const perform=lighting && gesturePass(gl,{pos,uv,opacity},lighting,textures[5],upload);
   function buffer(data,type=gl.ARRAY_BUFFER,hint=gl.STATIC_DRAW) {
     const b=gl.createBuffer();
@@ -468,7 +561,7 @@ async function portraitPuppet(image,character,signal) {
     paint();
     if(perform) perform(lighting.read(age,kind,dt,clock));
   }
-  return {canvas,draw,dispose,hits,featured:!!lighting};
+  return {canvas,draw,dispose,refine,hits,featured:!!lighting};
 }
 
 
@@ -479,9 +572,6 @@ function attachCompanions() {
   // The ink illustrations have their own costumes. Show them before opting
   // into the existing animated models, independently of the sky preference.
   const edition=()=>document.documentElement.dataset.theme;
-  const connection=navigator.connection;
-  const autoMotion=()=>!reduce.matches && !connection?.saveData &&
-    !['slow-2g','2g','3g'].includes(connection?.effectiveType);
   const motion={sky:autoMotion(),ink:false};
   const enabled=()=>motion[edition()];
   const views=[];
@@ -562,6 +652,8 @@ function attachCompanions() {
     }
     function unavailable() {
       stop();
+      upgradePoster(img);
+      upgradeBackground();
       toggle.setAttribute('aria-pressed','false');
       toggle.querySelector('span').textContent='静止';
       toggle.title=location.protocol==='file:'?'请在线打开动态立绘':'重新加载动态立绘';
@@ -576,6 +668,10 @@ function attachCompanions() {
       const active=onscreen && !document.hidden &&
         (dialog ? dialog.open : !document.querySelector('dialog[open]'));
       if(!enabled() || !active || parent.classList.contains("original")) {
+        if(active && !enabled() && !parent.classList.contains('original')){
+          upgradePoster(img);
+          upgradeBackground();
+        }
         if(kind>3){clearReply();kind=0;lastTap=-Infinity}
         stop();
         if(!active || parent.classList.contains("original")) clearReply();
@@ -585,8 +681,9 @@ function attachCompanions() {
       if(!pending && !request && rig && img) {
         const controller=pending=new AbortController();
         const signal=controller.signal;
-        portraitPuppet(img,c,signal).then(actor=>{
-          if(signal.aborted || !actor) return;
+        portraitPuppet(c,signal).then(actor=>{
+          if(!actor) return;
+          if(signal.aborted){actor.dispose();return}
           puppet=actor;
           puppet.canvas.addEventListener('webglcontextlost',()=>{
             if(puppet===actor) unavailable();
@@ -595,6 +692,12 @@ function attachCompanions() {
           node.append(puppet.canvas);
           addPicker(actor.hits.Scenes);
           animate(performance.now());
+          requestAnimationFrame(()=>{
+            if(!signal.aborted){
+              actor.refine();
+              upgradeBackground();
+            }
+          });
         }).catch(error=>{
           if(!signal.aborted) {
             unavailable();
@@ -626,7 +729,6 @@ function attachCompanions() {
       node.setAttribute('aria-label','与'+c.name+'互动');
       if(illustrationRigs[c.id]) node.setAttribute('aria-description',illustrationRigs[c.id].pose);
       else node.removeAttribute('aria-description');
-      image.addEventListener('load',refresh,{once:true});
       refresh();
     }
     toggle.onclick=()=>{motion[edition()]=toggle.getAttribute('aria-pressed')!=='true'; sync()};
