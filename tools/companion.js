@@ -193,9 +193,32 @@ const illustrationRigs = {
   }
 };
 
+// Only a visible, animated portrait needs the model runtime. Reuse it across views.
+const animationScripts=new Map();
+function loadAnimationScript(path) {
+  if (!animationScripts.has(path)) {
+    const ready=new Promise((resolve,reject)=>{
+      const script=document.createElement('script');
+      script.src=path;
+      script.fetchPriority='low';
+      script.onload=resolve;
+      script.onerror=()=>{
+        animationScripts.delete(path);
+        script.remove();
+        reject(new Error('Cannot load '+path));
+      };
+      document.head.append(script);
+    });
+    animationScripts.set(path,ready);
+  }
+  return animationScripts.get(path);
+}
+
 // Atlas textures are shared by independently rigged character parts.
 // Some models include a stationary scene behind the moving layers.
 async function portraitPuppet(image,character,signal) {
+  await Promise.all(['engine/mochi.js','gestures.js'].map(loadAnimationScript));
+  if(signal.aborted) return;
   const id=character.id;
   const wash=document.documentElement.dataset.theme==='ink';
   const base=new URL('models/'+id+'/',document.baseURI);
@@ -456,7 +479,10 @@ function attachCompanions() {
   // The ink illustrations have their own costumes. Show them before opting
   // into the existing animated models, independently of the sky preference.
   const edition=()=>document.documentElement.dataset.theme;
-  const motion={sky:!reduce.matches,ink:false};
+  const connection=navigator.connection;
+  const autoMotion=()=>!reduce.matches && !connection?.saveData &&
+    !['slow-2g','2g','3g'].includes(connection?.effectiveType);
+  const motion={sky:autoMotion(),ink:false};
   const enabled=()=>motion[edition()];
   const views=[];
   function sync() {
@@ -711,6 +737,6 @@ function attachCompanions() {
   const bindViewer=mount(document.getElementById('viewerArt'));
   document.addEventListener('visibilitychange',sync);
   document.querySelectorAll('dialog').forEach(box=>new MutationObserver(sync).observe(box,{attributes:true,attributeFilter:['open']}));
-  reduce.addEventListener('change',()=>{motion.sky=!reduce.matches;motion.ink=false;sync()});
+  reduce.addEventListener('change',()=>{motion.sky=autoMotion();motion.ink=false;sync()});
   return (node,data,image)=>(node.id==='stageArt'?bindStage:bindViewer)(data,image);
 }

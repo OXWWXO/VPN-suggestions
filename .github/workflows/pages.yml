@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - tools/compare.html
+      - scripts/check_quotes.cjs
       - tools/companion.js
       - tools/gestures.js
       - tools/engine/**
@@ -28,6 +29,7 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 scripts/check_docs.py
+      - run: node scripts/check_quotes.cjs
       - run: |
           mkdir public
           cp -R tools/art tools/engine tools/models public/
@@ -35,16 +37,7 @@ jobs:
           mkdir public/scenes
           cp assets/sky/{backup,daily,premium,regions}.webp public/scenes/
           sed 's|\.\./assets/sky/|scenes/|g' tools/companion.js > public/companion.js
-          python3 - <<'PY'
-          from base64 import b64encode
-          from pathlib import Path
-          page = Path('tools/compare.html').read_text(encoding='utf-8')
-          banner = Path('assets/sky/backup.webp')
-          data = b64encode(banner.read_bytes()).decode('ascii')
-          assert '../' + banner.as_posix() in page
-          Path('public/index.html').write_text(
-              page.replace('../' + banner.as_posix(), 'data:image/webp;base64,' + data), encoding='utf-8')
-          PY
+          sed 's|\.\./assets/sky/|scenes/|g' tools/compare.html > public/index.html
       - uses: actions/upload-pages-artifact@v4
         with:
           path: public

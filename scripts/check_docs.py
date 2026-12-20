@@ -229,9 +229,14 @@ def check_catalog(contents, errors):
         return
     count = 0
     for slug, item in catalog.items():
-        if not isinstance(item, dict) or not all(item.get(k) for k in ('name', 'date', 'note', 'plans')):
+        if not isinstance(item, dict) or not all(item.get(k) for k in ('name', 'date', 'note', 'plans', 'source', 'url')):
             errors.append(f'compare.html: missing metadata or plans for {slug}')
             continue
+        if bool(item.get('extraLabel')) != bool(item.get('extraUrl')):
+            errors.append(f'compare.html: incomplete secondary source for {slug}')
+        for key in ('url', 'extraUrl'):
+            if key in item and not re.fullmatch(r'https://[^"<>\s]+', item[key]):
+                errors.append(f'compare.html: invalid {key} for {slug}')
         if item.get('unit', 'GB') not in ('GB', 'GiB') or not isinstance(item['plans'], list):
             errors.append(f'compare.html: invalid unit or plans for {slug}')
             continue
