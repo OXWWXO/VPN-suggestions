@@ -5,6 +5,8 @@ on:
     paths:
       - tools/compare.html
       - scripts/check_quotes.cjs
+      - scripts/build_portraits.cjs
+      - tools/portrait-codec.js
       - tools/companion.js
       - tools/gestures.js
       - tools/engine/**
@@ -28,6 +30,9 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
       - run: python3 scripts/check_docs.py
       - run: node scripts/check_quotes.cjs
       - run: |
@@ -36,8 +41,8 @@ jobs:
           cp tools/gestures.js public/gestures.js
           mkdir public/scenes
           cp assets/sky/{backup,daily,premium,regions}.webp public/scenes/
-          sed 's|\.\./assets/sky/|scenes/|g' tools/companion.js > public/companion.js
-          sed 's|\.\./assets/sky/|scenes/|g' tools/compare.html > public/index.html
+          npm install --prefix "$RUNNER_TEMP/portraits" --no-fund --no-audit sharp@0.34.5
+          NODE_PATH="$RUNNER_TEMP/portraits/node_modules" node scripts/build_portraits.cjs public
       - uses: actions/upload-pages-artifact@v4
         with:
           path: public
