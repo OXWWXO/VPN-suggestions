@@ -4,12 +4,14 @@
 
 **[打开在线比价台](https://oxwwxo.github.io/VPN-suggestions/)**　[角色图鉴](https://oxwwxo.github.io/VPN-suggestions/#gallery)
 
-[三个月轻用](https://oxwwxo.github.io/VPN-suggestions/?preset=light) · [固定住宅](https://oxwwxo.github.io/VPN-suggestions/?preset=home) · [全年备用](https://oxwwxo.github.io/VPN-suggestions/?preset=backup) · [双倍率视频](https://oxwwxo.github.io/VPN-suggestions/?preset=video)
+[三个月轻用](https://oxwwxo.github.io/VPN-suggestions/?preset=light) · [美国静态家宽](https://oxwwxo.github.io/VPN-suggestions/?preset=home) · [全年备用](https://oxwwxo.github.io/VPN-suggestions/?preset=backup) · [双倍率视频](https://oxwwxo.github.io/VPN-suggestions/?preset=video)
 
 <details>
 <summary>9 家服务商、79 种方案，费用怎么算？</summary>
 
-填写用量、预算和使用月数。每家先显示一档，点开报价选「只看这家」可比较其他周期。倍率、服务商和套餐类型在「更多筛选」中。
+填写月用量、时长和单次付款上限。全程上限可留空，填写后每笔付款和累计支出都要符合预算。点击场景会保留全程上限，点击「重置」清空。每家先显示一档，点开报价选「只看这家」可比较其他周期。倍率、服务商和套餐类型在「更多筛选」中。
+
+卡片上的日期对应价格资料，点击来源可查看原文。「组合估算」另列规格来源。三个月轻用、全年备用和双倍率视频都比较全部服务商与周期。美国静态家宽只筛选对应出口，可点击标签取消。
 
 点头像可切换领航员，点「查看方案」再按这家筛选。图鉴中的「带入比价」会保留已有的预算和用量。暂停推荐的服务单独展示，不参与比价。角色为原创形象，不代表服务评级。
 
@@ -31,7 +33,7 @@
 | 2 个月 | 30 元 | 36 元，还剩约 77.44 GB |
 | 3 个月 | 45 元，季付则为 42 元 | 36 元，还剩约 47.44 GB |
 
-**到第三个月，总量包才比连续月付便宜。** 前提是这三个月合计不超过 128 GiB，约等于 137.44 GB。若每月用 50 GB，三个月合计 150 GB，36 元包就不够。相同的 128 GiB 季付档每月重新给额度，42 元可覆盖这三个月。打开[三个月轻用](https://oxwwxo.github.io/VPN-suggestions/?preset=light)，把月用量从 30 改成 50，就能看到变化。
+**到第三个月，总量包才比连续月付便宜。** 前提是这三个月合计不超过 128 GiB，约等于 137.44 GB。若每月用 50 GB，三个月合计 150 GB，36 元包就不够。相同的 128 GiB 季付档每月重新给额度，42 元可覆盖这三个月。打开[三个月轻用](https://oxwwxo.github.io/VPN-suggestions/?preset=light)，展开 FlyBit 报价并点「只看这家」，把月用量从 30 改成 50，就能看到变化。
 
 ### 年费只差一元，选哪个？
 
