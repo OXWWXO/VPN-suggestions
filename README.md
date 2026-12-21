@@ -24,8 +24,9 @@
 <a id="isp-picks"></a>
 
 <p align="center">
-  <a href="#sufe"><picture><source media="(max-width: 767px)" srcset="assets/coast/ticket-sufe.webp" width="100%"><img src="assets/coast/ticket-sufe.webp" width="49%" alt="美国静态家宽 · 苏菲家宽"></picture></a>
-  <a href="#flybit"><picture><source media="(max-width: 767px)" srcset="assets/coast/ticket-flybit.webp" width="100%"><img src="assets/coast/ticket-flybit.webp" width="49%" alt="ChatGPT 首选 · FlyBit"></picture></a>
+  <a href="#sufe"><picture><source media="(max-width: 767px)" srcset="assets/coast/ticket-sufe.webp" width="100%"><img src="assets/coast/ticket-sufe.webp" width="32%" alt="美国静态家宽 · 苏菲家宽"></picture></a>
+  <a href="#flybit"><picture><source media="(max-width: 767px)" srcset="assets/coast/ticket-flybit.webp" width="100%"><img src="assets/coast/ticket-flybit.webp" width="32%" alt="ChatGPT 首选 · FlyBit"></picture></a>
+  <a href="#niva"><picture><source media="(max-width: 767px)" srcset="assets/coast/ticket-niva.webp" width="100%"><img src="assets/coast/ticket-niva.webp" width="32%" alt="多地区家宽 · NIVA Network"></picture></a>
 </p>
 
 🏠 **[苏菲家宽](#sufe) · 美国静态住宅 IP 首选**<br>
@@ -34,23 +35,20 @@
 💬 **[FlyBit](#flybit) · 日常 ChatGPT 首选**<br>
 11 月参考价 **15 元/月，128 GiB**。[套餐对比](docs/comparison.md#cases)
 
+🌏 **[NIVA Network](#niva) · 多地区家宽首选**<br>
+7 月参考价 **8.8 元/月，100 GB**。[两档对比](#niva)
+
 > [!WARNING]
 > **[请勿向万达云充值或续费](#risk)**。另有 [7 家暂停推荐](#on-hold)。
 
-## 其他用途
+<details>
+<summary>日常影音备选 · 守候网络</summary>
 
 <p align="center">
   <a href="#sntp"><picture><source media="(max-width: 767px)" srcset="assets/coast/ticket-sntp.webp" width="100%"><img src="assets/coast/ticket-sntp.webp" width="49%" alt="日常主力 · 守候网络"></picture></a>
-  <a href="#niva"><picture><source media="(max-width: 767px)" srcset="assets/coast/ticket-niva.webp" width="100%"><img src="assets/coast/ticket-niva.webp" width="49%" alt="多地区家宽 · NIVA Network"></picture></a>
 </p>
 
-<details>
-<summary>下单前看什么？</summary>
-
-- **[守候网络](#sntp) · 日常影音**　有低倍率节点，用一晚看看实际扣量，再决定流量档位。
-- **[NIVA Network](#niva) · 多地区家宽**　7 月记录为 8.8 元/月起，每月 100 GB。先确认目标地区和出口类型。
-
-[查看五个算例](docs/comparison.md#cases)
+[守候网络](#sntp)有低倍率节点，用一晚看看实际扣量，再决定流量档位。[查看五个算例](docs/comparison.md#cases)
 
 </details>
 
@@ -65,8 +63,8 @@
 | --- | --- |
 | ⭐ **[苏菲家宽](#sufe)** · [注册](https://www.sufe.pro/register?code=91TGejUv) | **20 元/月** · 250&nbsp;GB · 美国静态家宽 |
 | ⭐ **[FlyBit](#flybit)** · [注册](https://www.fastfastfast.best/register?code=szFx8WJU) | **15 元/月** · 128&nbsp;GiB · ChatGPT |
+| ⭐ **[NIVA Network](#niva)** · [注册](https://niva.sh/r/ry5j) | **8.8 元/月** · 100&nbsp;GB · 多地区家宽 |
 | **[守候](#sntp)** · [注册](https://ncdn1.sntp.uk/auth/register?code=Zp1I34l1) | **18 元/月** · 100&nbsp;GB |
-| **[NIVA](#niva)** · [注册](https://niva.sh/r/ry5j) | **8.8 元/月** · 100&nbsp;GB |
 | **[iKuuu](#ikuuu)** · [注册](https://ikuuu.top/auth/register?code=BzrJ) | **12 元/月** · 300&nbsp;GB¹ |
 | **[悠兔](#youtu)** · [官网](https://tw.youtu1.com/) | **210 元/半年** · 150&nbsp;GB |
 | **[BoostNet](#boostnet)** · [官网](https://888.boostnet2.com/) | **260 元/半年** · 200&nbsp;GB |
@@ -150,7 +148,7 @@
 <details>
 <summary><strong>如何看星级：主观评分与阅读提示</strong></summary>
 
-⭐ 标出本页优先推荐的两家及对应套餐。各家星级是结合价格、用途和资料完整度给出的主观建议。各家测试环境和日期不同，不能按星级推断速度或稳定性。
+⭐ 标出本页优先推荐的三家及对应套餐。各家星级是结合价格、用途和资料完整度给出的主观建议。各家测试环境和日期不同，不能按星级推断速度或稳定性。
 
 | 主观评分 | 阅读提示 |
 | --- | --- |
@@ -806,11 +804,23 @@
 
 <a id="niva"></a>
 
-### 16 · NIVA Network｜小预算体验多地区家宽
+### 16 · NIVA Network｜⭐ 多地区家宽首选
 
 <p><a href="#rating-guide"><img src="assets/rating-5.svg" alt="家宽用途主观推荐：5/5，点击查看评分说明" width="246"></a></p>
 
-2026 年 7 月 17 日的第三方资料列过两档月付：**8.8 元 / 100 GB** 和 **15.8 元 / 300 GB**。想试某个地区的住宅出口，先在下单页确认入门档是否包含该地区，再决定买多少流量。[套餐资料](https://www.jichangbang.cc/vpn/1-niva) · [注册](https://niva.sh/r/ry5j)
+> [!TIP]
+> 🌏 **想小额试用不同地区的住宅出口，推荐先看 NIVA 的 8.8 元月付档。**
+>
+> 先确认入门档覆盖你常用的地区，并核对当地节点的出口类型。如果每月用量超过 100 GB，再考虑 300 GB 档。
+
+[注册](https://niva.sh/r/ry5j) · [2026 年 7 月 17 日第三方套餐记录](https://www.jichangbang.cc/vpn/1-niva)
+
+| 套餐 | 月付参考价 | 每月流量 |
+| --- | ---: | ---: |
+| ⭐ **入门档** | **8.8 元** | **100 GB** |
+| 大流量档 | 15.8 元 | 300 GB |
+
+两档每月相差 7 元，流量相差 200 GB。现有资料缺少同一网络环境下的长期测试，建议先在常用时段试用目标地区的节点。
 
 <p align="right"><a href="#providers">返回目录 ↑</a></p>
 
@@ -930,6 +940,8 @@
 
 💬 **主要用 ChatGPT，先试 [FlyBit](#flybit) 的 15 元月付档。** 偶尔用的话，先[算算总量包能用几个月](docs/comparison.md#cases)。
 
+🌏 **想低成本试用多地区家宽，先看 [NIVA Network](#niva) 的 8.8 元档。** 下单前确认目标地区包含在这个档位里。
+
 **工作依赖 AI，试用时做一遍真实任务。** 先把目标服务的登录、持续对话、文件上传和代码工具跑通，再看晚上是否频繁断连。测速只能回答速度，不能替你回答这些问题。
 
 不知道怎么记，就用这张表。连续记几个工作日，再决定续哪家。
@@ -990,7 +1002,7 @@
 <details>
 <summary>更新记录</summary>
 
-- **2026-12-21** · 在首页、目录和套餐表中用 ⭐ 标出两项重点推荐。美国静态家宽首选苏菲，日常用 ChatGPT 首选 FlyBit。沿用原有套餐和测试记录。
+- **2026-12-21** · 在首页、目录和套餐表中用 ⭐ 标出三家重点推荐。美国静态家宽首选苏菲，日常用 ChatGPT 首选 FlyBit，多地区家宽首选 NIVA Network。沿用原有套餐和测试记录。
 
 - **2026-12-14** · 更新电脑和手机封面、用途导航卡、比价入口和四张章节插画。比价台、图鉴和套餐数据保持原样。
 
