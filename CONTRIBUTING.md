@@ -66,3 +66,10 @@
 
 
 修改套餐或暂停状态时，同步核对 README、[算例](docs/comparison.md)和工具。调整报价后保留依据和日期。运行 `python scripts/check_docs.py` 检查目录与工具是否一致。用浏览器打开工具，试算 30 GB × 3 个月、2 倍率和单次预算不足的情况。
+
+## 贡献者
+
+- **[@OXWWXO](https://github.com/OXWWXO)**：发起与维护、资料整理、入口核查及最终把关。
+- **Antigravity**（AI 协作 · Google DeepMind，Gemini Helium）：2026-12-21 协助文档口语化润色及表达方式借鉴整理。
+
+欢迎通过 Issue 或 PR 一起完善这份指南，完整名单见[首页贡献者栏](README.md#contributors)。
