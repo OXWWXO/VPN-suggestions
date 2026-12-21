@@ -19,34 +19,38 @@
 
 <a id="quick-picks"></a>
 
-# 按用途选机场
+# ⭐ 重点推荐
+
+<a id="isp-picks"></a>
 
 <p align="center">
-  <a href="#flybit"><picture><source media="(max-width: 767px)" srcset="assets/coast/ticket-flybit.webp" width="100%"><img src="assets/coast/ticket-flybit.webp" width="49%" alt="ChatGPT 首选 · FlyBit"></picture></a>
-  <a href="#sntp"><picture><source media="(max-width: 767px)" srcset="assets/coast/ticket-sntp.webp" width="100%"><img src="assets/coast/ticket-sntp.webp" width="49%" alt="日常主力 · 守候网络"></picture></a><br>
   <a href="#sufe"><picture><source media="(max-width: 767px)" srcset="assets/coast/ticket-sufe.webp" width="100%"><img src="assets/coast/ticket-sufe.webp" width="49%" alt="美国静态家宽 · 苏菲家宽"></picture></a>
-  <a href="#niva"><picture><source media="(max-width: 767px)" srcset="assets/coast/ticket-niva.webp" width="100%"><img src="assets/coast/ticket-niva.webp" width="49%" alt="多地区家宽 · NIVA Network"></picture></a>
+  <a href="#flybit"><picture><source media="(max-width: 767px)" srcset="assets/coast/ticket-flybit.webp" width="100%"><img src="assets/coast/ticket-flybit.webp" width="49%" alt="ChatGPT 首选 · FlyBit"></picture></a>
 </p>
+
+🏠 **[苏菲家宽](#sufe) · 美国静态住宅 IP 首选**<br>
+5 月参考价 **20 元/月，250 GB**。[费用试算](https://oxwwxo.github.io/VPN-suggestions/?preset=home)
+
+💬 **[FlyBit](#flybit) · 日常 ChatGPT 首选**<br>
+11 月参考价 **15 元/月，128 GiB**。[套餐对比](docs/comparison.md#cases)
 
 > [!WARNING]
 > **[请勿向万达云充值或续费](#risk)**。另有 [7 家暂停推荐](#on-hold)。
 
-<a id="isp-picks"></a>
+## 其他用途
 
-## 家宽强烈推荐
-
-- **[苏菲家宽](#sufe)**　美国静态住宅 · 20 元/月
-- **[NIVA Network](#niva)**　多地区家宽 · 8.8 元/月起
+<p align="center">
+  <a href="#sntp"><picture><source media="(max-width: 767px)" srcset="assets/coast/ticket-sntp.webp" width="100%"><img src="assets/coast/ticket-sntp.webp" width="49%" alt="日常主力 · 守候网络"></picture></a>
+  <a href="#niva"><picture><source media="(max-width: 767px)" srcset="assets/coast/ticket-niva.webp" width="100%"><img src="assets/coast/ticket-niva.webp" width="49%" alt="多地区家宽 · NIVA Network"></picture></a>
+</p>
 
 <details>
 <summary>下单前看什么？</summary>
 
-- [苏菲家宽](#sufe)的 9.9 元档是普通机房。5 月资料中，美国静态家宽 20 元档每月 250 GB。
-- [NIVA](#niva) 的 8.8 元档每月 100 GB，来自 7 月资料。先确认目标地区。
-- [FlyBit](#flybit) 的日美对话记录早于 11 月 29 日换节点，试用时先跑一次长对话。
-- [守候网络](#sntp)有低倍率节点，用一晚看看实际扣量，再决定流量档位。
+- **[守候网络](#sntp) · 日常影音**　有低倍率节点，用一晚看看实际扣量，再决定流量档位。
+- **[NIVA Network](#niva) · 多地区家宽**　7 月记录为 8.8 元/月起，每月 100 GB。先确认目标地区和出口类型。
 
-[试算固定住宅费用](https://oxwwxo.github.io/VPN-suggestions/?preset=home) · [查看五个算例](docs/comparison.md#cases)
+[查看五个算例](docs/comparison.md#cases)
 
 </details>
 
@@ -59,9 +63,9 @@
 
 | 服务商与入口 | 参考价 · 月流量 |
 | --- | --- |
-| **[FlyBit](#flybit)** · [注册](https://www.fastfastfast.best/register?code=szFx8WJU) | **15 元/月** · 128&nbsp;GiB |
+| ⭐ **[苏菲家宽](#sufe)** · [注册](https://www.sufe.pro/register?code=91TGejUv) | **20 元/月** · 250&nbsp;GB · 美国静态家宽 |
+| ⭐ **[FlyBit](#flybit)** · [注册](https://www.fastfastfast.best/register?code=szFx8WJU) | **15 元/月** · 128&nbsp;GiB · ChatGPT |
 | **[守候](#sntp)** · [注册](https://ncdn1.sntp.uk/auth/register?code=Zp1I34l1) | **18 元/月** · 100&nbsp;GB |
-| **[苏菲家宽](#sufe)** · [注册](https://www.sufe.pro/register?code=91TGejUv) | **20 元/月** · 250&nbsp;GB |
 | **[NIVA](#niva)** · [注册](https://niva.sh/r/ry5j) | **8.8 元/月** · 100&nbsp;GB |
 | **[iKuuu](#ikuuu)** · [注册](https://ikuuu.top/auth/register?code=BzrJ) | **12 元/月** · 300&nbsp;GB¹ |
 | **[悠兔](#youtu)** · [官网](https://tw.youtu1.com/) | **210 元/半年** · 150&nbsp;GB |
@@ -137,7 +141,7 @@
 
 [客户端安装与导入](docs/getting-started.md) · [常见问题与术语](docs/faq.md) · [测试记录方法](docs/testing.md) · [原始评测](#evidence)
 
-原有 15 家的资料整理于 2026 年 10 月 2 日，11 月 3 日补入 NIVA。12 月 8 日更新了推荐和入口。各项套餐与测速日期见具体条目。
+原有 15 家的资料整理于 2026 年 10 月 2 日，11 月 3 日补入 NIVA。12 月 8 日核查入口，12 月 21 日更新推荐标识。各项套餐与测速日期见具体条目。
 
 </details>
 
@@ -146,11 +150,11 @@
 <details>
 <summary><strong>如何看星级：主观评分与阅读提示</strong></summary>
 
-星级是结合价格、用途和资料完整度给出的主观建议。各家测试环境和日期不同，不能按星级推断速度或稳定性。
+⭐ 标出本页优先推荐的两家及对应套餐。各家星级是结合价格、用途和资料完整度给出的主观建议。各家测试环境和日期不同，不能按星级推断速度或稳定性。
 
 | 主观评分 | 阅读提示 |
 | --- | --- |
-| ★★★★★ · 5/5 | 本页重点推荐，仍需按用途试用 |
+| ★★★★★ · 5/5 | 适合对应场景，仍需按用途试用 |
 | ★★★★☆ · 4/5 | 值得比较，先确认套餐与适用限制 |
 | ★★★☆☆ · 3/5 | 作为补充比较，优先阅读资料缺口与短板 |
 
@@ -221,21 +225,24 @@
 
 <a id="flybit"></a>
 
-### 02 · FlyBit｜日常用 ChatGPT 的首选
+### 02 · FlyBit｜⭐ 日常用 ChatGPT 的首选
 
 <p><a href="#rating-guide"><img src="assets/rating-5.svg" alt="ChatGPT 用途主观推荐：5/5，点击查看评分说明" width="246"></a></p>
 
-日本和美国节点在 8 月晚间和 11 月白天都有 ChatGPT 对话流畅的记录。15 元即可按月体验，适合想先用自己的设备试几天的人。[Siilas 分地区使用记录](https://siilas.com/airport/flybit/)
+> [!TIP]
+> 💬 **主要用 ChatGPT，推荐先试 FlyBit 的 15 元月付档。**
+>
+> 日本和美国节点在 8 月晚间和 11 月白天都有[对话流畅的记录](https://siilas.com/airport/flybit/)。这些样本早于 [11 月 29 日的节点切换](https://yp7.net/posts/flybit-review-2026/)，试用时建议在常用时段跑一段长对话，再试一次文件上传。
 
 [注册](https://www.fastfastfast.best/register?code=szFx8WJU) · [FlyBit 地址导航](https://goflybit.pages.dev/)
 
-**月付 15 元，每月 128 GiB。** 偶尔使用也可选 36 元的不限时包，共 128 GiB，用完再买。两种价格均来自 11 月 29 日的购买页记录。[yp7 套餐核对](https://yp7.net/posts/flybit-review-2026/)
+**偶尔用可以考虑 36 元的不限时包**，共 128 GiB，用完再买。月付档的 128 GiB 则每月重置。[11 月 29 日套餐记录](https://yp7.net/posts/flybit-review-2026/)
 
 #### 套餐价格
 
 | 每月流量 | 月 / 季 | 半年 / 年 |
 | --- | --- | --- |
-| 128 GiB | 15 元/月<br>42 元/季 | 75 元/半年<br>148 元/年 |
+| 128 GiB | ⭐ **15 元/月**<br>42 元/季 | 75 元/半年<br>148 元/年 |
 | 192 GiB | 22 元/月<br>62 元/季 | 110 元/半年<br>216 元/年 |
 | 256 GiB | 28 元/月<br>80 元/季 | 140 元/半年<br>268 元/年 |
 | 512 GiB | 52 元/月<br>148 元/季 | 260 元/半年<br>498 元/年 |
@@ -279,7 +286,7 @@
 
 #### 这家怎么选
 
-11 月 29 日商家公告称已切换节点，并提醒老用户更新订阅。上面的对话样本都早于这次调整。[公告与套餐核对记录](https://yp7.net/posts/flybit-review-2026/)
+老用户请按 11 月 29 日的商家公告更新订阅。[公告与套餐核对记录](https://yp7.net/posts/flybit-review-2026/)
 
 主要用 ChatGPT，可以先试一个日本或美国节点。在平常使用的时段打开一段已有对话，连续追问几轮，看回答是否及时开始、长回复能否完整显示。平时会读文档的话，再上传一份小文件并追问其中的内容。[新手导入与验证步骤](docs/getting-started.md)
 
@@ -714,13 +721,16 @@
 
 <a id="sufe"></a>
 
-### 12 · 苏菲家宽｜按住宅出口需求选套餐
+### 12 · 苏菲家宽｜⭐ 美国静态家宽首选
 
 <p><a href="#rating-guide"><img src="assets/rating-5.svg" alt="主观推荐：5/5，点击查看评分说明" width="246"></a></p>
 
-[注册](https://www.sufe.pro/register?code=91TGejUv)。评测：[BaoBao原文](https://baobaoap.com/archives/144.html) · [三网与IP检测](https://t.me/s/sstrojan/3648)
+> [!TIP]
+> 🏠 **需要固定的美国住宅 IP，推荐苏菲的 20 元静态家宽档。**
+>
+> [2026 年 5 月评测](https://baobaoap.com/archives/144.html)记录的月流量是 **250 GB**。9.9 元档虽有 1000 GB，但用的是普通机房出口。若需要独享 IP，付款前还要确认共享规则和维护时的换 IP 条款。
 
-**2026年5月评测参考：普通机房档9.9元/月、1000GB；美国静态家宽20元/月、250GB；动态家宽有30～50元档。** 价格出处：[BaoBao的原评测](https://baobaoap.com/archives/144.html)。
+[注册](https://www.sufe.pro/register?code=91TGejUv) · [BaoBao 套餐评测](https://baobaoap.com/archives/144.html) · [三网与 IP 检测](https://t.me/s/sstrojan/3648)
 
 #### 套餐价格与出口类型
 
@@ -729,7 +739,7 @@
 | 档位 | 月付 | 每月流量 | 主要区别 |
 | --- | ---: | ---: | --- |
 | 普通大流量 | 9.9元 | 1000GB | **普通机房，不含家宽**；资料标100Mbps |
-| 美国静态家宽 | 20元 | 250GB | 静态住宅出口；资料标500Mbps |
+| ⭐ **美国静态家宽** | **20 元** | **250 GB** | 静态住宅出口，标称 500 Mbps |
 | 美西Frontier动态 | 30元 | 420GB | 动态住宅出口 |
 | 40元家宽档 | 40元 | 550GB | AT&T、Verizon、T-Mobile等不同选择，按档核对 |
 | 星链 / 双ISP等档 | 50元 | 800GB | 美日等对应家宽方案，具体节点随档位 |
@@ -749,11 +759,9 @@
 
 #### 这家怎么选
 
-苏菲适合确实有住宅出口需求的人。9.9元大流量档是普通机房节点，20元静态家宽和更贵的动态档才按住宅出口讨论，不能把几种产品的宣传拼成一份套餐。
+只需要固定的美国住宅出口，先看 20 元档。需要动态 IP 或指定运营商，再比较 30～50 元档。现有线路已经够用，也没有住宅出口需求，就不用为「家宽」多花钱。
 
-[三网评测](https://t.me/s/sstrojan/3648)认可IP质量，也指出运营商差异和稳定性短板。联通可以优先比较；电信、移动更要看自己的接入。出口是家宽，前面的连接仍可能慢或波动。
-
-需要美国静态住宅出口，先比较20元档；指定运营商或动态IP，再研究更高档。手里的AI线路已经顺，且没有这类需求，就不用单为“家宽”换服务。
+[三网评测](https://t.me/s/sstrojan/3648)记录了不同运营商的线路表现。联通样本相对全面，电信、移动用户尤其要在自己的网络上试一试晚高峰的稳定性。
 
 <p align="right"><a href="#providers">返回目录 ↑</a></p>
 
@@ -918,7 +926,9 @@
 
 ## 最后怎么买
 
-**只买一家，主要用 ChatGPT 就先试 [FlyBit](#flybit)。** 如果还经常看视频、想找 20 元内的综合主力，可以先看[守候网络](#sntp)。
+🏠 **需要固定的美国住宅出口，先看 [苏菲家宽](#sufe) 的 20 元档。** 付款前确认 IP 是否独享，以及维护时会不会更换。
+
+💬 **主要用 ChatGPT，先试 [FlyBit](#flybit) 的 15 元月付档。** 偶尔用的话，先[算算总量包能用几个月](docs/comparison.md#cases)。
 
 **工作依赖 AI，试用时做一遍真实任务。** 先把目标服务的登录、持续对话、文件上传和代码工具跑通，再看晚上是否频繁断连。测速只能回答速度，不能替你回答这些问题。
 
@@ -979,6 +989,8 @@
 
 <details>
 <summary>更新记录</summary>
+
+- **2026-12-21** · 在首页、目录和套餐表中用 ⭐ 标出两项重点推荐。美国静态家宽首选苏菲，日常用 ChatGPT 首选 FlyBit。沿用原有套餐和测试记录。
 
 - **2026-12-14** · 更新电脑和手机封面、用途导航卡、比价入口和四张章节插画。比价台、图鉴和套餐数据保持原样。
 
