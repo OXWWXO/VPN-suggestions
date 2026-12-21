@@ -1019,10 +1019,23 @@
 
 <sub>觉得这份笔记帮你省了点折腾，欢迎点个 Star 收藏着，下次续费或想换家的时候回来翻翻就行～</sub>
 
+<a id="contributors"></a>
+
+## 贡献者
+
+| 名字 | 参与内容 |
+| --- | --- |
+| [@OXWWXO](https://github.com/OXWWXO) | 项目发起与维护、资料收集、入口核查、套餐整理与最终把关 |
+| **Antigravity**（AI 协作 · Google DeepMind，Gemini Helium） | 2026-12-21 文档口语化与人情味润色、对照 10 个高星同类项目借鉴表达结构 |
+
+想来占个位子？随时提 Issue 报个料或者直接发 PR，核实采纳后也欢迎把名字记上来。
+
 <p align="center"><a href="#quick-picks">回到开头 ↑</a></p>
 
 <details>
 <summary>更新记录</summary>
+
+- **2026-12-21** · 新增「贡献者」栏，把协作者 Antigravity（Google DeepMind，Gemini Helium）也记上啦。
 
 - **2026-12-21** · 对照了 `docs/references.md` 里列出的 10 个高星同类项目（比如 `hwanz`、`panda-vpn-pro`、`029danio` 等）的表达方式，补上了顶部的“最近更新 + 四句大实话/避坑提示”、目录前的“按用途对号入座”，以及更踏实的玩家口吻和收藏提醒。没照搬任何广告话术、未验证承诺或返利链接。
 
