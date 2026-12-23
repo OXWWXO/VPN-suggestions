@@ -5,6 +5,7 @@ on:
     paths:
       - tools/compare.html
       - scripts/check_quotes.cjs
+      - scripts/build_pages.cjs
       - tools/art/**
       - .github/workflows/pages.yml
   workflow_dispatch:
@@ -28,10 +29,7 @@ jobs:
           node-version: 22
       - run: python3 scripts/check_docs.py
       - run: node scripts/check_quotes.cjs
-      - run: |
-          mkdir public
-          cp tools/compare.html public/index.html
-          cp -R tools/art public/
+      - run: node scripts/build_pages.cjs public
       - uses: actions/upload-pages-artifact@v4
         with:
           path: public

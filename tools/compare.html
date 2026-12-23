@@ -829,7 +829,13 @@ const byId = Object.fromEntries(crew.map(c=>[c.id,c]));
 const active = crew.filter(c=>catalog[c.id]);
 const held = crew.filter(c=>!catalog[c.id]);
 const linkTo = id => 'https://github.com/OXWWXO/VPN-suggestions#'+id;
-const art=(c,folder='')=>'art/'+folder+c.id+'.webp';
+// Pages injects content revisions. Offline copies use plain relative paths.
+const artVersions={};
+function art(c,folder=''){
+  const url='art/'+folder+c.id+'.webp';
+  const version=artVersions[c.id];
+  return version ? url+'?v='+version : url;
+}
 const icon = name => '<svg class="icon i-'+name+'" aria-hidden="true"><use href="#ico-'+name+'"/></svg>';
 const portrait = c => `<span class="portrait" style="--accent:${c.color}"><i><img loading="lazy" fetchpriority="low" src="${art(c,'icon/')}" alt=""></i></span>`;
 const stage = el('portraitPanel');
