@@ -5,15 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0a1030">
 <meta name="description" content="按实际预算、用量和付款周期比较套餐。16 位原创角色，9 家可选服务，79 种历史付款方案。">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<link rel="preload" as="script" href="companion.js">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>套餐比价台 · 机场选购指南</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2223%22%20fill%3D%22%23111d45%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2234%22%20stroke%3D%22%23efbc66%22%20stroke-width%3D%224%22%20fill%3D%22none%22%2F%3E%3Cpath%20fill%3D%22%23ffe8a2%22%20d%3D%22M50%201%2058%2036%2075%2024%2064%2042%2099%2050%2064%2058%2075%2076%2058%2064%2050%2099%2042%2064%2025%2076%2036%2058%201%2050%2036%2042%2025%2024%2042%2036Z%22%2F%3E%3Cpath%20fill%3D%22%234c86f9%22%20d%3D%22M50%2030%2064%2050%2050%2070%2036%2050Z%22%2F%3E%3C%2Fsvg%3E">
 <style>
 *{box-sizing:border-box}
-:root{color-scheme:dark;--night:#080e26;--ink:#fff7e6;--gold:#ffda8d;--pale:#fff2c5;--rim:#cba762;--muted:#b4c4df;--line:rgba(161,187,247,.23);--serif:"Noto Serif SC","Songti SC","STSong",SimSun,serif;--display:"Palatino Linotype",Georgia,var(--serif);--accent:#beafff;--bar:80px}
+:root{color-scheme:dark;--night:#080e26;--text:#fff7e6;--gold:#ffda8d;--pale:#fff2c5;--rim:#cba762;--muted:#b4c4df;--line:rgba(161,187,247,.23);--serif:"Noto Serif SC","Songti SC","STSong",SimSun,serif;--display:"Palatino Linotype",Georgia,var(--serif);--accent:#beafff;--bar:80px}
 html{background:#070a20;scroll-padding-top:20px}
-body{margin:0;min-height:100vh;font:16px/1.5 "PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+body{margin:0;min-height:100vh;font:16px/1.5 "PingFang SC","Microsoft YaHei",sans-serif;color:var(--text);font-variant-numeric:tabular-nums}
 [hidden]{display:none!important}
 body:has(dialog[open]){overflow:hidden}
 .library{position:absolute;width:0;height:0;overflow:hidden}
@@ -34,7 +33,7 @@ summary{list-style:none}
 summary::-webkit-details-marker{display:none}
 .sky,.stardust{position:fixed;inset:0;z-index:-1;pointer-events:none}
 body{isolation:isolate}
-.sky{background:radial-gradient(ellipse at 76% 8%,#392f8666,transparent 60%),linear-gradient(180deg,#050d29a3,#0d14387d 52%,#06091dd9),url('../assets/sky/backup.webp') center/cover no-repeat}
+.sky{background:radial-gradient(ellipse at 76% 8%,#392f8666,transparent 60%),linear-gradient(180deg,#050d29a3,#0d14387d 52%,#06091dd9),url('art/sky.webp') center/cover no-repeat}
 .stardust,.sparkles{background:radial-gradient(1.3px 1.3px at 10% 6%,#fff9cd,transparent),radial-gradient(1px 1px at 42% 76%,#fff,transparent),radial-gradient(1.5px 1.5px at 80% 48%,#aaceff,transparent);background-size:147px 131px,71px 103px,183px 161px}
 .top{border-bottom:1px solid #f3c8798a;background:linear-gradient(105deg,#080f2bf7 10%,#15244be6 60%,#090f28f7);position:relative;z-index:2;box-shadow:0 8px 35px #04061d66}
 .bar,.lobby,footer,#collection{width:min(96%,1480px);margin-inline:auto}
@@ -54,12 +53,18 @@ nav a[aria-current]::after{content:"";width:10px;height:10px;position:absolute;b
 .round:hover{border-color:#fff6c3;box-shadow:0 0 18px #ffdd8e77;transform:scale(1.06)}
 #help{font:700 21px Georgia,serif}
 .lobby{display:grid;grid-template-columns: minmax(0,1.04fr) minmax(510px,1fr);align-items:start}
-.stage{position:sticky;top:0;isolation:isolate;height:clamp(604px,calc(100svh - var(--bar)),1020px);min-width:0;--accent:#ba9aff}
-.stageArt,.stageArt::after,.stageArt::before,.sparkles{position:absolute;inset:0;pointer-events:none}
-.stageArt{z-index:-2;inset:0 -8% 0 -10%;overflow:hidden;mask-image:linear-gradient(to right,transparent,#000 16%,#000 83%,transparent),linear-gradient(to top,transparent,#000 21%);mask-composite:intersect}
-.stageArt img{width:100%;height:100%;object-fit:cover;object-position:50% var(--pan,13%);position:absolute;inset:0;display:block}
-.stageArt::before{content:"";background:var(--preview) 50% var(--pan,13%)/cover;filter:blur(7px)}
-.stageArt::after{content:"";background:linear-gradient(180deg,#09163424,transparent 15%,transparent 46%,#080c25bb 76%,#080d23 99%),linear-gradient(90deg,#060a2438,transparent 42%)}
+.stage{position:sticky;top:0;isolation:isolate;height:clamp(604px,calc(100svh - var(--bar)),1020px);min-width:0;background:linear-gradient(transparent 40%,#070e29bd 82%,transparent)}
+.stageArt,.stageArt::after,.sparkles{position:absolute;inset:0;pointer-events:none}
+.stageArt{display:block;z-index:-2;overflow:hidden;mask-image:linear-gradient(black var(--fade,72%),transparent),linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-composite:intersect;cursor:zoom-in;touch-action:pan-y pinch-zoom}
+.stageArt img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 10%}
+.stageArt::after{content:"";background:linear-gradient(transparent 46%,#080c25bb 76%,#080d23 99%)}
+.stageArt:focus-visible{outline-offset:-4px}
+.signature{pointer-events:none}
+.signature button{pointer-events:auto}
+.stage.wide .stageArt{bottom:clamp(156px,27%,260px);--fade:67%;container-type:size}
+.stage.wide .stageArt img{object-position:var(--pan) 36%}
+.stage.wide .stageArt::after{background:linear-gradient(transparent 64%,#080d23cc)}
+@container (aspect-ratio < 1.08){.stage.wide .stageArt img{object-position:var(--face) 36%}}
 .sparkles{z-index:-1;opacity:.55;mask-image:linear-gradient(transparent 35%,black 78%,transparent)}
 .sparkles i{position:absolute;width:var(--size);height:var(--size);background:#ffefb6;clip-path:polygon(50% 0,60% 38%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 38%);filter:drop-shadow(0 0 4px var(--gold))}
 .serial,.kicker,.railLabel,.collectionTitle small,.micro{text-transform:uppercase;font:600 12px/1.5 var(--display);letter-spacing:.16em}
@@ -86,8 +91,7 @@ nav a[aria-current]::after{content:"";width:10px;height:10px;position:absolute;b
 .portrait{position:relative;isolation:isolate;overflow:visible;display:block;background:linear-gradient(160deg,#fff0c7,var(--accent) 52%,#665b90);padding:1.5px;transition:filter .18s,transform .2s}
 .portrait,.portrait i{border-radius:9px 2px 9px 2px}
 .portrait i{position:relative;overflow:hidden;display:block;width:100%;height:100%}
-[data-fast] .portrait img[src*='-icon.webp']{width:100%;height:100%;inset:0;object-fit:cover;transform:none}
-.portrait img{position:absolute;display:block;background:#25315c;left:50%;top:47%;width:270%;height:auto;transform:translate(var(--fx),var(--fy))}
+.portrait img{display:block;background:#25315c;width:100%;height:100%;object-fit:cover}
 #solo{padding:5px 12px;border-radius:6px 2px;border:1px solid #ffd98b9c;font-size:14px;letter-spacing:.05em;background:#0c143a99;color:#ffe3a6;text-shadow:0 1px 2px #101732}
 #solo:hover{border-color:#ffda82;background:#203065d9}
 .stageArt{pointer-events:auto}
@@ -208,12 +212,12 @@ footer a{color:#e7dbbd}
 .card small{font-size:14px;color:#dce5ff}
 .card em{position:absolute;top:11px;right:10px;font-style:normal;font-size:12px;color:#ffdbcc;border:1px solid #ffb7a8a6;background:#421128e8;padding:2px 7px;border-radius:5px}
 .heldTitle{color:#ffcbb5}
-dialog{margin:auto;padding:0;border:none;color:var(--ink);background:transparent}
+dialog{margin:auto;padding:0;border:none;color:var(--text);background:transparent}
 dialog::backdrop{background:#03051ace;backdrop-filter:blur(14px)}
 .artViewer{max-width:100%;max-height:100dvh;overflow:visible}
 .frame{position:relative;height:min(94dvh,1160px);max-width:100vw;width:min(62.67dvh,774px);isolation:isolate;overflow:hidden;border:1px solid #cba96a;border-radius:18px 4px;background:#090f25}
-.viewerArt{position:absolute;inset:0;z-index:-1;background:var(--preview) center 15%/cover no-repeat}
-.viewerArt img{width:100%;height:100%;object-fit:cover;object-position:center 15%;display:block}
+.viewerArt{position:absolute;inset:0;z-index:-1}
+.viewerArt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 15%;display:block}
 .close,.focusArt,.frame>.prev,.frame>.next{position:absolute;z-index:2}
 .close{top:14px;right:14px}
 .focusArt{top:14px;left:14px}
@@ -229,7 +233,6 @@ dialog::backdrop{background:#03051ace;backdrop-filter:blur(14px)}
 .bio .primary{min-height:43px;text-shadow:none}
 .bio a{font-size:14px;color:#fff1ca}
 .frame.clean{max-height:150vw;background:#06081b}
-.clean .viewerArt{background:none}
 .clean .viewerArt img{object-fit:contain;object-position:center}
 .clean .bio,.clean>.prev,.clean>.next{display:none}
 .clean .focusArt,.clean .close{opacity:.62}
@@ -251,7 +254,6 @@ dialog::backdrop{background:#03051ace;backdrop-filter:blur(14px)}
  .presets button{font-size:13px}
  .railTrack>button{width:28px}
  .signature{bottom:125px}
- .stageArt{inset-inline:-11% -10%}
 }
 @media(max-width:960px){
  :root{--bar:68px}
@@ -263,7 +265,6 @@ dialog::backdrop{background:#03051ace;backdrop-filter:blur(14px)}
  .stepper{grid-template-columns:28px 1fr 28px}
  .presets .icon{display:none}
  .signature h2{font-size:41px}
- .stageArt{inset-inline:-18% -15%}
  .cast{overflow-x:auto;scrollbar-width:none;justify-content:start;min-height:80px;padding:12px 5px}
  .cast button{flex:0 0 43px}
  .railLabel{margin-bottom:0}
@@ -292,7 +293,7 @@ dialog::backdrop{background:#03051ace;backdrop-filter:blur(14px)}
  .lobby{display:block;width:100%;max-width:700px}
  .stage{position:relative;height:clamp(286px,67vw,416px);width:100%}
  .stageArt{inset:0;mask-image:linear-gradient(black 68%,transparent 100%)}
- .stageArt img,.stageArt::before{object-position:50% 13%;background-position:50% 13%}
+ .stageArt img{object-position:50% 13%}
  .stageArt::after{background:linear-gradient(to right,#05091d90,transparent 58%),linear-gradient(transparent 38%,#080c2599 76%,#080d23 100%)}
  .serial{font-size:10px;left:4%;top:14px}
  .expand{right:4%;top:14px}
@@ -323,8 +324,8 @@ dialog::backdrop{background:#03051ace;backdrop-filter:blur(14px)}
  .bar{grid-template-columns:42px auto 34px;gap:4px}
  nav{justify-content:center;gap:6px}
  nav a{font-size:14px;padding:0 7px;letter-spacing:0;gap:5px}
- .stage{height:clamp(260px,68vw,320px)}
- .stageArt img,.stageArt::before{object-position:50% 5%;background-position:50% 5%}
+ .stage{height:calc(56.25vw + 102px)}
+ .stageArt img{object-position:50% 5%}
  .signature{left:5%}
  .signature h2{margin:2px 0}
  .signature .kicker{font-size:12px}
@@ -424,193 +425,49 @@ dialog::backdrop{background:#03051ace;backdrop-filter:blur(14px)}
  .clean .viewerArt{inset:0}
 }
 
-/* Companion controls sit clear of the face and the price shortcuts. */
-.stageArt,.viewerArt{cursor:pointer;touch-action:pan-y;user-select:none;-webkit-touch-callout:none}
-.stageArt canvas,.viewerArt canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% var(--pan,13%);pointer-events:none}
-.viewerArt canvas{object-position:center 15%}
-.clean .viewerArt canvas{object-fit:contain;object-position:center}
-.stageArt:focus-visible,.viewerArt:focus-visible{outline:3px solid var(--gold);outline-offset:-4px}
-.signature,.bio{pointer-events:none}
-.signature button,.bio :is(button,a){pointer-events:auto}
-.motionSwitch,.talk{position:absolute;isolation:isolate;border:1px solid #f2cc84bb;color:#fff4d5;box-shadow:0 3px 16px #05081c66,inset 0 0 12px #a293ff28;background:linear-gradient(120deg,#161637f5,#14254ced);backdrop-filter:blur(10px)}
-.motionSwitch{top:32px;right:calc(6% + 49px);height:33px;border-radius:24px;font-size:13px;padding:0 12px;gap:6px}
-.motionSwitch b{display:flex;height:14px;align-items:center;gap:2px}
-.motionSwitch i{height:6px;width:2px;border-radius:4px;background:var(--gold)}
-.motionSwitch i:nth-child(2){height:14px}
-.motionSwitch i:nth-child(3){height:10px}
-.motionSwitch[aria-pressed=false] i{height:3px}
-.talk{bottom:204px;right:7%;gap:9px;min-height:40px;font-size:15px;line-height:1.55;padding:8px 16px;border-radius:16px 16px 16px 3px;text-align:left;letter-spacing:.04em}
-.talk svg{color:var(--gold);width:20px;height:20px;flex:none}
-.talk::after{content:"";position:absolute;inset:3px;border-radius:inherit;box-shadow:inset 0 0 0 1px #ecd39336;pointer-events:none}
-.talk:hover,.motionSwitch:hover{border-color:#fff0ad;box-shadow:0 0 15px var(--accent)}
-.speaking{max-width:min(56%,328px);color:white;border-color:var(--accent);box-shadow:0 0 14px #1e123c9c,inset 0 -2px 12px #8761d85e}
-.speaking svg{color:var(--accent)}
-.frame .motionSwitch{top:16px;right:64px}
-.frame .talk{bottom:38%;right:8%;max-width:76%}
-.clean .talk,.clean .motionSwitch{display:none}
-.clean .talk.speaking{display:flex;bottom:8%}
-.pulseArt,.pulseArt svg,.pulseArt i{position:absolute;pointer-events:none}
-.pulseArt{width:0;height:0;color:var(--accent);z-index:2}
-.pulseArt svg{inset:-61px;width:122px;height:122px;stroke:#fffbd2;stroke-width:1.3;fill:none;filter:drop-shadow(0 0 5px currentColor);animation:seal 1.05s ease-out both}
-.pulseArt i{inset:-8px;width:16px;height:16px;background:#ffecaa;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);animation:scatter .85s var(--delay) ease-out both}
-.pulseArt i:nth-of-type(even){background:currentColor}
-@keyframes seal{from{transform:scale(.12) rotate(-66deg)}35%{opacity:1}to{transform:scale(1.28) rotate(26deg);opacity:0}}
-@keyframes scatter{from{transform:scale(.5)}42%{opacity:1}to{transform:translate(var(--x),var(--y)) scale(1.2) rotate(120deg);opacity:0}}
-@media(prefers-reduced-motion:no-preference){
- .motionSwitch[aria-pressed=true] i{animation:wave .78s ease-in-out infinite alternate}
- .motionSwitch i:nth-child(2){animation-delay:-.6s}
- .motionSwitch i:nth-child(3){animation-delay:-.3s}
- .speaking{animation:answer .3s ease-out both}
- @keyframes wave{0%{transform:scaleY(.5)}100%{transform:scaleY(1.2)}}
- @keyframes answer{from{transform:translateY(5px) scale(.94);opacity:.3}to{transform:none;opacity:1}}
+@media(min-width:801px) and (max-height:640px){
+ .stage{height:max(300px,calc(100svh - var(--bar)))}
+ .stage.wide .stageArt{bottom:20%}
+ .serial,.expand{top:10px}
+ .rail{bottom:0;width:100%}
+ .railLabel{display:none}
+ .cast{min-height:60px;gap:4px;padding:8px 3px}
+ .cast button{flex:1;max-width:40px;aspect-ratio:1}
+ .signature{bottom:61px}
+ .signature .kicker{font-size:12px}
+ .signature h2{font-size:28px;margin:0}
+ .association b{font-size:15px}
+ #solo{padding:2px 9px;font-size:13px}
 }
-@media(min-width:801px) and (max-height:820px){.stage .talk{bottom:160px}}
-@media(max-width:960px){.motionSwitch{top:22px}.stage .talk{right:5%;font-size:14px;padding:7px 12px;max-width:49%}}
+/* Keep landscape scenes intact when opening the full artwork. */
+.frame.wide{width:min(96vw,calc((96dvh - 222px) * 1.777),1320px);height:auto;max-height:98dvh;overflow:auto;border-radius:16px 4px}
+.frame.wide .viewerArt{position:relative;inset:auto;aspect-ratio:1672/941;z-index:0}
+.frame.wide img{object-fit:contain;object-position:center}
+.frame.wide .bio{position:relative;padding:14px 5% 20px;background:linear-gradient(115deg,#17244c,#090f25)}
+.frame.wide .bio h2{font-size:clamp(26px,3vw,36px)}
+.frame.wide .bio .actions{margin-top:10px}
+.frame.wide>.prev,.frame.wide>.next{top:calc(50% - 108px)}
+.frame.wide.clean{width:min(100vw,170dvh);height:auto}
 @media(max-width:800px){
- .stageArt canvas{object-position:50% 13%}
- .motionSwitch{top:16px;right:calc(4% + 46px);height:31px;font-size:12px;padding:0 10px}
- .stage .talk{bottom:134px;max-width:54%}
- .talk{font-size:14px}
- .frame .motionSwitch{right:58px}
+ .stage.wide .stageArt{bottom:21%}
+ .stage.wide .signature{bottom:72px}
+ .stage.wide .signature h2{font-size:32px}
+ .stage.wide .stageArt::after{background:linear-gradient(40deg,#070d29d9,transparent 50%)}
 }
 @media(max-width:565px){
- .stageArt canvas{object-position:50% 5%}
- .stage .talk{bottom:103px;max-width:50%;gap:6px;font-size:13px;padding:7px 11px;min-height:34px}
- .stage .talk.speaking{bottom:100px}
- .frame .talk{bottom:40%;right:6%}
- .stage .speaking svg{display:none}
- .talk svg{width:17px;height:17px}
+ .stage.wide .stageArt{bottom:70px}
+ .stage.wide .signature{bottom:64px}
+ .stage.wide .signature h2{font-size:29px}
+ .frame.wide .bio{padding:18px 6% 24px}
+ .frame.wide>.prev,.frame.wide>.next{top:calc(27vw - 18px)}
 }
 @media(max-height:550px) and (orientation:landscape){
- .frame .talk{left:4%;right:auto;max-width:33%;bottom:8%;font-size:13px}
- .frame .bio{pointer-events:auto}
+ .frame.wide:not(.clean){width:96vw;height:96dvh;grid-template-columns:58% 42%}
+ .frame.wide .bio{padding:42px 58px 14px 12px;background:none}
+ .frame.wide>.prev,.frame.wide>.next{top:45%}
+ .frame.clean{display:block}
+ .frame.wide.clean{width:min(100vw,170dvh)}
 }
-.stageArt:has(canvas) img,.viewerArt:has(canvas) img{opacity:0;animation:none}
-.stageArt::before,.viewerArt{background:linear-gradient(180deg,#05042430,#11093560),var(--scenery,none) center/cover;filter:none}
-.stageArt::before{filter:blur(1.6px)}
-.stageArt :is(canvas,img),.viewerArt :is(canvas,img){object-position:50% 4%;filter:drop-shadow(0 2px 12px #09042a80)}
-.original .viewerArt img{object-fit:contain;object-position:center;filter:none}
-.clean .viewerArt :is(canvas,img){object-position:center}
-.original .viewerArt{background:#070c21}
-.original .viewerArt img{opacity:1}
-.original .viewerArt canvas{display:none}
-.original .viewerArt{cursor:default}
-#originalArt{position:absolute;left:63px;top:16px;min-height:34px;padding:4px 13px;border:1px solid #ffda8da6;border-radius:22px;background:#0c132fe8;color:var(--pale);font-size:13px;z-index:2}
-.clean .viewerArt:has(canvas){background-color:#111832}
-.clean:not(.original) .viewerArt canvas{mask-image:linear-gradient(#000 84%,transparent)}
-@media(min-width:801px){
- .stageArt :is(canvas,img){width:94%;left:3%;object-position:50% 5%}
-}
-@media(max-width:800px){
- .stageArt :is(canvas,img){height:146%;object-fit:contain;object-position:50% 0%}
- .stageArt:has(canvas)::after{background:linear-gradient(90deg,#06092b66,transparent 50%),linear-gradient(transparent 45%,#080d2399 73%,#080d23)}
- .stage:has(canvas) .talk.speaking{max-width:42%;right:3%}
-}
-@media(max-width:565px){
- #originalArt{left:57px;top:15px}
- .stage:has(canvas) .talk.speaking{font-size:12px;max-width:39%}
-}
-.frame,.viewerArt,.stageArt{overflow:clip}
-.clean .viewerArt canvas{transform:none!important}
-.stage[data-scene]{container-type:size}
-.stageArt[data-scene]{inset-inline:0;mask-image:linear-gradient(black 73%,transparent)}
-.stageArt[data-scene]::before{background:var(--preview) center 28%/cover;filter:blur(18px) brightness(.56);transform:scale(1.1)}
-.stageArt[data-scene] :is(canvas,img){width:100%;left:50%;height:112%;max-width:74.67cqh;transform:translateX(-50%);object-fit:contain;object-position:50% 0%;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);filter:none}
-.viewerArt[data-scene]:not([data-scene="sufe"]){background:#090f25}
-.viewerArt[data-scene]:not([data-scene="sufe"]) :is(canvas,img){object-fit:contain;object-position:50% 0%;filter:none}
-.clean .viewerArt[data-scene]:not([data-scene="sufe"]) :is(canvas,img){object-position:center}
-.clean:not(.original) .viewerArt[data-scene] canvas{mask-image:none}
-.stageArt[data-scene="sufe"]{inset-inline:0;mask-image:linear-gradient(black 66%,transparent)}
-.stageArt[data-scene="sufe"]::before{background:var(--preview) center 20%/cover;filter:blur(15px) brightness(.66);transform:scale(1.1)}
-.stageArt[data-scene="sufe"] :is(canvas,img){width:100%;left:50%;transform:translateX(-50%);object-fit:contain;object-position:50% 0%;mask-image:linear-gradient(90deg,transparent,#000 13%,#000 87%,transparent);filter:none}
-@media(max-height:550px) and (orientation:landscape){
- .viewerArt[data-scene]:not([data-scene="sufe"]) :is(canvas,img){object-position:center}
-}
-@media(min-width:801px){
- .stageArt[data-scene="sufe"] :is(canvas,img){height:110%;max-width:73.333cqh}
-}
-@media(max-width:800px){
- .stageArt[data-scene] :is(canvas,img){height:122%;max-width:81.34cqh}
- .stageArt[data-scene="sufe"] :is(canvas,img){height:144%;max-width:96cqh}
-}
-
-/* Ayane's gallery only. The full image remains interactive in clean view. */
-.frame[data-scene="sufe"] .viewerArt :is(img,canvas){object-fit:contain;object-position:center;filter:none}
-@media(max-width:565px) and (orientation:portrait){.frame[data-scene="sufe"]:not(.clean) .viewerArt :is(img,canvas){object-position:50% 0%}.frame[data-scene="sufe"]>:is(.next,.prev){top:39%}}
-.frame[data-scene="sufe"] .viewerArt{background:#090d22}
-.frame.clean[data-scene="sufe"] .viewerArt canvas{mask-image:none}
-.fanSelect,#fanScenes{position:absolute;z-index:3;color:#fff0ce;background:linear-gradient(120deg,#42182cf5,#120f2bfa);border:1px solid #efbb7ec7;box-shadow:0 5px 18px #13031577}
-.fanSelect{position:relative;flex:none;min-height:42px;margin-left:auto;padding:0 14px;border-radius:17px 17px 3px 17px;font-weight:700;font-size:14px}
-.clean .fanSelect,.clean #fanScenes,#fanScenes[hidden]{display:none}
-#fanScenes{left:5%;right:5%;bottom:5%;display:grid;grid-template-columns:repeat(3,1fr);align-items:center;gap:7px;padding:12px 14px 16px;border-radius:18px 5px;backdrop-filter:blur(15px)}
-#fanScenes strong{grid-column:1/3;text-align:left;letter-spacing:.08em}
-#fanScenes button{min-height:42px;border-radius:9px;color:inherit;border:1px solid #ffdfad61;background:#feb6ac12;font-size:14px}
-#fanScenes button:first-of-type{justify-self:end;width:38px;min-height:34px;font-size:19px}
-#fanScenes button:hover,.fanSelect:hover,#fanScenes :focus-visible{background:#77324e;color:#fff;border-color:#ffdfab}
-@media(max-width:565px){.fanSelect{font-size:13px;padding:0 9px}#fanScenes{padding:9px;gap:5px}#fanScenes button{font-size:13px;padding:2px}}
-@media(max-height:550px) and (orientation:landscape){.fanSelect{min-height:33px}#fanScenes{right:3%;left:37%;max-height:90%;overflow:auto}}
-
-.frame .fanSelect{color:#ffe2aa;pointer-events:auto;box-shadow:inset 0 0 0 3px #280f2b,inset 0 0 0 4px #e2a35755;letter-spacing:.04em}
-.frame:has(#fanScenes:not([hidden])) :is(.talk,.bio){visibility:hidden}
-.frame[data-scene="sufe"]:not(.clean) .talk{bottom:31%;left:7%;right:auto;max-width:86%;z-index:2}
-.frame[data-scene="sufe"] .bio .actions{gap:12px}
-.frame .fanSelect:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-#fanScenes{bottom:3%;box-shadow:inset 0 0 0 3px #281129,inset 0 0 0 4px #efb68461,0 5px 18px #13031577;background:radial-gradient(ellipse at 0 0,#772342ee,transparent 72%),linear-gradient(145deg,#301127f7,#0c102dfc)}
-#fanScenes strong{padding-left:8px;color:var(--gold);font-family:var(--display)}
-#fanScenes button[aria-current]{border-color:#ffd89e;background:#9c4260a3}
-@media(max-width:565px){
- .frame[data-scene="sufe"]:not(.clean) .talk{bottom:32%;left:6%;max-width:88%;font-size:13px}
- .frame[data-scene="sufe"] .bio .actions{gap:8px}
- .frame[data-scene="sufe"] .bio .primary{font-size:13px;padding:0 10px}
- .frame[data-scene="sufe"] .bio a{font-size:13px}
-}
-@media(max-height:550px) and (orientation:landscape){
- .frame[data-scene="sufe"]:not(.clean) .talk{bottom:6%;left:3%;max-width:34%}
-}
-@media(max-width:565px) and (max-aspect-ratio:3/5){
- .frame[data-scene="sufe"]:not(.clean) .viewerArt{top:56px}
- .frame[data-scene="sufe"]:not(.clean) .motionSwitch{top:11px}
- .frame[data-scene="sufe"]:not(.clean) :is(#originalArt,.close,.focusArt){top:10px}
- .frame[data-scene="sufe"]:not(.clean) .talk{bottom:30%}
- .frame[data-scene="sufe"]:not(.clean)>:is(.next,.prev){top:42%}
-}
-
-/* Theme controls remain available in either edition. */
-.inkMark{display:none}
-.editions{display:flex;align-items:center;border:1px solid #cdb27799;border-radius:24px;padding:3px;background:#07102c;gap:1px;white-space:nowrap}
-.editions button,.swapArt{gap:5px;font-size:14px;padding:0 11px;min-height:32px;border-radius:20px;color:#e5e7ff}
-.editions button[aria-pressed=true]{background:linear-gradient(120deg,#ffefbb,#e5b367);color:#171c37;font-weight:bold}
-.editions button:not([aria-pressed=true]):hover{color:#ffdc92}
-.swapArt{position:absolute;right:7%;top:auto;margin-top:-3px;border:1px solid #f1cf8e99;background:#101739;z-index:1}
-.tools{gap:14px}
-@media(max-width:1110px){.tools>a{display:none}}
-@media(max-width:960px){
- .bar{gap:6px}
- .editions button{padding-inline:8px}
- .tools{gap:8px}
-}
-@media(max-width:800px){
- .bar{grid-template-columns:1fr auto 1fr}
- .brand span{display:none}
- nav{white-space:nowrap}
-}
-@media(max-width:680px){
- .bar{grid-template-columns:auto 1fr auto;gap:5px}
- .editions button{padding:0 8px;font-size:13px}
- .editions svg,nav svg.icon{display:none}
- .brand .i-logo{width:32px;height:32px}
- nav a{padding-inline:5px}
- .swapArt{font-size:12px;padding-inline:8px}
-}
-@media(max-width:399px){
- .bar{padding-inline:6px;gap:3px}
- .tools{gap:4px}
- nav{gap:1px}
- nav a{padding-inline:4px}
- .editions button{padding-inline:6px}
-}
-@media(max-width:359px){.bar{grid-template-columns:1fr auto}.brand{display:none}.swapArt .icon{display:none}}
-@media(max-height:550px) and (orientation:landscape){.swapArt{position:static;margin:0 0 5px}}
 #foldArt{display:none;margin-left:auto;color:var(--gold);font-size:14px;min-height:36px}
 @media(max-width:800px){
  #foldArt{display:inline-flex}
@@ -658,44 +515,12 @@ dialog::backdrop{background:#03051ace;backdrop-filter:blur(14px)}
  .presets .icon{display:block}
 }
 </style>
-<link rel="stylesheet" href="art/ink/theme.css">
-<script>
-(() => {
-  let theme=new URLSearchParams(location.search).get('theme');
-  if(theme!=='ink' && theme!=='sky'){
-    try {theme=localStorage.getItem('vpn-suggestions.theme')} catch {}
-  }
-  document.documentElement.dataset.theme=theme==='ink'?'ink':'sky';
-})();
-function autoMotion(){
-  const connection=navigator.connection;
-  return !matchMedia('(prefers-reduced-motion: reduce)').matches && !connection?.saveData &&
-    !['slow-2g','2g','3g'].includes(connection?.effectiveType);
-}
-function preloadScript(url) {
-  const link=document.createElement('link');
-  link.rel='preload';
-  link.href=url;
-  link.as='script';
-  document.head.append(link);
-}
-const preloadMotion=document.documentElement.hasAttribute('data-fast') &&
-  document.documentElement.dataset.theme==='sky' && location.hash!=='#gallery' && autoMotion();
-if(preloadMotion){
-  preloadScript('engine/mochi.js');
-  preloadScript('gestures.js');
-}
-</script>
 </head>
 <body>
 <svg class="library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <defs>
  <linearGradient id="metal" x2=".12" y2="1"><stop stop-color="#fffbca"/><stop offset=".5" stop-color="#f3c374"/><stop offset=".74" stop-color="#fff6c0"/><stop offset="1" stop-color="#d89549"/></linearGradient>
  <linearGradient id="ice" x2=".4" y2="1"><stop stop-color="#edfcff"/><stop offset=".55" stop-color="#70d8ff"/><stop offset="1" stop-color="#8256f5"/></linearGradient>
- <symbol id="ico-hills" viewBox="0 0 24 24">
-   <circle cx="6" cy="6" r="2.4" fill="currentColor" stroke="none"/>
-   <path d="M1 18 7 10 13 18 M9 13 15 5 23 18 M4 21H20 M14 15 17 11 20 14"/>
- </symbol>
  <symbol id="ico-logo" viewBox="0 0 100 100">
    <g fill="none" stroke="url(#metal)" stroke-width="2"><circle cx="50" cy="50" r="34"/><circle cx="50" cy="50" r="40" stroke-dasharray="1 6"/><ellipse cx="50" cy="50" rx="51" ry="13" transform="rotate(-29 50 50)"/></g>
    <path fill="url(#metal)" stroke="#fff5c5" d="M50 1 58 36 75 24 64 42 99 50 64 58 75 76 58 64 50 99 42 64 25 76 36 58 1 50 36 42 25 24 42 36Z"/>
@@ -735,10 +560,6 @@ if(preloadMotion){
    </nav>
    <div class="tools">
      <a href="https://github.com/OXWWXO/VPN-suggestions#providers" target="_blank" rel="noreferrer"><svg class="icon i-book" aria-hidden="true"><use href="#ico-book"/></svg>选购指南 <svg class="icon i-jump" aria-hidden="true"><use href="#ico-jump"/></svg></a>
-     <div class="editions" role="group" aria-label="切换画风">
-       <button data-edition="sky"><svg class="icon" aria-hidden="true"><use href="#ico-moon"/></svg>星空</button>
-       <button data-edition="ink"><svg class="icon" aria-hidden="true"><use href="#ico-hills"/></svg>水墨</button>
-     </div>
      <button class="round" id="help" aria-label="比价说明" title="比价说明">?</button>
    </div>
  </div>
@@ -746,9 +567,7 @@ if(preloadMotion){
 <main>
  <div id="compareView" class="lobby">
    <section class="stage" id="portraitPanel" aria-label="角色展示">
-   <div class="stageArt" id="stageArt" role="button" tabindex="0"></div>
-   <button class="motionSwitch" type="button"><b aria-hidden="true"><i></i><i></i><i></i><i></i></b><span>动态</span></button>
-   <button class="talk" type="button"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 19H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6l-6 4z"/><path fill="currentColor" stroke="none" d="M12 5Q12.6 10 18 11Q12.6 12 12 17Q11.4 12 6 11Q11.4 10 12 5"/></svg><span aria-live="polite">点我互动</span></button>
+   <button type="button" class="stageArt" id="stageArt" aria-label="查看原画"></button>
      <div class="sparkles" aria-hidden="true"></div>
      <div class="serial" id="serial"></div>
      <button class="round expand" id="openArt" aria-label="查看角色立绘" title="查看角色立绘"><svg class="icon i-expand" aria-hidden="true"><use href="#ico-expand"/></svg></button>
@@ -765,7 +584,7 @@ if(preloadMotion){
    <section class="deck" aria-label="比价工具">
      <div class="panel">
        <div class="row titlebar">
-         <h1><svg class="icon inkMark" aria-hidden="true"><use href="#ico-hills"/></svg><svg class="icon i-logo" aria-hidden="true"><use href="#ico-logo"/></svg>套餐比价台</h1>
+         <h1><svg class="icon i-logo" aria-hidden="true"><use href="#ico-logo"/></svg>套餐比价台</h1>
          <button id="foldArt" aria-controls="portraitPanel" aria-expanded="true">收起立绘</button>
          <button id="reset"><svg class="icon i-reset" aria-hidden="true"><use href="#ico-reset"/></svg>重置</button>
        </div>
@@ -841,10 +660,7 @@ if(preloadMotion){
 </footer>
 <dialog class="artViewer" id="viewer" aria-labelledby="viewerName">
  <div class="frame" id="frame">
-   <button type="button" id="originalArt" aria-pressed="false">看原画</button>
-   <div class="viewerArt" id="viewerArt" role="button" tabindex="0"></div>
-   <button class="motionSwitch" type="button"><b aria-hidden="true"><i></i><i></i><i></i><i></i></b><span>动态</span></button>
-   <button class="talk" type="button"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 19H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6l-6 4z"/><path fill="currentColor" stroke="none" d="M12 5Q12.6 10 18 11Q12.6 12 12 17Q11.4 12 6 11Q11.4 10 12 5"/></svg><span aria-live="polite">点我互动</span></button>
+   <div class="viewerArt" id="viewerArt"></div>
    <button class="round close" data-close aria-label="关闭立绘"><svg class="icon i-close" aria-hidden="true"><use href="#ico-close"/></svg></button>
    <button class="round prev" id="pBack" aria-label="上一位角色"><svg class="icon i-arrow" aria-hidden="true"><use href="#ico-arrow"/></svg></button>
    <button class="round next" id="pNext" aria-label="下一位角色"><svg class="icon i-arrow" aria-hidden="true"><use href="#ico-arrow"/></svg></button>
@@ -854,28 +670,24 @@ if(preloadMotion){
 </dialog>
 <dialog class="helpBox" id="how" aria-labelledby="helpTitle">
  <button class="round close" data-close aria-label="关闭说明"><svg class="icon i-close" aria-hidden="true"><use href="#ico-close"/></svg></button>
- <h2 id="helpTitle"><svg class="icon inkMark" aria-hidden="true"><use href="#ico-hills"/></svg><svg class="icon i-logo" aria-hidden="true"><use href="#ico-logo"/></svg> 比价说明</h2>
+ <h2 id="helpTitle"><svg class="icon i-logo" aria-hidden="true"><use href="#ico-logo"/></svg> 比价说明</h2>
  <h3>单次与全程预算</h3>
  <p>单次上限限制每笔付款，全程上限限制所有付款的合计，留空表示不限总额。两项同时满足才会显示。按同一周期续费，整单计价。例如使用 4 个月，季付 49 元要付 2 笔，共 98 元。未计优惠、手续费、额外 IP 与重置费用。</p>
  <h3>额度和倍率</h3>
  <p>每月用量 × 节点倍率 = 每月扣量。1 GiB 约为 1.074 GB，按字节计算。每 30 天重置近似一个月。全年共用和不限时包需要一次覆盖全部用量。</p>
  <h3>怎样看其他档位？</h3>
  <p>场景预设会更新用量、倍率、时长和单次上限，保留全程上限。美国静态家宽限定出口类型，其余场景比较所有类型。点击筛选标签可取消限制。每家先列排序最靠前的一档。展开报价后选「只看这家」，就能看符合条件的其他方案。左侧或上方的角色切换只换立绘，不改变筛选。</p>
- <h3>切换画风</h3>
- <p>顶部可切换「星空」和「水墨」，当前筛选不变。浏览器允许时会记住画风。水墨版默认展示新绘的静态画卷，点「开启动画」可看原角色模型的水墨演出。</p>
- <h3>和领航员互动</h3>
- <p>放大立绘后，左上角可收起资料，单独欣赏动态角色。「看原画」可切换到原来的全身插画。</p>
- <p>点立绘看招牌动作。放大绫音的动态立绘后，可从「动作」里选一段表演。试试绫音的折扇、弥悠的兔耳，或凌彻的护目镜。摸头、轻触发光饰品、快速连点有不同的文字回应。也可聚焦立绘后按空格或回车。</p>
- <p>点「动态」暂停动作，左右滑动换人，点右上角放大图标查看全身。动态立绘需要 WebGL，静态模式保留文字互动。浏览器报告省流模式或慢速网络时默认静止，可手动开启。</p>
+ <h3>查看原画</h3>
+ <p>点角色图片可放大，左上角按钮可隐藏或显示资料。左右滑动或使用键盘方向键切换角色。点「带入比价」查看这家的方案，会保留已填写的预算和用量。</p>
  <h3>资料与角色</h3>
  <p>报价日期对应价格资料。官网标价和第三方记录均为历史样本，组合估算将不同来源的价格与规格配对，未核实同一订单。按 2026 年 12 月 12 日整理的历史记录估算，入口沿用 12 月 8 日核查结果。价格和可用性请在下单前核对。预算与用量仅在浏览器中计算。</p>
  <p>角色为本指南原创，形象与设定不代表服务评价。暂停推荐的七家仅在图鉴保留记录。</p>
 </dialog>
 <script type="application/json" id="characters">
 [
-  {"id":"niva","provider":"NIVA Network","num":"16","color":"#b797ff","name":"莉薇娅","role":"星轨占星师","quote":"星盘转过一格，远方的灯塔就近了一点。","focus":[45,16]},
-  {"id":"flybit","provider":"FlyBit","num":"02","color":"#63c8ff","name":"飞羽","role":"蓝翼信使","quote":"这封信，交给我和顺风吧！","focus":[51,18]},
-  {"id":"sufe","provider":"苏菲家宽","num":"12","color":"#ff8680","name":"绫音","role":"绯樱狐使","quote":"无论走了多远，归途总有一盏灯。","focus":[51,17]},
+  {"id":"niva","provider":"NIVA Network","num":"16","color":"#b797ff","name":"莉薇娅","role":"星轨占星师","quote":"星盘转过一格，远方的灯塔就近了一点。","focus":[49,38],"pan":29},
+  {"id":"flybit","provider":"FlyBit","num":"02","color":"#63c8ff","name":"飞羽","role":"蓝翼信使","quote":"这封信，交给我和顺风吧！","focus":[41,37],"pan":86},
+  {"id":"sufe","provider":"苏菲家宽","num":"12","color":"#ff8680","name":"绫音","role":"绯樱狐使","quote":"无论走了多远，归途总有一盏灯。","focus":[47,40],"pan":50},
   {"id":"sntp","provider":"守候网络","num":"01","color":"#69efc9","name":"青翎","role":"风庭守护者","quote":"听，白鸟在给风指路。","focus":[50,15]},
   {"id":"ikuuu","provider":"iKuuu","num":"09","color":"#ffb861","name":"琥珀","role":"流光乐手","quote":"跟着鼓点，下一站是云端舞台。","focus":[52,16]},
   {"id":"youtu","provider":"悠兔","num":"05","color":"#ffa8cf","name":"弥悠","role":"月桂旅人","quote":"不用赶时间，月亮会等我们一起出发。","focus":[54,20]},
@@ -957,7 +769,6 @@ if(preloadMotion){
   }
 }
 </script>
-<script defer src="companion.js"></script>
 <script>
 'use strict';
 const el = id => document.getElementById(id);
@@ -1018,49 +829,9 @@ const byId = Object.fromEntries(crew.map(c=>[c.id,c]));
 const active = crew.filter(c=>catalog[c.id]);
 const held = crew.filter(c=>!catalog[c.id]);
 const linkTo = id => 'https://github.com/OXWWXO/VPN-suggestions#'+id;
-const ink = () => document.documentElement.dataset.theme==='ink';
-const art = (c,small=false) => (ink()?'art/ink/':'art/')+(small?'thumb/':'')+c.id+'.webp';
-// Load a small, sharp poster immediately. Static views upgrade it once
-// decoded, while animated views go straight to the full texture layers.
-const fast=document.documentElement.hasAttribute('data-fast');
-const firstPosters={};
-const quickArt=(c,suffix='')=>'fast/'+(ink()?'ink':'sky')+'-'+c.id+suffix+'.webp';
-const poster=c=>firstPosters[c.id]?.[ink()?'ink':'sky'] || quickArt(c);
-const avatar=c=>fast?quickArt(c,'-icon'):art(c,true);
-const albumPreview=c=>fast?quickArt(c,'-card'):art(c,true);
-// Keep preview failures independent of the model and the original artwork.
-document.addEventListener('error',event=>{
-  const img=event.target;
-  if(img instanceof HTMLImageElement && img.dataset.thumbnail && img.src.includes('/fast/')){
-    img.src=art(byId[img.dataset.thumbnail],true);
-  }
-},true);
-function upgradePoster(img) {
-  if(!img?.dataset.hd || img.dataset.upgrading) return;
-  img.dataset.upgrading='true';
-  const full=new Image();
-  full.fetchPriority='low';
-  full.src=img.dataset.hd;
-  full.decode().then(()=>{
-    if(img.isConnected && img.dataset.hd===full.getAttribute('src') && !img.parentNode.querySelector('canvas')){
-      img.src=full.src;
-      delete img.dataset.hd;
-    }
-  }).catch(()=>{}).finally(()=>delete img.dataset.upgrading);
-}
-function upgradeBackground(){
-  if(!fast) return;
-  const key=ink()?'--ink-bg':'--sky-bg';
-  if(document.documentElement.style.getPropertyValue(key)) return;
-  const img=new Image();
-  img.fetchPriority='low';
-  img.src=ink()?'art/ink/mountains.webp':'scenes/backup.webp';
-  img.onload=()=>document.documentElement.style.setProperty(key,'url("'+img.src+'")');
-}
-
-const staticPortrait = c => ink()?art(c):'models/'+c.id+'/still.webp';
+const art=(c,folder='')=>'art/'+folder+c.id+'.webp';
 const icon = name => '<svg class="icon i-'+name+'" aria-hidden="true"><use href="#ico-'+name+'"/></svg>';
-const portrait = c => `<span class="portrait" style="--accent:${c.color};--fx:-${c.focus[0]}%;--fy:-${c.focus[1]}%"><i><img loading="lazy" fetchpriority="low" data-thumbnail="${c.id}" src="${avatar(c)}" alt=""></i></span>`;
+const portrait = c => `<span class="portrait" style="--accent:${c.color}"><i><img loading="lazy" fetchpriority="low" src="${art(c,'icon/')}" alt=""></i></span>`;
 const stage = el('portraitPanel');
 const stacked=matchMedia('(max-width:800px)');
 function foldArt(folded) {
@@ -1079,89 +850,31 @@ const steps = ['light','home','backup','video'];
 function stepIn(items,current,direction) {
   return items[(items.indexOf(current)+direction+items.length)%items.length];
 }
-// Quotes work while the optional interaction script is downloading (or offline).
-let bindCompanion;
-const artControls=document.querySelectorAll('.motionSwitch,.talk');
-for(const button of artControls) button.hidden=true;
-document.addEventListener('DOMContentLoaded',()=>{
-  if(typeof attachCompanions!=='function'){
-    firstPack?.controller.abort();
-    firstPack=null;
-    document.querySelectorAll('img[data-hd]').forEach(upgradePoster);
-    upgradeBackground();
-    return;
-  }
-  bindCompanion=attachCompanions();
-  for(const node of [el('stageArt'),el('viewerArt')]){
-    const image=node.querySelector('img');
-    if(image) bindCompanion(node,byId[node.dataset.scene],image);
-  }
-  for(const button of artControls) button.hidden=false;
-});
-function paintSwitches(){
-  document.querySelector('meta[name=theme-color]').content=ink()?'#f8f2e5':'#0a1030';
-  for(const b of document.querySelectorAll('[data-edition]')){
-    b.setAttribute('aria-pressed',String(b.dataset.edition===document.documentElement.dataset.theme));
-  }
-  const swap=el('swapArt');
-  if(swap) swap.innerHTML=ink()?icon('moon')+'换星空':icon('hills')+'换水墨';
-}
-function selectEdition(theme){
-  try {localStorage.setItem('vpn-suggestions.theme',theme)} catch {}
-  if(theme===document.documentElement.dataset.theme) return;
-  document.documentElement.dataset.theme=theme;
-  const url=new URL(location.href);
-  if(url.searchParams.has('theme')){
-    url.searchParams.set('theme',theme);
-    history.replaceState(history.state,'',url);
-  }
-  paintSwitches();
-  for(const img of document.querySelectorAll('[data-thumbnail]')){
-    const c=byId[img.dataset.thumbnail];
-    img.src=img.closest('.portrait')?avatar(c):albumPreview(c);
-  }
-  // Only change the art. Preserve the open quote, filters and focused control.
-  for(const node of [el('stageArt'),el('viewerArt')]){
-    if(node.dataset.scene && (node.id==='stageArt'||viewer.open)) loadPortrait(node,byId[node.dataset.scene]);
-  }
-}
-paintSwitches();
-for(const b of document.querySelectorAll('[data-edition]')) b.onclick=()=>selectEdition(b.dataset.edition);
-let firstPack;
 function loadPortrait(node,c) {
-  node.dataset.scene=c.id;
-  node.parentElement.dataset.scene=c.id;
-  node.style.setProperty('--preview','url('+(fast?poster(c):art(c,true))+')');
-  const img = new Image();
-  img.loading=node.closest('[hidden]')?'lazy':'eager';
-  img.alt=c.provider+' · '+c.role+' '+c.name;
-  const original=node.id==='viewerArt' && el('frame').classList.contains('original');
-  const hd=original?art(c):staticPortrait(c);
-  img.fetchPriority='high';
-  if(fast && !original) img.dataset.hd=hd;
-  img.onerror=()=>{
-    img.onerror=null;
-    img.src=img.dataset.hd||art(c,true);
-    delete img.dataset.hd;
-  };
-  img.src=img.dataset.hd?poster(c):hd;
-  // Start the selected model without waiting for the deferred interaction script.
-  if(preloadMotion && document.readyState==='loading' && typeof DecompressionStream==='function' &&
-      typeof createImageBitmap==='function' && !new URLSearchParams(location.search).has('character')){
-    const controller=new AbortController();
-    const request=fetch('fast/'+c.id+'.pack',{signal:controller.signal,priority:'high'})
-      .then(response=>response.ok?response.blob():null).catch(()=>null);
-    firstPack={id:c.id,controller,request};
-  }
-  node.replaceChildren(img);
-  bindCompanion?.(node,c,img);
-  if(!bindCompanion && document.readyState==='complete') upgradePoster(img);
+  node.dataset.character=c.id;
+  const container=node.parentElement;
+  container.classList.toggle('wide',c.pan!=null);
+  container.style.setProperty('--pan',(c.pan??50)+'%');
+  container.style.setProperty('--face',c.focus[0]+'%');
+  // A missing full image leaves its lightweight preview on screen.
+  const preview=new Image();
+  preview.alt='';
+  preview.fetchPriority='high';
+  preview.src=art(c,'thumb/');
+  const full=new Image();
+  full.alt=c.provider+' · '+c.role+' '+c.name;
+  full.decoding='async';
+  full.hidden=true;
+  full.onerror=()=>{full.remove();preview.alt=full.alt};
+  full.onload=()=>{full.hidden=false;preview.remove()};
+  preview.onerror=()=>{preview.alt=full.alt};
+  full.src=art(c);
+  node.replaceChildren(preview,full);
 }
 function setHero(c,resetRows=false) {
   if (!c || !catalog[c.id]) return;
   const changed=featured!==c;
   featured=c;
-  stage.style.setProperty('--accent',c.color);
   const idx = active.indexOf(c);
   el('position').textContent = String(idx+1).padStart(2,'0')+' / '+String(active.length).padStart(2,'0');
   el('serial').innerHTML = icon('gem')+' NO. '+c.num;
@@ -1177,6 +890,7 @@ function setHero(c,resetRows=false) {
     el('solo').onclick=()=>chooseProvider(c.id);
     void sig.offsetWidth;
     sig.classList.add('in');
+    el('stageArt').setAttribute('aria-label','查看'+c.name+'的原画');
     el('openArt').setAttribute('aria-label','放大查看'+c.name+'的立绘');
   }
   const rail=el('cast');
@@ -1218,12 +932,12 @@ function initStage() {
 function chooseProvider(id) {
   if(id!=='all' && !catalog[id]) return;
   if(viewer.open) viewer.close();
+  if(id!=='all') setHero(byId[id]);
   if(location.hash==='#gallery') {
     history.replaceState(null,'','#compare');
     switchPage();
   }
   el('provider').value=id;
-  if(id!=='all') setHero(byId[id]);
   render();
   document.querySelector('.deck').scrollIntoView({block:'start'});
   el('sort').focus({preventScroll:true});
@@ -1233,7 +947,6 @@ function showCard(c){
   const archive=!catalog[c.id];
   loadPortrait(el('viewerArt'),c);
   el('bio').innerHTML=`
-    <button id="swapArt" class="swapArt"></button>
     <p class="kicker">${icon('wing')}${c.role}${icon('wing')}</p>
     <h2 id="viewerName">${c.name}<small>${c.provider}</small></h2>
     <p class="quote">「${c.quote}」</p>
@@ -1242,24 +955,14 @@ function showCard(c){
       ${archive?'':'<button class="primary" id="priceFromArt">带入比价 '+icon('prism')+'</button>'}
       <a href="${linkTo(c.id)}" target="_blank" rel="noreferrer">${archive?'查看暂停原因':'查看评测'} ${icon('jump')}</a>
     </div>`;
-  paintSwitches();
-  el('swapArt').onclick=()=>selectEdition(ink()?'sky':'ink');
   if(!archive) el('priceFromArt').onclick=()=>chooseProvider(c.id);
   viewer.setAttribute('aria-label',c.provider+' · '+c.name);
 }
-function plain(on,original=false) {
-  el('frame').classList.toggle('original',original);
-  el('originalArt').setAttribute('aria-pressed',String(original));
-  el('originalArt').textContent=original?'返回':'看原画';
-  el('viewerArt').tabIndex=original?-1:0;
-  const img=el('viewerArt').querySelector('img');
-  if(img && viewer.open){
-    delete img.dataset.hd;
-    img.src=original?art(inspecting):staticPortrait(inspecting);
-  }
+function plain(on) {
   el('frame').classList.toggle('clean',on);
   el('focusArt').setAttribute('aria-pressed',String(on));
   el('focusArt').title=on?'显示角色资料':'隐藏角色资料';
+  el('focusArt').setAttribute('aria-label',el('focusArt').title);
 }
 function openViewer(c){
   plain(false);
@@ -1274,10 +977,6 @@ function stepCard(dir) {
 el('pBack').onclick=()=>stepCard(-1);
 el('pNext').onclick=()=>stepCard(1);
 el('focusArt').onclick=()=>plain(!el('frame').classList.contains('clean'));
-el('originalArt').onclick=()=>{
-  const show=!el('frame').classList.contains('original');
-  plain(show,show);
-};
 viewer.addEventListener('keydown',e=>{
   if(e.key==='ArrowLeft' || e.key==='ArrowRight'){
     e.preventDefault();
@@ -1287,7 +986,7 @@ viewer.addEventListener('keydown',e=>{
 function swipe(node,fn){
   let start=null;
   node.addEventListener('touchstart',e=>{
-    start=e.target.closest('a,button:not(.talk),input,select')?null:e.touches[0];
+    start=e.target.closest('a,button:not(.stageArt),input,select')?null:e.touches[0];
   },{passive:true});
   node.addEventListener('touchcancel',()=>{start=null},{passive:true});
   node.addEventListener('touchend',e=>{
@@ -1313,7 +1012,7 @@ function album(cards,title,paused) {
   return `<h3 class="collectionTitle ${paused?'heldTitle':''}">${icon('gem')}${title}<small>${String(cards.length).padStart(2,'0')}</small></h3>
     <div class="album">${cards.map((c,i)=>`
       <button class="card" data-character="${c.id}" style="--accent:${c.color};--delay:${i*.045}s">
-        <img loading="lazy" alt="" data-thumbnail="${c.id}" fetchpriority="low" src="${albumPreview(c)}">
+        <img loading="lazy" alt="" fetchpriority="low" src="${art(c,'thumb/')}">
         <span>${paused?'<em>暂停推荐</em>':''}<b>${c.name}</b><small>${c.provider}</small></span>
       </button>`).join('')}</div>`;
 }
@@ -1324,7 +1023,7 @@ function switchPage(){
   el(gallery?'compareTab':'galleryTab').removeAttribute('aria-current');
   el(gallery?'galleryTab':'compareTab').setAttribute('aria-current','page');
   if(viewer.open) viewer.close();
-  if(!gallery && featured && !el('stageArt').childElementCount) loadPortrait(el('stageArt'),featured);
+  if(!gallery && featured && el('stageArt').dataset.character!==featured.id) loadPortrait(el('stageArt'),featured);
   if(gallery && !el('albums').childElementCount){
     el('albums').innerHTML=album(active,'可比价',false)+album(held,'暂停推荐 · 仅供查阅',true);
     el('albums').onclick=e=>{
@@ -1402,7 +1101,8 @@ function render(){
   }).join('') : `<div class="empty">暂无匹配方案。试试调整单次上限、全程上限或用量。
        <button class="primary" id="recover">重置条件</button></div>`;
   if(!rows.length)el('recover').onclick=reset;
-  setHero(overview ? byId[rows[0]?.id]||featured||active[0] : byId[opts.provider]);
+  const best=overview ? byId[rows[0]?.id]||featured||active[0] : byId[opts.provider];
+  setHero(!featured && active.includes(initialPortrait) ? initialPortrait : best);
 }
 function apply(values){
   keys.forEach((key,i)=>{el(key).value=values[i]});
@@ -1442,18 +1142,13 @@ el('list').onclick=e=>{
   else if(button?.dataset.art) openViewer(byId[button.dataset.art]);
   else if(e.target.closest('summary')) setHero(byId[e.target.closest('article').dataset.slug]);
 };
-const example=new URLSearchParams(location.search).get('preset');
-const index=steps.indexOf(example);
+const params=new URLSearchParams(location.search);
+const initialPortrait=byId[params.get('character')];
+const index=steps.indexOf(params.get('preset'));
+initStage();
+switchPage();
 if(index>=0) apply(presets[index]);
 else render();
-initStage();
-setHero(featured);
-switchPage();
-const portraitId=new URLSearchParams(location.search).get('character');
-const initialPortrait=crew.find(c=>c.id===portraitId);
-if(initialPortrait){
-  if(location.hash==='#gallery') openViewer(initialPortrait);
-  else if(active.includes(initialPortrait)) setHero(initialPortrait);
-}
+if(location.hash==='#gallery' && crew.includes(initialPortrait)) openViewer(initialPortrait);
 </script>
 </body></html>
