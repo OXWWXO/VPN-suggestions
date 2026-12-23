@@ -38,7 +38,7 @@
 
 ## 更新在线比价台
 
-[比价台](https://oxwwxo.github.io/VPN-suggestions/)由 GitHub Pages 托管。合入 main 的比价工具变更通过检查后，发布流程直接复制比价台首页和静态图片。更新方案数量时一并修改首页按钮 assets/sky/compare-banner.svg 和网页标题下的数字。
+[比价台](https://oxwwxo.github.io/VPN-suggestions/)由 GitHub Pages 托管。合入 main 的比价工具变更通过检查后，发布流程生成首页并复制静态图片。更新方案数量时一并修改首页按钮 assets/sky/compare-banner.svg 和网页标题下的数字。
 
 [比价台源码](tools/compare.html)中的 `catalog` 存放历史样本。每家服务商需注明价格日期 date、来源类型 source 和资料链接 url。价格与规格来源不同时，用 extraLabel 和 extraUrl 标出第二份资料。运行 `node scripts/check_quotes.cjs` 可检查预算边界、付款周期和场景范围。每行是套餐名、额度、按月/季/半年/年排列的价格，以及可选的类型。缺失周期用 `null` 或省略末尾空位。`pack` 为不限时总量，`annual` 为年度总量，`home` 为住宅候选，`static` 为美国静态住宅。未指定单位时按 GB。
 
@@ -48,7 +48,7 @@
 
 替换原画时，将 `focus` 设为头像中心在图中的横、纵坐标百分比。横图还要设置 `pan`，指定比价台窄幅裁切时的水平位置（0 靠左，100 靠右）。放大后可查看完整原画。
 
-用 Node.js 22 及以上版本和 `sharp@0.35.5` 运行 `node scripts/build_portraits.cjs`，同步更新 `tools/art/thumb/` 的预览、`tools/art/icon/` 的头像和星空背景。将生成的图片随原画一起提交。[发布流程](.github/workflows/pages.yml)直接使用这些文件。
+用 Node.js 22 及以上版本和 `sharp@0.35.5` 运行 `node scripts/build_portraits.cjs`，同步更新 `tools/art/thumb/` 的预览、`tools/art/icon/` 的头像和星空背景。将生成的图片随原画一起提交。[发布流程](.github/workflows/pages.yml)运行 [build_pages.cjs](scripts/build_pages.cjs)，为每位角色的原画、预览图和头像生成一个共用的版本号。任一图片变化时，这位角色的三个图片网址会一起更新，避免新页面加载缓存中的旧图。
 
 本地打开 [compare.html](tools/compare.html)，在电脑和手机宽度下检查角色切换、完整原画和图鉴带入比价。也可以用[角色直达链接](https://oxwwxo.github.io/VPN-suggestions/?character=sntp#gallery)检查单个角色。
 
