@@ -64,7 +64,14 @@ nav a[aria-current]::after{content:"";width:10px;height:10px;position:absolute;b
 .stage.wide .stageArt{bottom:clamp(156px,27%,260px);--fade:67%;container-type:size}
 .stage.wide .stageArt img{object-position:var(--pan) 36%}
 .stage.wide .stageArt::after{background:linear-gradient(transparent 64%,#080d23cc)}
-@container (aspect-ratio < 1.08){.stage.wide .stageArt img{object-position:var(--face) 36%}}
+@container (aspect-ratio < 1.08){
+ .stage.wide .stageArt img{object-position:var(--face) 36%}
+ /* Keep Qingling and the bird together in the narrow tablet column. */
+ .stage.wide .stageArt[data-character="sntp"] img{object-position:var(--pan) 36%}
+}
+@container (aspect-ratio < .75){
+ .stage.wide .stageArt[data-character="sntp"] img{height:132cqw;top:calc(50% - 66cqw);mask-image:linear-gradient(transparent,black 12%,black 82%,transparent)}
+}
 .sparkles{z-index:-1;opacity:.55;mask-image:linear-gradient(transparent 35%,black 78%,transparent)}
 .sparkles i{position:absolute;width:var(--size);height:var(--size);background:#ffefb6;clip-path:polygon(50% 0,60% 38%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 38%);filter:drop-shadow(0 0 4px var(--gold))}
 .serial,.kicker,.railLabel,.collectionTitle small,.micro{text-transform:uppercase;font:600 12px/1.5 var(--display);letter-spacing:.16em}
@@ -202,6 +209,7 @@ footer a{color:#e7dbbd}
 .card{position:relative;overflow:hidden;isolation:isolate;aspect-ratio:2/3;align-items:end;justify-content:start;text-align:left;border-radius:20px 4px;border:1px solid #e9d198bb;background:linear-gradient(#243760,#050c22);box-shadow:0 8px 28px #02071e80}
 .card img,.card::before,.card::after{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .card img{object-fit:cover;z-index:-2;transition:transform .45s ease}
+.card[data-character="sntp"] img{object-position:66% center}
 .card::after{content:"";z-index:-1;background:linear-gradient(transparent 43%,#070c24af 75%,#070c24fa)}
 .card::before{content:"";width:auto;height:auto;inset:5px;border:1px solid #f0d39870;border-radius:15px 2px}
 .card:hover{transform:translateY(-4px);box-shadow:0 0 24px color-mix(in srgb,var(--accent) 55%,transparent);border-color:#ffe3af}
@@ -688,7 +696,7 @@ dialog::backdrop{background:#03051ace;backdrop-filter:blur(14px)}
   {"id":"niva","provider":"NIVA Network","num":"16","color":"#b797ff","name":"莉薇娅","role":"星轨占星师","quote":"星盘转过一格，远方的灯塔就近了一点。","focus":[49,38],"pan":29},
   {"id":"flybit","provider":"FlyBit","num":"02","color":"#63c8ff","name":"飞羽","role":"蓝翼信使","quote":"这封信，交给我和顺风吧！","focus":[41,37],"pan":86},
   {"id":"sufe","provider":"苏菲家宽","num":"12","color":"#ff8680","name":"绫音","role":"绯樱狐使","quote":"无论走了多远，归途总有一盏灯。","focus":[47,40],"pan":50},
-  {"id":"sntp","provider":"守候网络","num":"01","color":"#69efc9","name":"青翎","role":"风庭守护者","quote":"听，白鸟在给风指路。","focus":[47,40],"pan":42},
+  {"id":"sntp","provider":"守候网络","num":"01","color":"#69efc9","name":"青翎","role":"风庭守护者","quote":"听，白鸟在给风指路。","focus":[49,29],"pan":69},
   {"id":"ikuuu","provider":"iKuuu","num":"09","color":"#ffb861","name":"琥珀","role":"流光乐手","quote":"跟着鼓点，下一站是云端舞台。","focus":[52,16]},
   {"id":"youtu","provider":"悠兔","num":"05","color":"#ffa8cf","name":"弥悠","role":"月桂旅人","quote":"不用赶时间，月亮会等我们一起出发。","focus":[54,20]},
   {"id":"boostnet","provider":"BoostNet","num":"06","color":"#ffce68","name":"凌彻","role":"雷霆领航官","quote":"雷声还没到，我们已经穿过了云层。","focus":[52,19]},
