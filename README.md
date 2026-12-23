@@ -11,14 +11,14 @@
 
 <p align="center">
   <a href="docs/getting-started.md"><strong>新手入门</strong></a>&nbsp; ·
-  <a href="https://oxwwxo.github.io/VPN-suggestions/?theme=ink"><strong>水墨比价</strong></a>&nbsp; ·
+  <a href="https://oxwwxo.github.io/VPN-suggestions/"><strong>套餐比价</strong></a>&nbsp; ·
   <a href="https://oxwwxo.github.io/VPN-suggestions/#gallery"><strong>角色图鉴</strong></a>&nbsp; ·
   <a href="#providers"><strong>全部目录</strong></a>&nbsp; ·
   <a href="#risk"><strong>风险</strong></a>
 </p>
 
 <p align="center">
-  <sub>最近更新：2026-12-21 · 入口核查：2026-12-08 · 资料来源全部可追溯</sub>
+  <sub>最近更新：2026-12-23 · 入口核查：2026-12-08 · 资料来源全部可追溯</sub>
 </p>
 
 <a id="quick-picks"></a>
@@ -1035,6 +1035,8 @@
 <details>
 <summary>更新记录</summary>
 
+- **2026-12-23** · 比价台与角色图鉴统一为星空主题，改用静态原画，更新莉薇娅、飞羽和绫音的插画。
+
 - **2026-12-21** · 新增「贡献者」栏，把协作者 Antigravity（Google DeepMind，Gemini Helium）也记上啦。
 
 - **2026-12-21** · 对照了 `docs/references.md` 里列出的 10 个高星同类项目（比如 `hwanz`、`panda-vpn-pro`、`029danio` 等）的表达方式，补上了顶部的“最近更新 + 四句大实话/避坑提示”、目录前的“按用途对号入座”，以及更踏实的玩家口吻和收藏提醒。没照搬任何广告话术、未验证承诺或返利链接。
@@ -1045,7 +1047,7 @@
 
 - **2026-12-14** · 更新电脑和手机封面、用途导航卡、比价入口和四张章节插画。比价台、图鉴和套餐数据保持原样。
 
-- **2026-12-13** · [比价台](https://oxwwxo.github.io/VPN-suggestions/)和[角色图鉴](https://oxwwxo.github.io/VPN-suggestions/#gallery)为 16 位领航员重绘分层立绘。试试轻点、摸头、碰道具或连点两下。放大后可收起资料看动作，也可切回原画。7 家暂停推荐服务仅在图鉴保留资料。
+- **2026-12-13** · [比价台](https://oxwwxo.github.io/VPN-suggestions/)和[角色图鉴](https://oxwwxo.github.io/VPN-suggestions/#gallery)为 16 位领航员重绘分层立绘。7 家暂停推荐服务仅在图鉴保留资料。
 
 - **2026-12-13** · 换上星空航线主题的双版封面、四张角色导航卡和章节插画，更新在线比价入口。套餐记录与核查日期未变。
 

@@ -38,32 +38,19 @@
 
 ## 更新在线比价台
 
-[比价台](https://oxwwxo.github.io/VPN-suggestions/)由 GitHub Pages 托管。合入 main 的比价工具变更通过检查后，发布流程会生成首页、头像和角色启动包，同时保留原始模型、贴图与画卷。更新方案数量时一并修改首页按钮 assets/sky/compare-banner.svg 和网页标题下的数字。
+[比价台](https://oxwwxo.github.io/VPN-suggestions/)由 GitHub Pages 托管。合入 main 的比价工具变更通过检查后，发布流程直接复制比价台首页和静态图片。更新方案数量时一并修改首页按钮 assets/sky/compare-banner.svg 和网页标题下的数字。
 
 [比价台源码](tools/compare.html)中的 `catalog` 存放历史样本。每家服务商需注明价格日期 date、来源类型 source 和资料链接 url。价格与规格来源不同时，用 extraLabel 和 extraUrl 标出第二份资料。运行 `node scripts/check_quotes.cjs` 可检查预算边界、付款周期和场景范围。每行是套餐名、额度、按月/季/半年/年排列的价格，以及可选的类型。缺失周期用 `null` 或省略末尾空位。`pack` 为不限时总量，`annual` 为年度总量，`home` 为住宅候选，`static` 为美国静态住宅。未指定单位时按 GB。
 
 每个条目在 `characters` 中对应一位领航员，使用相同的服务商 ID。原画存放在 `tools/art/<id>.webp`，预览图存放在 `tools/art/thumb/<id>.webp`。暂停推荐时从 `catalog` 移除，并在角色资料中写明 `reason`。恢复时同步修改目录并移除该字段。
 
-### 角色加载与构建
+### 静态角色图
 
-发布时用 Node.js 22 和 `sharp@0.34.5` 运行 [build_portraits.cjs](scripts/build_portraits.cjs)。构建脚本在发布目录中生成 `index.html`、`companion.js` 和 `fast/`，文件复制步骤见 [pages.yml](.github/workflows/pages.yml)。直接打开源码仍使用原始资源。
+替换原画时，将 `focus` 设为头像中心在图中的横、纵坐标百分比。横图还要设置 `pan`，指定比价台窄幅裁切时的水平位置（0 靠左，100 靠右）。放大后可查看完整原画。
 
-每个角色的启动包包含动作、压缩后的网格与小尺寸贴图。构建时检查三角形索引和纹理坐标完全一致，并比较六组姿势下的顶点位置，任一坐标偏差达到 0.1 像素时停止发布。更换模型或升级 Mochi 时，需同时验证 [解码器](tools/portrait-codec.js) 与构建脚本对模型格式的假设。
+用 Node.js 22 及以上版本和 `sharp@0.35.5` 运行 `node scripts/build_portraits.cjs`，同步更新 `tools/art/thumb/` 的预览、`tools/art/icon/` 的头像和星空背景。将生成的图片随原画一起提交。[发布流程](.github/workflows/pages.yml)直接使用这些文件。
 
-动态首帧绘制后原位加载高清贴图。切换角色时取消尚未完成的请求，保留最近三个压缩包。启动包损坏或浏览器缺少解压支持时回退到原始模型。测试时分别记录角色预览、可交互动画首帧和高清贴图加载完成的耗时。
-
-### 无声互动立绘
-
-比价台和图鉴共用 [companion.js](tools/companion.js)。16 位领航员都通过 [Mochi2D](https://mochi2d.com/) 0.24.1 加载各自的 Cubism 分件模型。授权见 [LICENSE.txt](tools/engine/LICENSE.txt) 和 [第三方声明](tools/engine/THIRD_PARTY_NOTICES.txt)。
-
-每位角色的 `tools/models/<id>/` 目录包含模型、动作、物理配置和贴图。五张图集会装入多个分件，数量与原画图层数不同。换模型时同步更新 `still.webp`，用于等待加载、关闭动态和浏览器不支持 WebGL 的情况。「看原画」始终打开 `tools/art/<id>.webp`。可以通过[角色直达链接](https://oxwwxo.github.io/VPN-suggestions/?character=sntp#gallery)检查单个角色。
-
-`Interactions` 和 `illustrationRigs` 的坐标基于 920 × 1380 原画。头部和道具范围用中心坐标与椭圆半径标注。修改道具位置时要检查静态和动态两种点按区域，尤其要确认飞离手心的物件能被点中。NIVA 和 FlyBit 的额外光效和飞信轨迹由 [gestures.js](tools/gestures.js) 绘制。
-
-网页用弹簧模拟驱动发梢、披风和挂坠。四个动作组 `Tap`、`Pat`、`Magic`、`Encore` 分别对应轻点、摸头、触碰道具或饰品、连点。每组对应一段动作和一句文字。独立播放器还可使用 `Idle` 动作与物理配置。
-
-本地预览时在仓库根目录运行 `python -m http.server 8000 --bind 127.0.0.1`，在浏览器访问 `http://127.0.0.1:8000/tools/compare.html`。直接打开 HTML 文件时只显示静态原画。发布前检查比价台与图鉴的动作、表情、暂停和滑动切换。
-
+本地打开 [compare.html](tools/compare.html)，在电脑和手机宽度下检查角色切换、完整原画和图鉴带入比价。也可以用[角色直达链接](https://oxwwxo.github.io/VPN-suggestions/?character=sntp#gallery)检查单个角色。
 
 修改套餐或暂停状态时，同步核对 README、[算例](docs/comparison.md)和工具。调整报价后保留依据和日期。运行 `python scripts/check_docs.py` 检查目录与工具是否一致。用浏览器打开工具，试算 30 GB × 3 个月、2 倍率和单次预算不足的情况。
 
