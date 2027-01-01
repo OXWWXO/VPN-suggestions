@@ -30,7 +30,7 @@ jobs:
       - run: python3 scripts/check_docs.py
       - run: node scripts/check_quotes.cjs
       - run: node scripts/build_pages.cjs public
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: public
   deploy:
